@@ -1,0 +1,66 @@
+\section{Turning the labels into a partition}\label{sec:repair}
+
+We first condition on \(H\). Let \(s_v\) be the size of its closed neighborhood \(N_H[v]\). Make every \(v\) satisfying \(s_v<\lambda D_v\) a private singleton. Keep all vertices, including these singletons, available as labels. Order all labels by a uniform random permutation and give each remaining \(v\) the first label in \(N_H[v]\). Group vertices by equal labels. A label is just a name, so its own vertex need not be a member of the named part.
+
+Write \(|G\setminus H|\) for the number of edges of the current \(G\) absent in \(H\), and similarly for \(G^*\).
+\begin{lemma}\label{lem:repair}
+The conditional expected cost on remaining pairs is at most
+\begin{equation}\label{eq:repair}
+         U(H)=|G\setminus H|+
+               \frac{2\lambda}{1-\lambda}|G^*\setminus H|
+                    +\frac{3}{\lambda}W .
+\end{equation}
+Both choices of random labels can be fixed deterministically in polynomial time, giving cost at most \(\E U(H)\).
+\end{lemma}
+\begin{proof}
+Use \(|G\setminus H|\) to pay for the change in reference graph from \(G\) to \(H\). The total cost of isolating the selected singletons in \(H\) is at most
+\[
+        \sum_{v:s_v<\lambda D_v}s_v
+        \le\frac{\lambda}{1-\lambda}\sum_v(D_v-s_v)
+        =\frac{2\lambda}{1-\lambda}|G^*\setminus H| .
+\]
+For a pair \(u,v\) of remaining nonsingletons, the earliest label in the union of the two closed neighborhoods is uniform there. If \(uv\) is an edge of \(H\), a disagreement occurs when this label belongs to the symmetric difference. For a nonedge, an error occurs when it belongs to the intersection. Each erroneous label \(w\) is distinct from \(u,v\) and witnesses a wedge of \(H\) on the triple. Its contribution is at most
+\[
+    \frac1{|N_H[u]\cup N_H[v]|}
+       \le\frac1{\lambda\max(D_u,D_v)}
+       \le\frac1{\lambda\,\med(D_u,D_v,D_w)}.
+\]
+Each wedge contributes for at most three choices of the evaluated pair. This proves \eqref{eq:repair}.
+
+To fix the interval labels first, observe that \eqref{eq:repair} is a sum of functions of at most three unresolved hard bits, since \(D_v\) is fixed before sampling. At every step use only the union of the unresolved supports. Its earliest interval has probability proportional to length, and its sign is fair. After this choice all bits hit become fixed. On the remaining supports the same law holds by memorylessness. No chosen interval meets a still unresolved support.
+
+For an individual summand we can skip all intervals outside the union of its own unresolved supports. Thus its conditional expectation is computed by enumerating the first interval and its sign, then recursing on the remaining bits in that summand. The depth is at most three. Choose the next global interval and sign minimizing the sum of these expectations. Each global choice fixes at least one bit. The number of intervals is polynomial because the rational vectors have polynomial dimension and each vector gives at most one endpoint per coordinate. Sums and products in the constant-depth recursion have polynomial bit length.
+
+Finally fix the vertex permutation one label at a time. If a pair's union has appeared already, the earliest label has settled its error. Otherwise the first label in that union is still uniform. Thus conditional costs are computable for each possible next label. Choosing the least conditional cost completes the construction.
+\end{proof}
+
+\begin{proposition}\label{prop:near}
+Under \eqref{eq:aligned} and \eqref{eq:near}, the deterministic construction of Sections~\ref{sec:local}--\ref{sec:repair} gives a partition costing less than \(1.31B\).
+\end{proposition}
+\begin{proof}
+The expected first term of \eqref{eq:repair} is at most the fractional cost on the remaining graph plus \(t h_R+b\), since hard pairs are cut with probability \(1/2\). Moreover \(\E|G^*\setminus H|\le h_R/2+b\). Combining \eqref{eq:peeled}, \eqref{eq:wedge} and \eqref{eq:repair} gives
+\begin{equation}\label{eq:boundnet}
+ \begin{aligned}
+ \cost &\le F(y)+c_P h_P+c_R h_R+c_b b,\\
+ c_P&=1.5\eta+t,\\
+ c_R&=t+\frac{\lambda}{1-\lambda}
+           +\frac3{\lambda}\left(\max\{a_0/4,a_1/2\}+a_2/2\right),\\
+ c_b&=7+\frac{2\lambda}{1-\lambda}
+             +\frac3{\lambda}(1+2/\eta+5/2).
+ \end{aligned}
+\end{equation}
+Squaring rational bounds gives \(a_0<.004382\), \(a_1<.000070\), \(a_2<.000905\). Consequently \(c_P<.136,\ c_R<.142,\ c_b<1110\). The sets counted by \(h_P\) and \(h_R\) are disjoint. By \eqref{eq:near} and \eqref{eq:counts} the cost divided by \(B\) is at most
+\[
+            1+10\eps+\beta/2+.142\cdot2.001+
+                           1110\cdot2.01\cdot10^{-5}<1.31 .
+\]
+\end{proof}
+
+Together, Proposition~\ref{prop:near} and \eqref{eq:firstbound} give a cost bound of
+\begin{equation}\label{eq:spare}
+                 \alpha_s B,\qquad \alpha_s=4/3-2.02\cdot10^{-22},
+\end{equation}
+whenever \eqref{eq:aligned} holds. The small extra saving will pay for reductions in Appendix~\ref{sec:product}.
+
+\paragraph{Integrality gap without an oracle.}
+For existence, use an exact optimizer of \(L_\triangle\) with \(x=y\), allowing real data. The cover bound \eqref{eq:discount} holds even without \(2\eps\) by Section 6 of \cite{main}. In the other branch a real Gram factorization and the probabilistic arguments give the same estimate, since no bit-complexity bound is needed for existence. This proves \(I\le\alpha_s L_\triangle\) directly. We next construct rational data satisfying \eqref{eq:aligned} in polynomial time.

@@ -1,0 +1,134 @@
+\section{The finite-size rate with arbitrary product weights}\label{sec:weightedrate}
+
+Section~\ref{sec:finite} gives the sharp order of the relative saving for unit weights. A very small pair weight can make the additive argument ineffective. We now prove the same order uniformly over all positive vertex weights, including the probability costs in Appendix~\ref{sec:probability}. We keep the notation \(p_e=W_e\pi_e,\ q_e=W_e(1-\pi_e)\), where \(W_{ij}=w_iw_j\). In this appendix \(F,\D,\B,K\) include both sign contributions, so for example \(\D=\sum_e[p_e f_+(y_e)+q_e y_e]\).
+
+\begin{theorem}\label{thm:weightedrate}
+For \(n\ge2\) and every cover,
+\begin{equation}\label{eq:weightedrate}
+                   I\le \left(\frac43-\frac{10^{-10}}{n^{3/2}}\right)F.
+\end{equation}
+Consequently the supremum at order \(n\) has distance \(\Theta(n^{-3/2})\) from \(4/3\) also for positive product weights and probability costs.
+\end{theorem}
+
+The new stopping time is \(\log s\) with \(s=256n\). Consider a positive pair \(u,v\) of overlap near \(1/2\). Conditional on its survival, a vertex with very small overlaps to both endpoints has probability at most \(2/s\) of surviving. With probability at least \(1-2n/s\) no such vertex remains. This property permits a cheaper partition of the survivors. The argument uses only row overlaps and joint survival of at most three vertices.
+
+\subsection{A weighted pivot observation}
+
+In an auxiliary graph \(R\) use vertex weights \(m_v>0\), with pairs weighted by their product. Let \(a_{uv}\ge0\) satisfy
+\[
+     a_{uv}+a_{vx}+a_{ux}\ge1
+\]
+whenever \(u,v,x\) induce a two-edge path in \(R\). There is a partition of cost at most \(3\sum_{u<v}m_um_v a_{uv}\) for the signing with \(R\) positive. Its parts are successive closed neighborhoods of pivots in the current induced graph.
+
+Indeed, sum the cost of one extraction over pivots, weighting the choice of \(v\) by \(m_v\). Each error corresponds to one induced path containing the pivot, and each such path contributes \(3m_um_vm_x\) over its three possible pivots. In the similarly weighted sum of the \(a\)-charges on resolved pairs, the pair opposite the pivot is always resolved. The pivot and opposite pair identify the path uniquely. Thus some pivot has cost at most three times the charge resolved. Choose it and repeat. The hypothesis is preserved on restriction. This is the weighted path-counting argument for pivot rounding \cite{acn}.
+
+\subsection{Partitioning the survivors}
+
+Keep \(n\) fixed at its initial value, set \(\tau=1/(32n)\), and work on any set \(U\) of survivors with the restricted cover. In this proof call an overlap \emph{hard} if it belongs to \([.45,.55]\), and \emph{easy} if it is at least \(.9\). Use the sums
+\begin{equation}\label{eq:hardmass}
+ \begin{aligned}
+ H(U)&=\sum_{uv\subseteq U:\,y_{uv}\ {\rm hard}}p_{uv},\\
+ J(U)&=\sum_{uv\subseteq U:\,y_{uv}\ {\rm hard}}p_{uv}
+       \#\{x\in U\setminus\{u,v\}:y_{ux},y_{vx}\le3\tau\}.
+ \end{aligned}
+\end{equation}
+Here and below \(uv\) in a sum of this kind is an unordered distinct pair. Write \(\D(U)\) for the defect restricted to \(U\).
+
+\begin{lemma}[Terminal charge]\label{lem:terminal}
+There is a partition of \(U\) of cost at most
+\begin{equation}\label{eq:terminal}
+                    T(U)=\tfrac12 H(U)+21000n\D(U)+10J(U).
+\end{equation}
+For rational input the construction uses polynomially many rational operations of polynomial bit length.
+\end{lemma}
+
+\begin{proof}
+Abbreviate \(H=H(U), J=J(U)\). Charge all positive costs outside the easy and hard ranges and all negative costs with overlap above \(\tau\) to
+\[
+ B_0=\sum_{e:\,y_e\text{ neither easy nor hard}}p_e+
+                      \sum_{e:\, y_e>\tau} q_e
+          \le 500n\D(U).
+\]
+Indeed on the first range \(f_+\ge .001\), using \(1-y\ge.4\) for \(y\le.6\) and \(|y-1/2|\ge.1\) otherwise. Also \(1/\tau=32n\) and \(n\ge2\).
+
+\paragraph{Forming blocks.}
+The distances \(d_{ij}=1-y_{ij}\) satisfy the triangle inequality. Apply the pivot observation with auxiliary edges \(d_{ij}\le\tau/2\). Use \(x_{ij}=\min(1,2d_{ij}/\tau)\) and charge \(x_{ij}\) on edges, \(1-x_{ij}\) on nonedges. The truncated distances still satisfy the triangle inequality, giving the required path condition. Nonedges have zero charge. On edges \(y\ge.9\), so
+\(W_e d_e\le(25/4)(p_e f_+(y_e)+q_e y_e)\).
+Thus the total charge is at most \(400n\D(U)\).
+
+The resulting parts, called blocks, have diameter at most \(\tau\). Let \(E_0\) be the sum of \(p_e\) on easy pairs in different blocks. On auxiliary edges it is at most three times the preceding charge. Easy nonedges have \(2d_e/\tau>1\), so even their full positive weight is at most \(400n\D(U)\) in total. Consequently
+\[
+             E_0\le1600n\D(U),\qquad Q_0=J+B_0+E_0\le J+2100n\D(U).
+\]
+
+\paragraph{Clustering the negative relations.}
+Make a graph \(R\) on the blocks, each weighted by the sum of its vertex weights. Two different blocks are adjacent in \(R\) if some pair across them has overlap at most \(\tau\). On an edge of \(R\) every such overlap is at most \(3\tau\), since changing either endpoint within its block changes the overlap by at most \(\tau\). On a nonedge every overlap exceeds \(\tau\). Call a nonedge strong if some cross pair has hard overlap, and weak otherwise.
+
+We ultimately want to separate the edges of \(R\) and join its nonedges. A partition of the blocks, lifted to vertices, costs at most its disagreement cost for this signing plus \(B_0\). Indeed, joining within a block can only incur negative costs with overlap above \(\tau\). Across an edge of \(R\) the additional positive cost is outside both designated ranges. Across a nonedge any additional negative cost has overlap above \(\tau\).
+
+Let \(P'\) be the total weight of nonedges in \(R\), and \(V_0\) the weight of weak nonedges. Products of block weights expand to sums of original pair weights. Hence
+\[
+                 P'\le H+E_0+B_0,\qquad V_0\le E_0+B_0.
+\]
+Nonedges with a common neighbor in \(R\) have total weight at most \(Q_0\). Their easy and exceptional contributions are covered by \(E_0+B_0\). For every hard pair across such a nonedge, any vertex of the common block neighbor is counted in \(J\).
+
+Apply the pivot observation to \(R\) itself, charging one on nonedges with a common neighbor and zero elsewhere. Call the resulting parts groups. Let \(R_i\) denote the weight of nonedges internal to groups and \(R_o\) the weight of edges across groups. We have
+\[
+                          R_i+R_o\le3Q_0 .
+\]
+
+\paragraph{Two sides in each group.}
+For each group \(C\) choose a block \(x\) outside it maximizing the weight in \(C\) strongly related to \(x\). Retain just those blocks of \(C\) that form strong nonedges with \(x\). If there is no outside block, retain nothing. Make each discarded block a separate final part. The total weight of across-group nonedges with a discarded endpoint is at most \(2(R_o+V_0)\). To see this, multiply the discarded weight in \(C\) by the total weight outside. Choosing the outside block proportionally to weight would give for this product, in expectation, precisely the crossing weight of edges and weak nonedges. Our choice does at least as well. Summing over groups counts each such pair at most twice.
+
+The retained blocks of \(C\) induce a triangle-free subgraph of \(R\). Otherwise take one representative from each of three mutually adjacent retained blocks and any vertex of their common outside block \(x\). Each representative overlaps this vertex by at least \(.45-2\tau\), whereas mutual overlaps are at most \(3\tau\). The union of their three events inside the unit row of that vertex has mass at least \(3(.45-2\tau)-9\tau>1\), which is impossible.
+
+In each nonempty retained set split into the open neighborhood of one retained block and its complement within the set. The block can be chosen so that the uncut edge weight in \(R\) is at most the nonedge weight of the set. In fact, choose a block \(x\) proportionally to its weight \(m_x\), with \(M\) the total retained weight in this group. Its open neighborhood is independent. A retained edge \(uv\) is uncut only if \(x\ne u,v\) misses both. Thus its expected aggregate contribution, summed over all edges of the set, is at most
+\[
+        \frac1{2M}\sum_{u,x:\,u\ne x,\,ux\notin R}
+                     m_um_x\sum_{v:\,uv\in R}m_v
+              \le \sum_{\{u,x\}:\,ux\notin R}m_um_x .
+\]
+The first sum is ordered, the last unordered, and all indices are in the retained set. Choose a minimizing split.
+
+Independently flip the two sides of each group by a fair coin. Merge all retained blocks on the same side into a single part, giving at most two such parts overall. Internal nonedges cost at most \(R_i\), internal edges at most \(R_i\) by the split, and crossing edges at most \(R_o\). Crossing nonedges with both endpoints retained cost half their weight in expectation. Those with a discarded endpoint require at most \(R_o+V_0\) extra. The total in the block signing is at most
+\[
+  2R_i+2R_o+\tfrac12(P'-R_i)+V_0
+     \le \tfrac12 P'+2(R_i+R_o)+V_0 .
+\]
+Fix the flips by conditional expectation, a sum over block pairs. Adding the lifting cost \(B_0\) gives at most \(\tfrac12 H+8.5Q_0\le T(U)\). All operations use finite sums, products and comparisons of the input quantities.
+\end{proof}
+
+\subsection{Paying for the terminal charge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weightedrate}]
+Run the column clocks to time \(\log s\) with \(s=256n\) and let \(U\) be the survivors. The expected cost already paid is \(K-\E K(U)\). Write \(A_*=K-\E K(U)+\E T(U)\) for the bound from Lemma~\ref{lem:terminal}.
+
+For any term \(uv,x\) of \(J(V)\), the mass of columns containing \(x\) and missing both \(u,v\) is at least \(1-6\tau\). Those clocks are independent of the survival of the pair. Consequently
+\[
+ \Pr(x\in U\mid u,v\in U)\le s^{-1+6\tau}\le 2/s,\qquad
+ \E J(U)\le (2n/s)\E H(U).
+\]
+Here \(6\log_2(256n)\le32n\) for \(n\ge2\). Every pair survives with probability at most \(1/s\), so \(\E\D(U)\le \D/s\). On hard pairs \(\kappa_+\ge18/29\). We obtain
+\begin{align*}
+ K-A_* &\ge \left(\tfrac{18}{29}-\tfrac12-\tfrac{20n}s\right)\E H(U)
+                              -\tfrac{21000n}s\D\\
+       &\ge .04\,\E H(U)-82.04\,\D .
+\end{align*}
+Put \(F_H=\sum_{e:\,y_e\ {\rm hard}}p_e(1-y_e)\). Then \(F_H\ge F-400\D\) since outside the hard interval \((y-1/2)^2\ge1/400\) and the negative cost is itself part of the defect. As in \eqref{eq:latesaving},
+\[
+ \E H(U)\ge \frac{1}{.55\,s^{3/2}}
+        \left(\tfrac34 F_H-(\log s)^2\D\right)
+           \ge \frac{F}{s^{3/2}}-\D .
+\]
+For the first inequality use \(p_e\ge p_e(1-y_e)/.55\) on the hard interval before expanding the exponential. For the second use \(s\ge512\) and \((\log s)^2\le s\). Hence
+\[
+                  A_*\le K-\frac{.04 F}{4096 n^{3/2}}+83\D .
+\]
+Combine \(A_*\) with the direct budget as in Theorem~\ref{thm:late}. Since \(\alpha=h^{-3/2}\in(.44,.45)\),
+\[
+   \alpha\B+(1-\alpha)A_*
+       \le \tfracfour F-\frac{.02F}{4096 n^{3/2}}
+                         +(\tfrac43+.56\cdot83)\D .
+\]
+Give this bound weight \(1/30000\) and give the prefix bound \eqref{eq:margin} the remaining weight. The net defect coefficient is negative, and \(.02/(4096\cdot30000)>10^{-10}\). This yields \eqref{eq:weightedrate}. The lower example of Proposition~\ref{prop:line}, padded as in Corollary~\ref{cor:finite}, proves the order assertion.
+\end{proof}

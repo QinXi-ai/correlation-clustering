@@ -1,0 +1,84 @@
+\section{Rounding with binary vertex weights}\label{sec:weighted}
+
+A grid fine enough for arbitrary weight ratios could have exponentially many atoms. We show how to use the relative saving to restrict the grid procedure to a polynomial range of weights. The input consists of binary positive rational vertex weights, rational probabilities, and an explicit rational cover. Put \(W_e=w_iw_j\) and, for \(n\ge2\), define
+\[
+  \mu=\min_e W_e,\qquad
+  \delta=\max\left\{\frac1{10^7\binom n2^3},
+                     \frac{1}{10^{10}\lceil\sqrt{n^3}\rceil}\right\}.
+\]
+
+\begin{theorem}\label{thm:binary}
+A deterministic algorithm polynomial in the binary input length returns a partition costing at most \((4/3-\delta/2)F(z)\). If the majority graph is not a disjoint union of cliques, its cost is also at most \(4F(z)/3-\mu/500000\).
+\end{theorem}
+
+If \(n\le1\) the optimum is zero. If the majority graph is a disjoint union of cliques, its components attain all pair minima. Otherwise \(F=F(z)\ge\mu/2\), since on a majority triangle with exactly two positive pairs, the majority LP errors sum to at least one, and each is multiplied by at least half its pair weight.
+
+\subsection{Polynomially bounded weight ratio}
+
+First suppose the ratio of largest to smallest vertex weight is at most \(R\). Divide all vertex weights by the smallest, so \(1\le w_i\le R\). In this subsection \(F,\mu\) refer to the scaled units. Use the tolerance
+\[
+                    \epsilon=\min(10^{-9},\delta F/8)
+\]
+for each truncation and discretization. Its reciprocal is at most \(\max(10^9,16/\delta)\) when the majority graph is inconsistent. We may use the original \(\delta\) on fewer vertices, since both terms defining it can only increase on restriction.
+
+\paragraph{The candidates.}
+Use the direct budget, the prefix with terminal budget \(\B\), the prefix with capped terminal charge from Theorem~\ref{thm:late}, and the prefix with terminal charge \eqref{eq:terminal}. For the last candidate \(n\) and \(\tau\) are fixed before the draws begin. By the proofs of Theorems~\ref{thm:late} and~\ref{thm:weightedrate}, the smallest of these bounds before numerical tolerances is at most \((4/3-\delta)F\).
+
+For each prefix of duration \(\log r\) use the finite procedure of Section~\ref{sec:algorithm}. The pair terms of the terminal charge are handled by \eqref{eq:charge} with the weighted \(K_e\) and the respective terminal term. For a triple \(u,v,x\) in \eqref{eq:hardmass}, let \(\rho\) be the total original column mass meeting it, computable directly from the support. With \(k\) draws left, the conditional contribution of the term for that triple is
+\[
+                        10p_{uv}(1-\rho/Z)^k
+\]
+if all three vertices remain and zero otherwise. There are at most \(n\binom n2\) such terms. Thus the same conditional-expectation procedure applies. The capped terminal charge is realized by the cheaper of joining all survivors and greedy whole-column completion with the remaining \(K\)-charge. The other terminal rule is constructive by Lemma~\ref{lem:terminal}.
+
+All conditional charges for the original vertex set are bounded in absolute value by \(M=23000nNR^2\), \(N=\binom n2\), using \(f_\sigma\le1\) and \(|B_\sigma|\le50\). Truncate at
+\(\lceil\log_2(2Mr^n/\epsilon)\rceil\), using \(\E 2^Q=r^Z\le r^n\) for the number of rings \(Q\). As in Section~\ref{sec:algorithm}, this loses at most \(\epsilon\). The cutoffs are found by integer comparisons, and their sizes are polynomial since \(r\le \max\{(4N)^2,256n\}\).
+
+\paragraph{Weighted local changes.}
+For the two candidates using \(\B\), let \(m\) count supported columns of the instance presented to the grid procedure. With \(C,g\) as in Section~\ref{sec:algorithm}, use
+\[
+      D=\left\lceil \max\{1,CNR^2m/\epsilon,2CnR/g\}\right\rceil .
+\]
+The initial rounding increases the budget by at most \(\epsilon\). Use the sign transfers of Appendix~\ref{sec:probability}, evaluating all costs and budgets with their pair weights. For an atom move at \(j\) insert the factor \(w_i\) in each summand of \(H_j(A,B)\) and use the averaged derivative. With the same threshold \(-g/2\), the budget change is at most
+\[
+                  -\frac{w_jg}{2D}+\frac{Cw_j nR}{2D^2}
+                    \le -\frac{g}{4D}.
+\]
+In Lemma~\ref{lem:stable} the restored diagonal terms are now \(w_jg(1-c)\) and \(w_jgc(1-c)\), enough since \(w_j\ge1\). The surplus computation includes each pair weight. At most \(N\) transfers concern mixed probabilities. Every other transfer decreases the budget by more than one. The budget range is contained in \([-CNR^2,CNR^2]\). This proves a running time polynomial in \(R\) and the binary input length. The implementation may extract a set early if its surplus is nonnegative, and may batch identical moves after checking the corresponding decrease.
+
+The best of the candidates loses at most \(2\epsilon\) from its bound. Thus we achieve
+\begin{equation}\label{eq:bounded}
+                   \cost\le(4/3-3\delta/4)F .
+\end{equation}
+To retain the absolute saving as well, include the construction of Section~\ref{sec:uniform} and Appendix~\ref{sec:probability}. Their comparison uses units of \(\mu\). The error per operation of truncating a prefix or discretizing a cover, in those units, is at most \(\epsilon/\mu\le10^{-9}\). The tests on the defect and the potential use the same units. Block weights in Lemma~\ref{lem:split} are sums of vertex weights. All comparisons are rational, without computing \(\sqrt\mu\). Taking the cheapest actual partition achieves both guarantees after scaling back.
+
+\subsection{Removing the dependence on the weight ratio}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Assume the majority graph is inconsistent. In the original units choose an integral power of two \(b\) such that \(F\le b^2<4F\), and put
+\[
+ t=\frac{\delta}{100n^2},\qquad
+ X=\{i:w_i<tb\},\quad A=\{i:w_i\ge2b\},\quad G=\{i:w_i\ge16b/t\}.
+\]
+Call the vertices of \(A\) anchors. First leave aside \(X\). As long as some \(r\in G\) remains, extract \(r\) with all remaining \(j\) satisfying \(y_{rj}>1/2\). Indeed \(W_{rj}\ge16F\), so
+\[
+            \min(y_{rj},1-y_{rj})\le\bar\ell_{rj}(y_{rj})\le1/16 .
+\]
+The triangle inequalities for \(1-y\) imply that any pair joined by the extraction has overlap at least \(7/8\), and any pair separated by it has overlap at most \(1/8\). Thus the cost is at most \(8/7\) times the fractional charge on those pairs.
+
+All remaining weights lie in \([tb,16b/t)\). Apply \eqref{eq:bounded} with \(R=16/t^2\). As \(8/7\le4/3-3\delta/4\), the total cost on \(V\setminus X\) is at most \((4/3-3\delta/4)F_0\), where \(F_0\) is the cover cost restricted to these vertices. Each anchor pair has weight at least \(4F\), so a majority violation alone would cost at least \(2F\). Consequently every anchor pair agrees with its majority sign.
+
+For each \(l\in X\), choose the cheapest placement among the parts containing anchors and a private new part, counting only pairs from \(l\) to anchors. To analyze this choice, sample a column containing \(l\) with probabilities \(z_S\). Following each anchor's hit separately would have precisely the fractional cost to the anchors. If there is a hit, choose any hit anchor \(j\) and join its part. Otherwise use a private part. For an anchor \(k\) at which this placement differs from the hit vector, either \(jk\) is majority positive with \(j\) hit and \(k\) missed, or \(jk\) is majority negative with both hit. For each ordered \(j,k\) the mass witnessing this discrepancy is at most \(2\bar\ell_{jk}(y_{jk})\). Since \(w_l/w_j<t/2\), the extra cost for \(l\) is at most
+\[
+             \sum_{j,k\in A:\,j\ne k}2w_lw_k\bar\ell_{jk}(y_{jk})\le 2tF.
+\]
+The cheapest placement satisfies the same bound. Every other pair meeting \(X\) has weight less than \(2tb^2<8tF\). Charging even its entire weight gives a final cost at most
+\[
+      (4/3-3\delta/4)F+(2n+8n^2)tF\le (4/3-\delta/2)F.
+\]
+
+If \(F\ge\mu/\delta\), this already saves at least \(\mu/2\). Otherwise \(8tF<\mu\). If \(X\) is nonempty, it consists of a single vertex with all other vertices anchors, since any other nonanchor would form a pair lighter than \(\mu\). The anchors attain all their pair minima, so the total cost is at most \((1+2t)F\). This suffices since \(F\ge\mu/2\). If \(X\) is empty, there is no insertion error. An inconsistent remaining graph gives the saving \(\mu/500000\) or more in the bounded-range algorithm. Otherwise the total cost is at most \(8F/7\), which also suffices.
+
+All threshold tests use integers of polynomial bit length. The bound \(16/t^2\) is polynomial in \(n\), so the weighted grid, the number of iterations and the exponents in the prefixes are polynomially bounded. The grid has fixed denominator after initialization, and the original rational weights and probabilities are used throughout except for sign transfers to zero or one. This proves the bit complexity claim.
+\end{proof}
+
+The reference implementation is \code{a2_weighted_round.py}, with the additional terminal rule in \code{a2_weighted_survivors.py}.

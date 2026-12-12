@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern}
+\usepackage[tracking=true]{microtype}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{193650}
+\definecolor{ocean}{HTML}{005E68}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+            pdftitle={Pair moments and a correlation clustering approximation below four thirds}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Pair moments}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{}{\thesection\enspace #1}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.9em}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ocean}\small\sffamily\textls[90]{COMPANION RESEARCH MANUSCRIPT}\quad\textbar\quad 12 DECEMBER 2026}\par
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Pair moments and a correlation clustering\\[3pt]
+approximation below four thirds\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+We give a deterministic polynomial-time approximation for minimum-disagreement correlation clustering on complete signed graphs with ratio \(4/3-2\cdot10^{-22}\). We strengthen the cluster LP by partition laws on individual triangles and a positive semidefinite matrix indexed by pairs and a constant. The proof uses the quantitative rounding bound in the accompanying computer-assisted proof of the sharp cluster-LP gap. That bound gives a saving unless the pair marginals are near three critical values. In this regime vector distances constrain the neighborhoods of triangles, and a common random choice of coordinates rounds the pair vectors. We turn the resulting pair decisions into a partition using a count of induced paths weighted by inverse median degree. We give two ways to obtain the required fractional data. One uses bounded-weight approximate separation, and a second, with a much larger polynomial degree, uses local partition distributions alone with a matrix test. For the Boolean cluster formulation with cover equalities we separate the worst-case gaps of degree two and degree four sum of squares. On line graphs of complete graphs the degree-two gap tends to \(4/3\), while at degree four the limiting upper bound is \(108/107\). The same approximation guarantee holds for rational probability costs with positive rational vertex weights. The constants and running times are of theoretical interest.
+\end{abstract}
+\input{overview}
+\input{near}
+\input{peel}
+\input{bits}
+\input{repair}
+\input{optimization}
+\input{coupling}
+\appendix
+\input{lifts}
+\input{thresholds}
+\input{hierarchy}
+\input{product}
+\input{checks}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{main}
+\emph{The sharp integrality gap of the cluster LP for correlation clustering}.
+Accompanying research manuscript and exact rational supplement, 12 December 2026.
+
+\bibitem{cln}
+V.~Cohen-Addad, E.~Lee, and A.~Newman.
+Correlation clustering with Sherali--Adams.
+In \emph{FOCS 2022}, 651--661.
+\href{https://arxiv.org/abs/2207.10889v2}{arXiv:2207.10889v2}.
+
+\bibitem{clln}
+V.~Cohen-Addad, E.~Lee, S.~Li, and A.~Newman.
+Handling correlated rounding error via preclustering: a \(1.73\)-approximation for correlation clustering.
+In \emph{FOCS 2023}, 1082--1104.
+\href{https://arxiv.org/abs/2309.17243v1}{arXiv:2309.17243v1}.
+
+\bibitem{cao}
+N.~Cao, V.~Cohen-Addad, E.~Lee, S.~Li, A.~Newman, and L.~Vogl.
+Understanding the cluster linear program for correlation clustering.
+In \emph{STOC 2024}, 1605--1616.
+Revised full version, \href{https://arxiv.org/abs/2404.17509v3}{arXiv:2404.17509v3}.
+
+\bibitem{gs}
+D.~Garc\'ia-Soriano and A.~Schohn.
+Approximate dual separation for the cluster LP: a \(1.387\)-approximation for correlation clustering.
+\href{https://arxiv.org/abs/2607.27829v3}{arXiv:2607.27829v3}, 2026.
+
+\bibitem{baliga}
+K.~Baliga. Hardness and hierarchy separations for correlation clustering.
+Author-review draft, version 1.1, 28 November 2026.
+\href{https://doi.org/10.5281/zenodo.24635313}{doi:10.5281/zenodo.24635313}.
+
+\bibitem{acn}
+N.~Ailon, M.~Charikar, and A.~Newman.
+Aggregating inconsistent information: ranking and clustering.
+\emph{Journal of the ACM} 55(5), article 23 (2008).
+\href{https://doi.org/10.1145/1411509.1411513}{doi:10.1145/1411509.1411513}.
+
+\end{thebibliography}
+\end{document}

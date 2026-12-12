@@ -1,0 +1,201 @@
+\section{Hosts with small spectral or discrepancy error}\label{sec:hosts}
+
+Baliga \cite[Appendix AB]{baliga}
+establishes the compact limiting ratio \((2+\sqrt2)/3\) on two high-girth
+families. We give a version of the edge-slot argument allowing triangles,
+four-cycles and deleted edge copies. We then determine when the matching
+compact vectors from that work admit all the triangle laws and a cover.
+
+Let \(H_0\) be a loopless \(D\)-regular multigraph on \(n\) vertices with
+adjacency matrix \(A_0\). Let \(H\) be any simple graph obtained by deleting
+edge copies. Put \(P_*=n\binom D2\) and let \(B_3\) count the triangles of
+\(H\). Define
+\[
+  \Delta=\max_{\epsilon,\eta\in\{-1,1\}^n}
+         \left|\epsilon^\top(A_0-D\ind\ind^\top/n)\eta\right|.
+\]
+Use either \(\xi=\lambda/(8D)\) when the least eigenvalue of \(A_0\) is
+at least \(-\lambda\), or \(\xi=\sinh(\pi/2)\Delta/(8nD)\).
+
+\begin{theorem}\label{thm:hosts}
+If \(D\ge7\) and \(\tau=\sqrt2-1\), then
+\begin{equation}\label{eq:finitehosts}
+      P-P_*(\tau+\sqrt2\,\xi)-\frac{3\sqrt2 B_3}{D-1}
+                      \ \le\ C\ \le\ (1-\tau)P .
+\end{equation}
+The upper bound also holds for \(\Lt\) if \(H\) is triangle-free.
+Consequently, whenever \(D\to\infty,\ P/P_*\to1,\ \xi\to0\),
+\[
+    \frac IL\longrightarrow\frac43,\qquad
+    \frac IC\longrightarrow\frac{2+\sqrt2}{3},\qquad
+    \limsup\frac I{\Lt}\le\frac{2+\sqrt2}{3}.
+\]
+The last ratio converges to this bound if deleting \(o(nD)\) edges of \(H\)
+can destroy all its triangles. These statements include iterated limits
+under the same hypotheses.
+\end{theorem}
+
+\subsection{A finite lower bound}
+
+First, for any vectors \(b_i\) of norm at most \(1/2\) we have
+\begin{equation}\label{eq:spectral}
+     \frac1{nD}\sum_{ij}(A_0-D\ind\ind^\top/n)_{ij}\ip{b_i}{b_j}\ge-2\xi .
+\end{equation}
+For the eigenvalue version subtract the mean and apply the spectral bound.
+For the discrepancy version we recall the sign argument from \cite[Appendix M]{baliga}.
+Extend the two lists \(2b_i,2b_j\) to unit vectors by adding separate
+orthogonal coordinates on the two sides. This preserves their mutual inner
+products across the lists. If the inner product of two such vectors is \(x\),
+their signs on a common Gaussian direction have mean product
+\(s=(2/\pi)\arcsin x\), by the angle between them. Each positive integral
+power of \(s\) is a mean sign product using independent directions.
+Expand \(x=\sin(\pi s/2)\). The absolute coefficients sum to \(\sinh(\pi/2)\),
+so the absolute bilinear sum on the unit vectors is at most
+\(\sinh(\pi/2)\Delta\). Divide by \(4nD\).
+
+Take any compact solution. Each incidence of a host edge copy at its endpoint
+is a slot. A wedge is a pair of distinct slots at one vertex. On a surviving
+wedge put \(Y=X_f\), where \(f\) is its positive item pair. On other wedges
+put \(Y=0\). Define \(\hat y=P_*^{-1}\sum_f y_f\) with the sum over positive
+pairs only, \(Z=\sum_{f\ {\rm negative}}y_f\), and \(w=Y-\hat y h\).
+Thus the objective is \(P-P_*\hat y+Z\), and under a uniform wedge
+\(\E\|w\|^2=\hat y(1-\hat y)\).
+
+Use averages as inner products on vector-valued slot functions. Let \(m_j\)
+be the average of \(w_{jl}\) over the \(D-1\) other slots \(l\) at the same
+vertex as \(j\), and let \(a\) be its average over the \(D\) slots there,
+repeated at every slot of that vertex. Write \(S\) for reversal to the
+other slot of the same edge copy, an orthogonal involution. We have
+\begin{equation}\label{eq:projection}
+      \E\|w\|^2\ \ge\ 2\|m\|^2-\|a\|^2 .
+\end{equation}
+Indeed expand \(\E\|w_{jl}-m_j-m_l+a_j\|^2\) for a uniform ordered pair
+of distinct slots at a common vertex. The result is
+\(\E\|w\|^2-2\|m\|^2+\|a\|^2-2(\|m\|^2-\|a\|^2)/(D-1)\).
+The last subtracted term is nonnegative before subtraction.
+
+Put \(v=m-(1-S/\sqrt2)a\). Completing a square gives
+\begin{align*}
+ \ip{m}{Sm}+\frac{2\|m\|^2-\|a\|^2}{\sqrt2}
+       &=\ip{v}{(\sqrt2\,\mathrm{Id}+S)v}+\tfrac12\ip{a}{Sa}
+        \ \ge\ -\xi .
+\end{align*}
+The first term is nonnegative. For the second use \eqref{eq:spectral}
+on \(b_i=a_i+(\hat y-1/2)h\), with \(a_i\) the common value at vertex
+\(i\). These vectors have norm at most \(1/2\) since every \(Y-h/2\) has
+norm \(1/2\). For \(\bar a=n^{-1}\sum_i a_i\), we have
+\(\ip{h}{\bar a}=0\) by the definition of \(\hat y\), and
+\[
+  \ip{a}{Sa}=\|\bar a\|^2+
+       \frac1{nD}\sum_{ij}(A_0-D\ind\ind^\top/n)_{ij}\ip{b_i}{b_j}
+       \ge -2\xi .
+\]
+
+Choose a uniform directed middle edge copy, then an independent uniform
+other slot at each endpoint. The mean inner product of the resulting two
+\(Y\)'s is \(\hat y^2+\ip{m}{Sm}\). There are \(2P_*(D-1)\) outcomes.
+Missing edge copies give zero. There are \(6B_3\) outcomes that close a
+triangle, contributing at most one each. In all other surviving outcomes
+the outer edges form a negative pair. Their compact constraint applies,
+and each such pair occurs at most eight times, from two orders and two
+choices of connecting endpoint in each edge. Hence
+\[
+    \hat y^2-\frac{\hat y(1-\hat y)}{\sqrt2}
+           \le \xi+\frac{3B_3+4Z}{P_*(D-1)} .
+\]
+The tangent of the left side at \(\tau\) is \((\hat y-\tau)/\sqrt2\).
+As \(4\sqrt2/(D-1)\le1\), the objective's \(Z\) term absorbs the resulting
+negative-pair error, proving the lower bound in \eqref{eq:finitehosts}.
+
+\subsection{Attaining the bound in the limit}
+
+Use the compact solution of \cite{baliga} with orthonormal vectors
+\(h,e_1,\ldots,e_n\). Every positive pair gets
+\[
+    X_{i;jl}=\tau h+\sqrt{\tau(1-\tau)}
+           \left(\frac{e_i}{\sqrt2}-\frac{e_j+e_l}{2}\right).
+\]
+Set all negative marginals to zero, using zero vectors for these pairs
+in the stronger program. The norm identity holds, and each conflicting
+inner product is \(\tau^2-\tau(1-\tau)/\sqrt2=0\). This gives the compact
+upper bound on any simple host. If there is a host triangle, however,
+its mixed inner products equal
+\[
+     \tau^2+\tau(1-\tau)(1/4-1/\sqrt2)=(3\tau-1)/4<(3\tau-1)/2 .
+\]
+The all-separate probability in \eqref{eq:laws} would be negative.
+
+If \(H\) is triangle-free, three pairwise intersecting edges must form a
+star. The three joint inner products on that triple are all
+\(\tau^2+3\tau(1-\tau)/4=\sqrt2/4\), a valid value of \(p_T\) in
+\eqref{eq:laws}. Every other triple has all three mixed inner products
+zero and at most two positive pairs, so its law is valid as \(2\tau<1\).
+Use mass \(\tau\) on every nonempty star and \(1-2\tau\) on each singleton,
+adding coincident columns. Thus this construction attains \((1-\tau)P\)
+as a feasible objective of the stronger program as well. If \(o(nD)\)
+host edges must first be deleted, reinsert those items as private singleton
+parts in the laws and cover, extending new pair vectors by zero. This adds
+at most \(2(D-1)o(nD)=o(P)\) to the cost in the stated regime.
+
+We include the estimates for the integer and ordinary LP optima to make
+the limiting comparison self-contained. Mass \(1/2\) on each nonempty star
+gives \(L\le P/2\). For any column, split off stars of degree at least four
+until the remaining degree is at most three. The net gain of positive
+minus negative internal pairs cannot decrease, as each outside edge meets
+at most two edges of a removed star. Each remaining edge meets at most
+four others, giving at most two gain per edge after averaging. The removed
+stars gain at most \((D-1)/2\) per edge. Hence
+\[
+       L\ge P-\frac{D-1}{2}|E(H)|\ge P-P_*/2 .
+\]
+
+A uniform ordering of host vertices assigns each edge to its earlier
+endpoint. Grouping by this endpoint keeps each positive pair with probability
+\(1/3\), so \(I\le2P/3\). In the other direction, split the parts of any
+partition as above. Assign the removed star edges to their centers and
+all remaining edges arbitrarily to endpoints. With \(Dx_i\) edges assigned
+to vertex \(i\), total gain is at most
+\(D^2\sum_i x_i^2/2+2|E(H)|\). For \(0\le t\le1\) take \(U=\{i:x_i>t\}\)
+and \(g=|U|/n\). The assigned edges at \(U\) number at most \(D|U|-e_{H_0}(U)\),
+counting multiplicity. By \eqref{eq:spectral} on \(b_i=\ind_{\{i\in U\}}-1/2\),
+\[
+       \frac1n\sum_i(x_i-t)_+\le (1-t)g-g^2/2+\xi\le (1-t)^2/2+\xi .
+\]
+Integrate and multiply by two to get \(n^{-1}\sum_i x_i^2\le1/3+2\xi\).
+Thus \(I/P\to2/3\). Since \(3B_3\le P\), all conclusions of
+Theorem~\ref{thm:hosts} follow.
+
+In particular on the two high-girth sequences in \cite{baliga} the compact
+limiting ratio carries over to \(\Lt\). On those sequences and on \(K_m\),
+the degree-four column sum-of-squares bound of \cite[Theorem 13]{moments}
+gives \(\limsup I/L^{\rm cl}_4\le108/107\). Both limiting values of
+\(I/\Lt\) exceed \(108/107\), so imposing the triangle and pair conditions
+captures only part of the degree-four improvement on these examples.
+
+\paragraph{An explicit family with four-cycles.}
+The common limit for \(C\) and \(\Lt\) can also be realized with a short
+finite-field construction. Let \(q=2^k\), \(k\ge3\). On the additive group
+of \(\mathbb F_q^2\) take the Cayley graph with generators
+\((t,t^3)\) for \(t\ne0\). Its degree is \(D=q-1\). Two different
+generators give a four-cycle by commutativity. There is no triangle, as
+\(u^3+v^3+(u+v)^3=uv(u+v)\ne0\) for distinct nonzero \(u,v\).
+
+Write \(\chi(x)=(-1)^{\operatorname{Tr}_{\mathbb F_q/\mathbb F_2}(x)}\).
+The additive characters diagonalize the adjacency matrix. Each eigenvalue
+is \(S(a,b)-1\), where \(S(a,b)=\sum_t\chi(at+bt^3)\). If \(b=0\) and
+\(a\ne0\) then \(S=0\). For \(b\ne0\),
+\[
+   S(a,b)^2=\sum_h\chi(ah+bh^3)
+               \sum_t\chi(bh^2t+bht^2).
+\]
+The inner sum vanishes unless \(bh^2+(bh)^{q/2}=0\), since
+\(\operatorname{Tr}(xt^2)=\operatorname{Tr}(x^{q/2}t)\).
+Squaring this condition gives either \(h=0\) or \(bh^3=1\).
+At most four terms remain, giving \(|S|\le2\sqrt q\).
+Thus we may take \(\lambda=2\sqrt q+1=o(D)\) with no deletion.
+This verifies all hypotheses directly.
+
+The optional program \code{a2_line_spectral_check.py} checks the conflict
+identities on host orders four through eleven, the sampling identities
+on nine hosts and the last spectral estimate by integer Walsh transforms
+for \(8\le q\le256\).

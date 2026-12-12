@@ -1,0 +1,71 @@
+\section{How fast the gap approaches four thirds}\label{sec:finite}
+
+The additive saving in Section~\ref{sec:uniform} is strongest as a relative bound when the cost is small. To handle large costs we return to the column process. This time we let it run longer and consider joining all remaining vertices. At the critical overlaps a positive pair survives until time \(\log s\) with probability \(s^{-3/2}\), whereas a negative pair survives with probability \(s^{-2}\). These different powers determine the finite-size rate.
+
+\begin{theorem}[A second stopping time]\label{thm:late}
+Write \(N=\binom n2\), \(W_{ij}=w_iw_j\), and \(F=F(z)>0\). Put
+\[
+     P=\sum_{i<j}\min\{W_{ij},2F\},\qquad s=(2P/F)^2 .
+\]
+Then \(F\le P\le2NF\), and
+\begin{equation}\label{eq:latebound}
+           I\le \frac43 F-\frac{F^4}{64000P^3}
+              \le \left(\frac43-\frac{1}{512000 N^3}\right)F.
+\end{equation}
+\end{theorem}
+\begin{proof}
+If any pair weight is capped then \(P\ge2F\), and otherwise \(P\) is the total pair weight, at least \(F\). This gives the stated bounds on \(P\), so \(4\le s\le(4N)^2\).
+
+For a pair \(e=ij\), denote its separation and joining costs by \(p_e,q_e\), respectively. In the signed case one equals \(W_e\) and the other equals zero. The calculation also works when both are nonnegative and sum to \(W_e\), using the averaged budget and defect from Appendix~\ref{sec:probability}. Write
+\[
+ \begin{aligned}
+ K_e&=p_e\kappa_+(y_e)+q_e\kappa_-(y_e),& K&=\sum_e K_e,\\
+ T_e&=q_e\kappa_-(y_e)+\min\{2F,q_e(1-\kappa_-(y_e))\}.
+ \end{aligned}
+\]
+For any survivor set \(U\), a partition of cost at most \(\sum_{e\subseteq U}T_e\) exists. If no term is capped, join all of \(U\). Otherwise use ordinary whole-column sampling to completion, whose expected cost is \(\sum_{e\subseteq U}K_e\). Its positive part is at most \(2F\) because \(\kappa_+(y)\le2(1-y)\). One capped term pays for this entire positive part. The cap is fixed using the initial \(F\).
+
+Run the clocks until \(\log s\) and use this terminal bound. As in Lemma~\ref{lem:prefix}, the expected cost is at most \(A=\sum_e[K_e+(T_e-K_e)s^{y_e-2}]\). Hence
+\begin{equation}\label{eq:latesaving}
+ K-A=\sum_e p_e\kappa_+(y_e)s^{y_e-2}
+      -\sum_e\min\{2F,q_e(1-\kappa_-(y_e))\}s^{y_e-2}.
+\end{equation}
+Write \(\D_+=\sum_e p_e f_+(y_e)\), \(\D_-=\sum_e q_e y_e\) and \(\D=\D_++\D_-\). In the first sum use \(\kappa_+(y)\ge1-y\), followed by
+\(\exp(x)\ge1+x\ge3/4-x^2\) for \(x=(y-1/2)\log s\). This gives the lower bound
+\[
+           s^{-3/2}\left[\tfrac34(F-\D_-)-(\log s)^2\D_+\right].
+\]
+In the second sum use the chord bound \(s^{y-2}\le(1-y)s^{-2}+ys^{-1}\). The capped coefficient is at most \(\min(2F,W_e)\) in the first term and at most \(q_e\) in the second. The sum is at most \(P/s^2+\D_-/s\).
+Since \(P/\sqrt s=F/2\) and \(\log s\le\sqrt s\) for \(s\ge4\), we obtain
+\begin{equation}\label{eq:latecharge}
+           A\le K-\frac{F}{4s^{3/2}}+\D
+             =K-\frac{F^4}{32P^3}+\D .
+\end{equation}
+
+Let \(\alpha=h^{-3/2}\in(.44,.45)\). The pointwise comparison in Section~\ref{sec:uniform} preceding \eqref{eq:near-margin} required no restriction on the defect. Thus
+\[
+ \alpha\B(z)+(1-\alpha)A
+ \le \tfracfour F-\frac{F^4}{64P^3}
+             +(\tfrac43+.56)\D .
+\]
+Give this bound weight \(.001\) and the first prefix bound \eqref{eq:margin} weight \(.999\). The net coefficient of \(\D\) is negative since
+\(.001(4/3+.56)<.999\cdot.00203\).
+The minimum of the direct budget, the first prefix charge and \(A\) is at most their convex combination. This proves \eqref{eq:latebound}.
+\end{proof}
+
+\begin{corollary}[Sharp order for unit weights]\label{cor:finite}
+Let \(g(n)\) denote the maximum of \(I/L\) over signed unweighted \(n\)-vertex instances with \(L>0\), for \(n\ge3\). Then
+\begin{equation}\label{eq:rate}
+        g(n)\le\frac43-\frac1{500000\,\binom n2^{3/4}},
+        \qquad \frac43-g(n)=\Theta(n^{-3/2}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+If \(L\le N^{3/4}\), the additive saving of Theorem~\ref{thm:gap} suffices. Otherwise apply Theorem~\ref{thm:late} to an optimum cover and use \(P\le N\). This gives a relative saving of at least \(1/(64000N^{3/4})\). For the other direction, take the largest \(m\) for which \(\binom m2\le n\), and add isolated vertices to the positive line graph of \(K_m\) to reach order \(n\). Both optima are unchanged by restriction in one direction and singleton extension in the other. For \(n\ge10\), Proposition~\ref{prop:line} gives
+\[
+              g(n)\ge\frac43-\frac{10}{3\binom m3}.
+\]
+Since \(m=\Theta(\sqrt n)\), this proves the asserted order.
+\end{proof}
+
+The rate also holds for unit-weight probability costs. If the majority graph is a union of cliques the ratio is one. Otherwise Appendix~\ref{sec:probability} supplies the same additive saving. Signed instances still supply the lower bound. For general product weights, \eqref{eq:latebound} gives a relative saving independent of the ratio of vertex weights. Appendix~\ref{sec:weighted} uses this fact to obtain deterministic rounding in binary input length.

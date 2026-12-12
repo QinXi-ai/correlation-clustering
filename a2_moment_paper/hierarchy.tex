@@ -1,0 +1,89 @@
+\section{An alternative using larger local laws}\label{sec:hierarchy}
+
+We give an independent construction of \eqref{eq:aligned} with \(B=I\). It avoids the separation result in \cite{gs}. This suffices for the approximation ratio relative to the optimal partition. The degree of the polynomial is very large. The construction uses size-indexed constraints as in \cite{clln,cao}, conditioning as in \cite{cln,clln}, and a variance estimate that charges the error to incident disagreements.
+
+\subsection{Possible members of a part}
+
+Put \(p_{ij}=\ind_{\{ij\in E^+\}}\) for \(i\ne j\), \(p_{ii}=1\) and \(d_i=\sum_jp_{ij}\). These are degrees in the original graph including the diagonal. Starting at an optimum partition, separate a vertex \(i\) into a singleton whenever its current part \(C\) has size \(s>1\) and
+\[
+                   k_i=\sum_{j\in C}p_{ij}\le s/2+\eps d_i .
+\]
+The change in cost is \(2k_i-s-1\le2\eps d_i\). Before the change the cost incident to \(i\) is \(d_i+s-2k_i\ge(1-2\eps)d_i\). When the change is positive the final incident cost is at least this much, since all decisions involving \(i\) are now permanent. Summing over the vertices separated at positive cost counts each final error at most twice. Thus the final cost \(A\) satisfies
+\[
+       A\le I+\frac{4\eps}{1-2\eps}A,\qquad A\le(1+5\eps)I .
+\]
+This partition is needed only as a witness.
+
+Each member of every surviving nonsingleton part of size \(s\) satisfies \(s/2<d_i<s/(2\eps)\), by \(s/2+\eps d_i<k_i\le\min(s,d_i)\). Define
+\[
+ A_{i,s}=\left\{j\ne i:
+    \sum_{u:\,d_u<s/(2\eps)}p_{iu}p_{ju}>\eps(d_i+d_j)\right\},
+                  \qquad a_{i,s}=|A_{i,s}| .
+\]
+All the other members \(j\) of this part belong to \(A_{i,s}\), since summing \(p_{iu}p_{ju}\ge p_{iu}+p_{ju}-1\) over \(u\in C\) gives at least \(k_i+k_j-s>\eps(d_i+d_j)\). Also
+\begin{equation}\label{eq:possible}
+        a_{i,s}\eps d_i\le \sum_{u:\,d_u<s/(2\eps)}p_{iu}d_u
+             \le \frac{s d_i}{2\eps},\qquad
+                     a_{i,s}\le\frac{s}{2\eps^2}.
+\end{equation}
+
+\subsection{Size-conditioned laws}
+
+Set \(r=\eps^{-6}\), a fixed integer. Use consistent partition laws on each set of at most \(r+6\) vertices, with each part carrying a label in \(\{1,\ldots,n\}\) for its eventual size. Distinct parts may have the same label. Restrict a labeled outcome by intersecting the parts with the smaller set and keeping the labels of nonempty parts. A displayed part cannot exceed its label. For every vertex \(i\) in a displayed part with label \(s>1\), impose \(s/2<d_i<s/(2\eps)\) and require its displayed companions to belong to \(A_{i,s}\). Assign zero probability to all forbidden outcomes.
+
+Write \(s_i\) for the label of the part containing \(i\). For every labeled outcome \(U\) on at most \(r+5\) vertices including \(i\), impose the equations
+\begin{equation}\label{eq:size}
+                 \sum_{j\in V}\Pr(U,\ X_{ij}=1)=s_i(U)\Pr(U).
+\end{equation}
+These also hold for any event on such a set specifying \(s_i\), by summation. All these constraints are rational and linear. The labeled witness partition satisfies them and has a positive semidefinite matrix \eqref{eq:pairgram}. For guesses \(q=1,\ldots,N\) in increasing order impose \(F(y)\le(1+5\eps)q\) and run Lemma~\ref{lem:psd}. The first accepted guess is at most \(I\), since the witness precludes rejection at \(I\). Hence the returned laws satisfy
+\[
+                    F(y)\le(1+5\eps)I,\qquad M\succeq-\eps\Id .
+\]
+Here the matrix is formed directly from the labeled laws by taking the moments of \(1\) and \(2X_f-1\), using at most four vertices per entry. We forget the labels to obtain the triangle laws.
+
+\subsection{An explicit cover from the laws}
+
+For each anchor \(i\) and size \(s\) of positive probability allocate column mass \(\Pr(s_i=s)/s\). Every column in this allocation contains \(i\). For \(s=1\) use the singleton. For \(s>1\) condition on \(s_i=s\). Only the \(a=a_{i,s}\) vertices in \(A_{i,s}\) can also belong to the column. Denote their membership bits by \(Z_j=X_{ij}\). We describe how to complete these local laws into a distribution of columns. It preserves the first moments exactly and incurs a bounded total error on second moments.
+
+At a state obtained by conditioning on answers to previous bit queries put
+\[
+ T=\sum_j\operatorname{Var}(Z_j),\qquad
+ V'=\sum_{j,k}|\operatorname{Cov}(Z_j,Z_k)|.
+\]
+Here the second sum uses ordered pairs, including the diagonal. The expected drop in \(T\) when querying a nonconstant bit \(Z_k\) is
+\[
+            \sum_j \frac{\operatorname{Cov}(Z_j,Z_k)^2}
+                            {\operatorname{Var}(Z_k)} .
+\]
+This follows from total variance and the fact that the conditional mean of a variable given a single bit is affine in that bit. Query a bit maximizing the expected drop \(\Delta'\), branching with its conditional probabilities. For \(T>0\), averaging the drops with weights \(\operatorname{Var}(Z_k)/T\) and applying Cauchy--Schwarz yields
+\[
+             \Delta'\ge\frac{\sum_{j,k}\operatorname{Cov}(Z_j,Z_k)^2}{T}
+                           \ge\frac{(V')^2}{a^2T}.
+\]
+When \(T=0\) continue unchanged with \(V'=\Delta'=0\). All these operations through depth \(r\) use only local laws, since a path, the anchor and two further bits involve at most \(r+3\) vertices. Earlier queried bits are constant and need no second query.
+
+Let subscripts indicate depth, with expectations over the branches. Telescoping gives \(\sum_{\ell<r}\E\Delta'_\ell\le T_0\) and \(\E T_\ell\le T_0\). Thus
+\[
+ \sum_{\ell<r}\E V'_\ell
+     \le a\sqrt{\left(\sum_{\ell<r}\E T_\ell\right)
+                 \left(\sum_{\ell<r}\E\Delta'_\ell\right)}
+     \le aT_0\sqrt r .
+\]
+Stop all paths at a depth minimizing \(\E V'_\ell\). At each node of that depth complete the bits independently at their conditional marginal probabilities. Consistency and total expectation preserve each first moment. The sum of absolute second-moment errors over distinct unordered pairs is at most the average \(V'\) at that depth, hence at most \(aT_0/\sqrt r\).
+
+To obtain polynomial support, insert the independent bits one at a time. After doubling the support, take a basic solution on those columns with the prescribed normalization and all first and second moments of the bits so far. This leaves \(O(1+a^2)\) columns. The right sides are the original conditional means and their products for distinct bits. Determinant bounds give polynomial bit length, independently of the preceding support sizes. The tree has at most \(2^r\) leaves for each \(i,s\), and the labeled laws have polynomial description length for fixed \(r\). The resulting columns may have sizes different from their conditioning labels. Every nonempty set is allowed in a cover.
+
+For clarity, before the independent completion the intended contribution summed over all anchors is
+\begin{equation}\label{eq:targetmass}
+ \sum_{i,s}\frac{\Pr(s_i=s,\ X_{iu}=X_{iv}=1)}s
+   =\sum_s\frac1s\sum_i\Pr(s_u=s,\ X_{uv}=X_{ui}=1)= y_{uv}.
+\end{equation}
+The first equality uses transitivity and the common part label, and the second uses \eqref{eq:size}. It holds also for \(u=v\), with \(y_{uu}=1\). Thus exact first moments give all row sums exactly. Write \(x\) for the actual cover marginals. Let \(C_{i,s}\) be the conditional expected number of errors incident to \(i\), computed as a sum of individual probabilities given \(s_i=s\). Since \(z(1-z)\le\min(z,1-z)\) on \([0,1]\), we have \(T_0\le C_{i,s}\). The sum of these incident costs weighted by \(\Pr(s_i=s)\) over \(i,s\) is \(2F(y)\). By \eqref{eq:possible} and \eqref{eq:targetmass},
+\[
+ \|x-y\|_1\le
+  \sum_i\sum_{s>1}\frac{\Pr(s_i=s)a_{i,s}C_{i,s}}{s\sqrt r}
+         \le\frac{F(y)}{\eps^2\sqrt r}=\eps F(y).
+\]
+Terms of zero conditioning probability are omitted. Since \(F(x)\le F(y)+\|x-y\|_1\), the left side of the cost inequality in \eqref{eq:aligned} is at most
+\((1+1.5\eps)(1+5\eps)I\le(1+10\eps)I\).
+This completes the alternative construction.

@@ -1,0 +1,88 @@
+\section{The compact wedge SDP on complete hosts}\label{sec:compact}
+
+For comparison we compute \(C\) on the same family. We use the conflict graph
+of host wedges as in \cite[Appendix AB]{baliga}.
+Here each wedge is an unordered pair of incident host edges. Two wedges
+conflict when the corresponding positive pairs share one item and the
+two remaining items are disjoint host edges. In particular we exclude the
+configurations that close into a host triangle.
+
+\begin{proposition}\label{prop:compact}
+For \(m\ge4\), put \(k=2(d-1)\), \(\alpha=1+\sqrt{1+2(d-1)(d-2)}\),
+and \(t=\alpha/(k+\alpha)\). Then
+\begin{equation}\label{eq:compact}
+  1-\frac CP=\max_{0\le x\le1}
+      \left[x-\frac18\big((k+\alpha)x^2-\alpha x\big)_+\right].
+\end{equation}
+The maximum is at \(\max\{t,\min\{1,(8+\alpha)/(2(k+\alpha))\}\}\).
+For \(m\ge9\) its value is \(t\).
+Consequently \(\lim I/C=(2+\sqrt2)/3\).
+\end{proposition}
+
+\begin{proof}
+Write \(B\) for the adjacency matrix of the conflict graph. Each wedge
+\((i;jl)\) has two choices of middle edge and \(d-1\) possible new outer
+vertices, so the degree is \(k\). We first show that the least eigenvalue
+is \(-\alpha\). Use the ordinary sum inner product on real-valued functions.
+
+The functions \(w_{i;jl}=a_i+b_j+b_l\), where both lists sum to zero,
+form an invariant space. Summing the neighbors of a wedge shows that the
+map on coefficients is
+\[
+       (a,b)\longmapsto ((2d-4)b,\ (d-1)a-2b).
+\]
+This parametrization is injective, since fixing \(i\) and varying \(j,l\)
+first forces all \(b_j\) equal if the function is zero. The smaller eigenvalue
+of the displayed map is \(-\alpha\).
+
+It remains to bound the quadratic form on vectors \(w\) orthogonal to this
+space and to the constants. Put
+\[
+    g_{ij}=\sum_{l\notin\{i,j\}} w_{i;jl},\qquad
+    u_{ij}=(g_{ij}-g_{ji})/2 .
+\]
+Every row and column sum of \(g\) vanishes by these orthogonality conditions.
+Let \(T\) average the three wedge values on each unordered triple of host
+vertices. This is an orthogonal projection. Counting all opposite-end
+incidences and removing those using the same third vertex gives
+\begin{align*}
+      \ip{w}{Bw}
+        &=\sum_{i\ne j}g_{ij}g_{ji}-
+             \sum_{i,j,l\ {\rm distinct}}w_{i;jl}w_{j;il}\\
+        &\ge -\|u\|^2 - 2\|Tw\|^2+\|(1-T)w\|^2 .
+\end{align*}
+In fact the second sum is \(3\|Tw\|^2-\|w\|^2\).
+The wedge function \(U_{i;jl}=u_{ij}+u_{il}\) satisfies \(TU=0\) by
+antisymmetry. We have \(\ip{w}{U}=\sum_{i\ne j}g_{ij}u_{ij}=\|u\|^2\), and
+\(\|U\|^2=(d-1)\|u\|^2\) by the zero row sums. Cauchy--Schwarz now gives
+\(\|u\|^2\le(d-1)\|(1-T)w\|^2\). Hence on the remaining space
+the least eigenvalue is at least \(-\max(2,d-2)\ge-\alpha\).
+
+By symmetrization let positive and negative marginals be \(x,r\).
+The centered vectors \(X_f-xh\) have squared norm \(x(1-x)\). Averaging
+the inner products on directed conflicts and applying the least eigenvalue
+bound coordinate by coordinate gives
+\[
+                    r\ge x^2-\frac{\alpha}{k}x(1-x).
+\]
+This bound can be attained whenever its right side is nonnegative.
+Project the coordinate vectors onto the least eigenspace of \(B\), and
+normalize them to unit vectors \(s_f\). The projection has constant positive
+diagonal and every conflict has the same inner product by transitivity.
+The eigenvalue equation gives \(\ip{s_f}{s_g}=-\alpha/k\) on each conflict.
+Take \(X_f=xh+\sqrt{x(1-x)}s_f\), with \(h\) orthogonal to these vectors
+\(s_f\). Setting \(r\) to the positive part of the lower bound works in
+both cases. Since \(Q/P=k/8\), this gives \eqref{eq:compact}.
+Maximizing the two pieces yields the formula. Finally
+\(\alpha/k\to1/\sqrt2\) and \(I/P\to2/3\), proving the limit.
+\end{proof}
+
+In particular \(C<\Lt\) for every \(m\ge5\). For \(5\le m\le7\), substitute
+in Proposition~\ref{prop:compact} and compare with the values in Section~1.
+For \(m\ge8\) use the feasible compact solution below, of positive marginal
+\(\tau=\sqrt2-1\) and negative marginal zero. We have
+\[
+   f_d(\tau)=3-7\tau+(2-6\tau)/d \ge 10/3-8\tau>0 ,
+\]
+so \(z_d<\tau\). For \(m\ge6\) the separation already follows from imposing
+\eqref{eq:gram}--\eqref{eq:laws} without imposing a cover.

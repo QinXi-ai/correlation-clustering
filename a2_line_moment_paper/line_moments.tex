@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern}
+\usepackage[tracking=true]{microtype}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{193650}
+\definecolor{ocean}{HTML}{005E68}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+            pdftitle={Pair moments on line graphs}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Pair moments on line graphs}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{}{\thesection\enspace #1}}
+\renewcommand{\headrulewidth}{0.3pt}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Lt}{L_\triangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ocean}\small\sffamily\textls[90]{RESEARCH NOTE}\quad\textbar\quad 12 DECEMBER 2026}\par
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Pair moments on line graphs\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+On the line graphs of complete graphs the integrality gap of the cluster LP tends to \(4/3\).
+We compute the value obtained by imposing triangle partition laws and a positive
+semidefinite matrix of joint pair events. The new limiting ratio is
+\((9+\sqrt{17})/12\). The proof averages the pair vectors at a fixed host edge
+and reverses the mean component of one list. A matching construction uses
+the kernel of the incidence matrix between pairs and triples. We also compute
+the value of the compact wedge SDP on the same graphs. It has limiting ratio
+\((2+\sqrt2)/3\), which is also the limiting ratio of both semidefinite
+relaxations on certain triangle-free hosts. All limiting statements have
+analytic proofs. Only the exceptional six-vertex host uses a computer-assisted
+optimality certificate.
+\end{abstract}
+
+\section{Three relaxations}
+
+For a simple graph \(H\), take the edges of \(H\) as items. Two distinct
+items form a positive pair if they meet, and a negative pair otherwise.
+Write \(P,Q\) for the numbers of positive and negative pairs, respectively.
+The partition optimum \(I\) counts separated positive pairs and joined
+negative pairs. For together marginals \(y_f\) the objective is
+\[
+             F=\sum_{f\ {\rm positive}}(1-y_f)+\sum_{f\ {\rm negative}}y_f .
+\]
+The cluster LP \cite{cao} minimizes \(F\) over covers of the items. Every
+nonempty item set is an allowed column, the masses are nonnegative, the
+columns containing each item have total mass one, and \(y_f\) is the total
+mass containing both items of \(f\). Write \(L\) for this minimum.
+
+The relaxation of \cite{moments} also requires a unit vector \(h\) and vectors
+\(X_f\) satisfying
+\begin{equation}\label{eq:gram}
+  \|X_f\|^2=\ip{h}{X_f}=y_f,\qquad
+  \ip{X_f}{X_g}=p_T\quad(f\ne g,\ f\cup g=T,\ |T|=3).
+\end{equation}
+Each item triple \(T\) has one number \(p_T\), and its five partition probabilities
+\begin{equation}\label{eq:laws}
+      p_T,\qquad y_f-p_T\quad(f\subset T,\ |f|=2),\qquad
+                        1-\sum_{f\subset T,\,|f|=2} y_f+2p_T
+\end{equation}
+must be nonnegative. Here \(p_T\) gives the probability of joining all three
+items. Only the pair marginals must agree with the cover. Disjoint pairs of
+indices have free inner products subject to the existence of the vectors.
+The signed vectors used in \cite{moments} are \(2X_f-h\). Write \(\Lt\) for this minimum.
+
+Baliga's compact wedge SDP \cite[Appendix O]{baliga}
+retains the vectors and norm identities only for positive pairs, together with
+the negative scalars \(y_f\in[0,1]\). When two positive pairs share an item
+and the third pair \(f\) is negative, the inner product of the two positive
+vectors must be at most \(y_f\). This program has no cover constraint.
+Denote its value by \(C\). We have
+\[
+                           \max(L,C)\le\Lt\le I.
+\]
+The vector condition in this program concerns an induced two-edge path.
+In \eqref{eq:gram} the inner products on a positive triangle are constrained as well.
+
+\paragraph{The lower examples for the cluster LP.}
+For \(H=K_m\), the family of Cao et al.\ \cite{cao}, put \(d=m-2\), so
+\(P=3\binom m3\) and \(Q/P=(d-1)/4\) for \(m\ge3\).
+For \(m\ge5\), \cite[Section 8]{base} gives
+\[
+                          L=P/2,\qquad I=2P/3-5 .
+\]
+Here is a summary of the pair-moment calculation.
+
+\begin{theorem}\label{thm:complete}
+For \(m\ge8\), set
+\[
+             z_d=\frac{6-d+\sqrt{17d^2-44d+36}}{8d}.
+\]
+On \(K_m\) the value is \(\Lt/P=1-z_d\), and
+\[
+      \lim_{m\to\infty}\frac I{\Lt}=\frac{9+\sqrt{17}}{12}.
+\]
+For \(m=7\) the value \(\Lt/P\) is \(751/1280\). For \(m=6\) it is the
+algebraic number specified in Appendix~\ref{sec:six}. It satisfies
+\[
+         0<\Lt/P-0.5633262238194307490789163888969241<10^{-34}.
+\]
+For every \(m\ge6\), dropping the cover constraint leaves this value unchanged.
+\end{theorem}
+
+For completeness, \(m\le3\) gives zero cost. At \(m=4,5\) we have \(L=I\),
+so \(\Lt=I\). For \(m=4\) there are six items and each is in four positive
+pairs. A column of size \(k\) has internal positive count minus internal
+negative count at most \(3k/2\). For \(k\le4\) use \(\binom k2\), for \(k=5\)
+there are two negative pairs, and at \(k=6\) the gain is nine. The sum of
+column sizes with masses is six, so \(L\ge12-9=3\), attained by joining all.
+
+\input{complete}
+\input{compact}
+\input{hosts}
+\appendix
+\input{six}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cao}
+N.~Cao, V.~Cohen-Addad, E.~Lee, S.~Li, A.~Newman, and L.~Vogl.
+Understanding the cluster linear program for correlation clustering.
+In \emph{STOC 2024}, 1605--1616.
+Revised full version, \href{https://arxiv.org/abs/2404.17509v3}{arXiv:2404.17509v3}.
+\bibitem{baliga}
+K.~Baliga. Hardness and hierarchy separations for correlation clustering.
+Author-review draft, version 1.1, 28 November 2026.
+\href{https://doi.org/10.5281/zenodo.24635313}{doi:10.5281/zenodo.24635313}.
+\bibitem{base}
+\emph{The sharp integrality gap of the cluster LP for correlation clustering}.
+Accompanying research manuscript, 12 December 2026.
+\bibitem{moments}
+\emph{Pair moments and a correlation clustering approximation below four thirds}.
+Accompanying research manuscript, 12 December 2026.
+\end{thebibliography}
+\end{document}

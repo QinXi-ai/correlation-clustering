@@ -1,0 +1,4 @@
+# The verification scripts compare SHA-256 hashes of the original file bytes.
+* -text
+*.pdf binary
+*.zip binary

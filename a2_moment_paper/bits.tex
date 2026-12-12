@@ -1,0 +1,54 @@
+\section{Rounding pair vectors}\label{sec:bits}
+
+Use only the remaining vertices, with \(D_v\) fixed as above. Write \(h_R\) for the remaining number of hard pairs, so \(h_R+h_P\le h\). We use the vectors \(u_f\) from Section~\ref{sec:local} for the remaining hard pairs.
+
+The coordinates can be rational in polynomial dimension. Symmetric elimination of a rational positive semidefinite matrix writes it as a sum of nonnegative rational multiples of rank-one outer products of rational vectors. Positive diagonal pivots suffice until the matrix is zero. Each multiplier \(a/b>0\) is a sum of polynomially many rational squares. Expand the integer \(ab\) in base four, using each digit in position \(k\) as that many copies of the square \((2^k/b)^2\). This gives the asserted Gram factorization. The elimination entries have polynomial bit length by the determinant formulas for Schur complements.
+
+\subsection{A common choice of coordinates}
+
+For each coordinate \(j\) take a separate copy of \((0,1]\). The support of a unit vector \(u\) in copy \(j\) is \((0,u_j^2]\), giving total length one over the copies. Subdivide each copy at the endpoints from all vectors and discard unused intervals. Each interval receives an independent exponential clock of rate its length and an independent fair sign. For each vector take the earliest interval in its support, in copy \(j\) say. Its output sign is the interval sign times the sign of \(u_j\). An interval is shared by all vectors selecting it. Convert positive output to bit one, negative output to zero. Each bit is fair, and reversing all interval signs complements every bit.
+
+\begin{lemma}\label{lem:labels}
+For unit vectors \(u,v\) the probability of different bits is at most \(\|u-v\|_2\), and that of equal bits is at most \(\|u+v\|_2\).
+\end{lemma}
+\begin{proof}
+The first interval in the union of their supports is selected proportionally to length. The union has length at least one. If only one vector is hit, the later bit uses an independent sign. On common hits they differ precisely on coordinates of opposite sign. Thus the mismatch probability is at most
+\[
+ \frac12\sum_j |u_j^2-v_j^2|
+      +\sum_{j:u_jv_j<0}\min(u_j^2,v_j^2)
+ \le \frac12\sum_j |u_j-v_j|(|u_j|+|v_j|)
+ \le \|u-v\|_2 .
+\]
+The first inequality follows coordinate by coordinate and the last by Cauchy--Schwarz. Replacing \(v\) by \(-v\) complements its bit for every outcome.
+\end{proof}
+
+The provisional graph \(H\) contains every easy pair and all hard pairs with bit one. Thus \(H\subseteq G\subseteq G^*\). In particular all bad pairs are absent. Let
+\[
+   W=\sum_{\{u,v,w\}\text{ inducing a wedge in }H}
+                      \frac1{\med(D_u,D_v,D_w)} .
+\]
+We use the abbreviations
+\[
+        a_0=2\sqrt{\gamma},\qquad
+        a_1=.22s,\qquad
+        a_2=2.86s.
+\]
+
+\begin{lemma}\label{lem:wedge}
+The expected normalized wedge count satisfies
+\begin{equation}\label{eq:wedge}
+       \E W\le (1+2/\eta+5/2)b
+            +\left(\max\{a_0/4,a_1/2\}+a_2/2\right)h_R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We consider all triples that can induce a wedge. If a bad pair occurs it must be the base. For each such pair \(uv\), there are at most \(\min(D_u,D_v)\) possible centers, and every denominator is at least this minimum. These triples contribute at most \(b\).
+
+On an ambiguous triangle the three bits have a law invariant under simultaneous complementation. A wedge has precisely two ones, so its probability is at most \(1/2\). Apply Lemma~\ref{lem:remaining} to get a contribution at most \((2/\eta+5/2)b\).
+
+Consider the remaining all-good positive triangles. On a nonambiguous hard triangle any two bits differ with probability at most \(a_0\) by the definition of ambiguity and Lemma~\ref{lem:labels}. Each nonconstant bit pattern has exactly two differing pairs. By sign symmetry the wedge probability is at most \(3a_0/4\). On a triangle with one easy and two hard pairs, the hard bits must differ for a wedge and the probability is at most \(a_1\) by Lemmas~\ref{lem:local}(iii) and~\ref{lem:labels}. The remaining possible type is all easy, which yields no wedge. Distribute each bound equally among the hard pairs of its triangle. A fixed hard pair \(uv\) belongs to at most \(\min(D_u,D_v)\) positive triangles, each with denominator at least that minimum. Hence this contribution is at most \(\max(a_0/4,a_1/2)h_R\).
+
+Finally suppose the base is good negative. By Lemmas~\ref{lem:local}(i) and~\ref{lem:labels} the arms are hard and their bits agree with probability at most \(a_2\). The chance both are one is at most \(a_2/2\). Fix a center \(v\) and form a graph on its hard neighbors, joining two if their pair is good negative. This graph is triangle-free. Indeed, a triangle would give three arms \(f,g,h\) at \(v\) whose vectors are pairwise within \(1.43s\) of each other's reversal. The chain \(f,\bar g,h,\bar f\) would imply \(1\le3\cdot1.43s\). Its open neighborhoods are therefore cliques of \(G^*\), since all pairs except good negatives belong to \(G^*\).
+
+For a leaf pair \(xy\) in this graph let \(q_x,q_y\) be the degrees there. We have \(D_y\ge q_x\) because \(y\) is in the clique of neighbors of \(x\), and \(D_x\ge q_y\) likewise. Also \(D_v\ge\max(q_x,q_y)\). Thus \eqref{eq:counting} applies. Summing the bound \(h_v/2\) over centers and multiplying by \(a_2/2\) gives the last term of \eqref{eq:wedge}.
+\end{proof}

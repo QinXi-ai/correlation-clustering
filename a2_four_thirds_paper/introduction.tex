@@ -1,0 +1,57 @@
+\section{Introduction}
+
+Given a complete signed graph, correlation clustering asks for a partition minimizing the number of positive pairs it separates plus the number of negative pairs it puts together \cite{bbc}. The cluster LP of Cao, Cohen-Addad, Lee, Li, Newman, and Vogl \cite{cao} assigns mass to entire clusters. Their lower bound of \(4/3\) comes from the line graphs of complete graphs. In these examples each vertex belongs to two stars, both of mass \(1/2\). This simple fractional solution is difficult to round because the stars compete for their common vertices. We show that no other instance can produce a larger gap.
+
+\paragraph{Problem and notation.}
+Let \(V\) be a finite set with positive weights \(w_i\), and assign a sign \(\sigma_{ij}\in\{+,-\}\) to each distinct unordered pair. A disagreement costs \(w_iw_j\). Let \(I\) be the minimum cost of a partition. A \emph{cover} has a variable \(z_S\) for each nonempty \(S\subseteq V\) and satisfies
+\begin{equation}\label{eq:cover}
+ z_S\ge 0,\qquad \sum_{S\ni i}z_S=1\quad (i\in V).
+\end{equation}
+There is no restriction on signs inside a column \(S\). Write
+\[
+ y_{ij}=\sum_{S\supseteq\{i,j\}}z_S,\qquad
+ \ell_+(y)=1-y,\qquad \ell_-(y)=y.
+\]
+The cluster LP has objective and optimum
+\begin{equation}\label{eq:lp}
+ F(z)=\sum_{i<j}w_iw_j\,\ell_{\sigma_{ij}}(y_{ij}),\qquad
+ L=\min_{z\text{ satisfying }\eqref{eq:cover}}F(z).
+\end{equation}
+Each partition yields a cover with the same cost, so \(L\le I\). The positive graph is a disjoint union of cliques exactly when \(I=0\). Otherwise it contains a triangle with two positive pairs and one negative pair, witnessed by a shortest positive path between two nonadjacent vertices. The cover constraints imply \(y_{ij}+y_{jk}\le 1+y_{ik}\), so such a triangle forces \(L>0\).
+
+\begin{theorem}[Sharp gap]\label{thm:gap}
+For any finite complete signed graph with positive product weights and any cover,
+\[
+                 I\le \frac43 L\le \frac43 F(z).
+\]
+If \(L>0\), then \(I\le4L/3-\min_{i<j}w_iw_j/500000\). The supremum of \(I/L\) over instances of positive optimum equals \(4/3\), already with unit weights.
+\end{theorem}
+
+The gap has a sharp finite-size rate. For \(n\ge3\), the maximum ratio with unit weights and the supremum allowing positive product weights both have the form
+\[
+                             \frac43-\Theta(n^{-3/2}).
+\]
+We obtain an explicit upper bound for every \(n\). For the lower bound we compute both optima on the line graph of \(K_m\). For \(m\ge5\) they satisfy \(L=3\binom m3/2\) and \(I=2\binom m3-5\), so the difference \(4L/3-I\) stays equal to five.
+
+\begin{theorem}[Deterministic rounding]\label{thm:algorithm}
+With unit weights, given an explicit rational cover \(z\), a deterministic algorithm polynomial in the binary input length returns a partition of cost at most \(4F(z)/3\). For \(L>0\) it achieves
+\[
+                 \cost\le \frac43 F(z)-\frac{1}{500000}.
+\]
+\end{theorem}
+
+Appendices~\ref{sec:probability}--\ref{sec:weighted} extend the proof to probability costs and the algorithm to binary-encoded positive rational vertex weights. The weighted algorithm also achieves a relative saving of order \(n^{-3/2}\) compared with \(4F(z)/3\).
+
+Garc\'ia-Soriano and Schohn \cite{gs} give a deterministic algorithm that, for any \(\delta>0\), constructs a polynomial-support feasible cover of cost at most \((1+\delta)L\) in time \(2^{\poly(1/\delta)}n^{\bigO(1)}\). Taking \(\delta=3\eps/4\) gives the following consequence for the input graph alone.
+
+\begin{corollary}\label{cor:approx}
+For every fixed \(\eps>0\), minimum-disagreement correlation clustering on unweighted complete graphs admits a deterministic \((4/3+\eps)\)-approximation in time \(2^{\poly(1/\eps)} n^{\bigO(1)}\).
+\end{corollary}
+
+\paragraph{Where the proof uses the cover.}
+Cao et al.\ \cite{cao} analyze whole-column sampling and a pivot rule that draws a column containing the pivot. Their revised bound is \(1.485\). Garc\'ia-Soriano and Schohn \cite{gs} obtain \(1.3865\) with a conditional pivot rule and a variance inequality. Baliga \cite{baliga} reports the sharp \(4/3\) gap for diamond-free positive graphs. We use both sampling rules and the covariance perspective of \cite{gs}.
+
+Our first step is to stop the whole-column process at a fixed time. Pairs that remain must then be charged against a different budget, which we can minimize anew over covers of the residual graph. At a minimizing cover, copying one row into another and redistributing one row within the support of another give two first-order inequalities. They apply simultaneously to all potential pivots. A second source of correlation comes from a shared random threshold for the positive arms of a pivot. Its covariance contributes two more positive semidefinite matrices. These changes make it possible to pay for every extraction \emph{on average over pivots} at the target factor.
+
+\paragraph{Nature of the proof.}
+Sections~\ref{sec:budget} and~\ref{sec:reduction} reduce the bound to a scalar inequality. Sections~\ref{sec:functions} and~\ref{sec:cert} prove it by a rational certificate, reconstructed in Appendix~\ref{sec:repro}. No floating-point result enters the proof. Section~\ref{sec:uniform} proves a uniform saving. Section~\ref{sec:algorithm} replaces global minimization by local changes on a finite grid. Sections~\ref{sec:sharp} and~\ref{sec:finite} determine the order of convergence for unit weights. The proof uses a second stopping time to exploit the different survival probabilities of positive and negative pairs. Appendix~\ref{sec:weightedrate} obtains the same rate with arbitrary product weights by controlling the survival of a third vertex conditional on a pair.

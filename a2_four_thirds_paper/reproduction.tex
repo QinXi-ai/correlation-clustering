@@ -1,0 +1,91 @@
+\section{Reconstructing the finite certificate}\label{sec:repro}
+
+This appendix specifies the finite calculation in Lemma~\ref{lem:triples}. The input data for the inequality are \eqref{eq:log}, \eqref{eq:budgets}, \eqref{eq:positive}--\eqref{eq:negative} and the following subdivisions. All other quantities are derived from them. The supplementary files provide two implementations and a separate check using a different triangulation.
+
+\subsection{Initial tetrahedra}
+
+For each assignment of labels \(\mathrm N,\mathrm D,\mathrm L,\mathrm R,\mathrm T\) to \(a,b,c\), intersect the three intervals with the order and feasibility constraints of \eqref{eq:ordered}. Try both closed sides of every cut specified in Section~\ref{sec:cert}. Count \(b+c=1\) only once. Every resulting cell is a bounded intersection of rational half-spaces. Use the following deterministic construction.
+\begin{enumerate}
+\item Solve each triple of independent boundary planes and retain each distinct feasible intersection. Sort these vertices lexicographically. Skip cells of dimension less than three.
+\item Form the facets by taking the distinct sets of at least three vertices on a bounding plane. Choose as apex the first vertex maximizing \(\sum_{F\ni p}(|F|-2)\) over facets \(F\) containing it.
+\item For each facet \(F\) avoiding the apex, let \(q\) be its first vertex. Enumerate every two-vertex intersection of \(F\) with another facet. For each such edge avoiding \(q\), cone it to \(q\), then cone the resulting triangle to the apex.
+\end{enumerate}
+A ray from the apex through an interior point ends in an opposite facet. The same argument in a polygonal facet proves coverage by the second coning step. Lower-dimensional pieces are covered by closure, since each ordered sign domain contains the common strict interior point \((.3,.4,.5)\). The original local score is continuous across the internal cuts, and the face at one was treated separately in Lemma~\ref{lem:triples}.
+
+\paragraph{An independent volume check.}
+For each sign assignment, the checker verifies that each listed tetrahedron is nondegenerate and contained in its specified cell. It separates every pair of distinct tetrahedra of the same signing by a plane. It suffices to find a nonzero integer direction for which the open projection intervals are disjoint. Face normals and cross products of edge directions supply such witnesses.
+
+To verify total volume let \([l_x,h_x]\) be the full range for coordinate \(x\) of the given sign. For fixed \(b\) put \(m=\min(b,h_a),\,v=\max(b,l_c)\), and \(f(x,z)=(1-b+x-z)_+^2\). The section in \((a,c)\) is \([l_a,m]\times[v,h_c]\) cut by \(c-a\le1-b\). Its area is
+\[
+         \tfrac12\{f(m,v)-f(l_a,v)-f(m,h_c)+f(l_a,h_c)\}.
+\]
+Integrate for \(\max(l_a,l_b)\le b\le\min(h_b,h_c)\), breaking at \(h_a,l_c\) if interior. The integrands are truncated squares of affine functions with explicit cubic primitives. This gives exactly the sum of absolute tetrahedral determinants divided by six in each of the eight cases. A finite union of closed tetrahedra inside a full-dimensional convex polytope with its full volume covers the polytope.
+
+\subsection{All required bisections}
+
+Only ten initial tetrahedra need cuts. Table~\ref{tab:trees} gives their ordered vertices and trees. For each listed tetrahedron the same tree applies to every minimum choice at the indicated endpoint. All unlisted tetrahedra use the one-leaf tree. Label the vertices of the current tetrahedron \(0,1,2,3\) in their displayed order. The dot is a leaf. Each other character is the hexadecimal digit \(4i+j\) with \(i<j\), indicating a bisection of edge \(ij\). In preorder, process first the child with vertex \(j\) replaced by the midpoint, then the child with \(i\) replaced. Retain vertex indices within each child.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All nontrivial subdivisions. Divide each coordinate in the upper block by 1200. The upper and lower endpoints are \(a\) and \(\max(0,b+c-1)\), respectively.}\label{tab:trees}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(A=(198,198,1200)\) & \(F=(489,711,978)\) & \(K=(600,900,900)\)\\
+\(B=(222,222,978)\) & \(G=(600,600,600)\) & \(L=(756,978,978)\)\\
+\(C=(300,600,900)\) & \(H=(600,600,978)\) & \(M=(978,978,1200)\)\\
+\(D=(378,600,978)\) & \(I=(600,600,1200)\) & \\
+\(E=(400,800,800)\) & \(J=(600,822,978)\) & \\
+\bottomrule
+\end{tabular}\par\medskip
+\begin{tabular}{@{}cc>{\ttfamily}l>{\ttfamily}l@{}}
+\toprule
+Types & Vertices & \normalfont Upper endpoint & \normalfont Lower endpoint\\
+\midrule
+LLR & BCGH & . & 3.3.7.3.7.2.3.b7...\\
+LLT & ADHI & 6.. & 26.6..611....\\
+LRR & CEGH & 7.. & 3.3.b3...\\
+LRR & EFHJ & 3.. & 3..\\
+LRR & EGJK & 23.373..... & 2..\\
+LRR & EGHJ & 32... & 3..\\
+LRT & DFHI & 6.2.. & 2.6..\\
+LRT & FHIJ & 71..3.. & 71..3..\\
+RRT & HIJL & 32... & 32...\\
+RRT & HILM & 2.. & 2..\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Integer verification}
+
+The following pseudocode suffices to reproduce the sign test with exact polynomial arithmetic. Use the degree bound \(d=15+\#\mathrm T\) throughout, or take the actual degree of each polynomial.
+
+\begin{quote}\small
+\textbf{For each} initial tetrahedron and each endpoint in \eqref{eq:ordered}\\
+\hspace*{1em}\textbf{For each} endpoint choice in the product of intervals \eqref{eq:interval}\\
+\hspace*{2em}Substitute the signed functions and choices into \eqref{eq:local}.\\
+\hspace*{2em}Multiply by \(\Phi\) and cancel the copy denominators to obtain \(P_1\).\\
+\hspace*{2em}\textbf{For each} leaf of the prescribed tree\\
+\hspace*{3em}Substitute its vertices into \eqref{eq:bern} and clear positive denominators.\\
+\hspace*{3em}Require every coefficient of the expanded form to be nonnegative.
+\end{quote}
+
+The symbolic generator stores the coefficient of \(X^\alpha\) multiplied by \(\prod_i\alpha_i!\), up to a common positive integer factor. These are scaled Bernstein coefficients. It factors the matrix with columns \((p_i,1)\) into elementary operations. In a shear \(X_i\gets X_i+rX_j\), on a line of indices with the other exponents fixed, the new entry at exponent \(k\) of \(X_j\) is
+\(\sum_{l=0}^k\binom{k}{l}r^{k-l}v_l\). This follows by the binomial theorem. Along a bisected edge successive adjacent averages give the two boundary sequences of the de Casteljau triangle and hence the two child restrictions.
+
+The independent checker accepts only vertices and trees as input. It uses the joint probabilities from \eqref{eq:joint2} and the other conditional laws in Section~\ref{sec:cert}. On each leaf it sets \(X_3=1\) in \(\mathcal H\). A homogeneous degree-\(d\) monomial then corresponds to a unique monomial of degree at most \(d\) in three indeterminates. Evaluate the latter polynomial \(f\) on all nonnegative integer triples of sum at most \(d\). For the grid point \((i,j,k)\), take barycentric weights proportional to \((i,j,k,1)\) and multiply the function value by \((1+i+j+k)^d\), up to a common positive factor to clear denominators. Recover its coefficients by the Newton identity
+\[
+ d! f(X)=\sum_{|\alpha|\le d}
+ \frac{d!}{\alpha_0!\alpha_1!\alpha_2!}
+ \Delta^\alpha f(0)\prod_{i=0}^2 X_i^{\underline{\alpha_i}},
+ \qquad x^{\underline{k}}=\prod_{j=0}^{k-1}(x-j).
+\]
+Here \(\Delta_i f(X)=f(X+e_i)-f(X)\). The identity follows by taking the univariate Newton expansion along each axis. The checker expands the falling factorials and tests all coefficient signs. It also compares the reconstructed value at \((11,7,5,1)\), outside the grid, with a direct evaluation on every leaf. The coefficient signs imply the result for real coordinates throughout each leaf.
+
+\paragraph{Reproduction.}
+Use Python 3.10 or newer at the root of the supplement. The first command checks the mesh in \nolinkurl{a1_search_results/a2_prefix_mesh.json}. The second builds the proof from scratch. The third compares all coefficient arrays after degree elevation.
+\begin{quote}\small\ttfamily
+\detokenize{python -I -S -O a2_prefix_replay.py}\\
+\detokenize{python -I -S -O a2_prefix_certificate.py}\\
+\detokenize{python -I -S -O a2_prefix_consistency.py}
+\end{quote}
+The command \code{python -I -S -O a2_prefix_manuscript_check.py} reads the two tables from the \LaTeX{} sources and recomputes both sets of counts by homogeneous multiplication. The formulas are transcribed independently in the checker. Run \code{python -I -S a2_prefix_verify_all.py} for all checks, including an alternative triangulation with 299 tetrahedra, 645 leaves and 649,909 coefficients, and tests of the rounding algorithm in \code{a2_gapexp_constructive.py}.

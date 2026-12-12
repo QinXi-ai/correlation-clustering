@@ -1,0 +1,188 @@
+\section{Comparison with lifted relaxations}\label{sec:lifts}
+
+We give several sufficient conditions for feasibility in the relaxation defining
+\(L_\triangle\). Each construction preserves the pair marginals and hence the
+objective. Theorem~\ref{thm:main} therefore bounds the integrality gap of each
+of these stronger relaxations by \(4/3-2\cdot10^{-22}\).
+
+\paragraph{Four-vertex laws.}
+Suppose consistent partition laws are given on all sets of at most four vertices,
+with \(y=x(z)\) for a cover. Put \(U_0=1\) and \(U_f=2X_f-1\) for each pair \(f\).
+Every entry \(\E[U_fU_g]\) is defined, including for disjoint pairs.
+If the resulting matrix is positive semidefinite, restriction to triples
+and retention of this matrix give \eqref{eq:pairgram}. Positive semidefiniteness
+of the full matrix is an additional hypothesis.
+
+\paragraph{Boolean pseudoexpectations.}
+We use the conventions of \cite[Appendix~A]{baliga}. A degree-\(D\)
+pseudoexpectation \(\widetilde{\E}\) is a linear functional on polynomials of
+degree at most \(D\), normalized at \(1\) and nonnegative on squares.
+For each equality \(g=0\) it annihilates \(gq\), and for each inequality
+\(g\ge0\) it is nonnegative on \(gq^2\), whenever the indicated product has
+degree at most \(D\). Each Boolean variable \(u\) has the equality \(u^2=u\).
+
+\paragraph{The standard formulation with a cover.}
+Take a degree-four pseudoexpectation in Boolean separation variables \(d_f\)
+with \(0\le d_f\le1\) and all triangle inequalities. Put \(X_f=1-d_f\) and
+require a cover with \(x_f(z)=y_f=\widetilde{\E}X_f\). For the three together
+indicators \(A,B,C\) of a triple \(T\), multiply the triangle row
+\(1-A-B+C\ge0\) by \(A^2\). Boolean reduction gives
+\(\widetilde{\E}[AB]\le\widetilde{\E}[AC]\).
+Permuting the variables shows that all three mixed moments coincide.
+Call their common value \(p_T\). Both \(AB\) and \(A(1-B)\) equal their
+squares modulo the Boolean equalities through degree four, so
+\(0\le p_T\le\min_{f\subset T}y_f\). The remaining triangle probability is
+\[
+  1-\sum_{f\subset T}y_f+2p_T
+    =\widetilde{\E}\big[(1-C)^2(1-A-B+C)\big]\ge0 .
+\]
+Thus the triangle laws are valid. The matrix with entries
+\(\widetilde{\E}[U_fU_g]\), using the same constant and signed indicators
+as above, satisfies \eqref{eq:pairgram} and is positive semidefinite by
+nonnegativity on squares of linear polynomials.
+
+\paragraph{Orthogonality of intersecting columns.}
+Consider a theta relaxation on the graph of intersecting columns. In addition
+to a cover \(z\), require a positive semidefinite matrix \(Z\) indexed by
+nonempty sets with
+\[
+ Z_{SS}=z_S,\qquad \sum_{S\ni i}Z_{SR}=z_R\quad(i\in V,\ R\ne\varnothing),
+ \qquad Z_{SR}=0\quad(S\ne R,\ S\cap R\ne\varnothing).
+\]
+Write \(Z\) as the Gram matrix of vectors \(v_S\). For nonempty \(A\) put
+\(w_A=\sum_{S\supseteq A}v_S\). The vectors \(w_{\{i\}}\) have every mutual
+inner product, including their squared norms, equal to one by the row
+equations. Denote this common unit vector by \(h\). For \(A\cap B\ne\varnothing\)
+orthogonality gives
+\[
+     \langle w_A,w_B\rangle=\sum_{S\supseteq A\cup B}z_S .
+\]
+Hence \(\langle h,w_f\rangle=\|w_f\|^2=y_f=x_f(z)\).
+Set \(p_T=\sum_{S\supseteq T}z_S\), so \(0\le p_T\le\min_{f\subset T}y_f\).
+The last triangle probability is nonnegative because
+\[
+    1-\sum_{f\subset T}y_f+2p_T
+      =\left\|h-\sum_{f\subset T}w_f+2w_T\right\|^2 .
+\]
+The Gram matrix of \(h\) and \(2w_f-h\) now gives \eqref{eq:pairgram}.
+Entrywise nonnegativity of \(Z\) would already imply the required
+orthogonality, since for \(i\in R\) the summand \(Z_{RR}\) exhausts the row sum.
+
+In the cluster formulation of \cite[Appendix~A]{baliga}, the only polynomial
+constraints are the Boolean equalities for the column variables and the
+cover equations. At degree four, take \(z_S\) to be the first moment of
+the variable \(u_S\) and \(Z_{SR}=\widetilde{\E}[u_Su_R]\). The cover
+equations, also multiplied by \(u_R\), give the required sums.
+The Boolean equalities give the diagonal, and squares give positive
+semidefiniteness and \(Z_{SR}=\widetilde{\E}[(u_Su_R)^2]\ge0\).
+Consequently degree four of the cluster formulation suffices without
+adding any inequalities.
+
+\subsection{The degree-two cluster formulation has gap exactly four thirds}
+
+Let \(L^{\rm cl}_2\) denote the minimum cost for the preceding column
+equalities at degree two. First moments form a cover since
+\(\widetilde{\E}u_S=\widetilde{\E}u_S^2\ge0\). Thus
+\(L\le L^{\rm cl}_2\le I\) and \cite{main} gives \(I\le4L^{\rm cl}_2/3\).
+We show that this factor is sharp.
+
+Let the objects be the edges of a simple \(d\)-regular graph \(H\), \(d\ge4\).
+Two objects form a positive pair precisely when they meet. Write
+\(P=|V(H)|\binom d2\) for the number of positive pairs. Set
+\[
+ k=d-1,\qquad b=\frac{1}{4k^2},\qquad a=\frac12-\frac1{4k},\qquad
+ r=\sqrt{a(1-a)} .
+\]
+Take orthonormal vectors \(h\) and \(e_i\) for \(i\in V(H)\), with \(h\)
+representing the constant \(1\). Assign to the full star at \(i\) the vector
+\(a h+r e_i\), and to each two-edge subset of this star the vector
+\(b h-(r/k)e_i\). Give all other columns the zero vector. The assignments
+are unambiguous since distinct stars share at most one edge.
+
+Define the first and second moments by inner products with \(h\) and
+between the assigned vectors, respectively. The resulting functional is
+normalized and nonnegative on squares of affine forms. Each vector has
+squared norm equal to its inner product with \(h\), since
+\(r^2=a(1-a)=k^2 b(1-b)\). For an object \(ij\), the star at \(i\) and
+the \(k\) two-edge subsets there containing \(ij\) contribute
+\((a+kb)h=h/2\) in total. The other endpoint supplies the remaining
+\(h/2\). Taking inner products with \(h\) and every column vector verifies
+the cover equations against every affine multiplier. These checks exhaust
+the degree-two requirements. In particular, two intersecting full stars
+have inner product \(a^2>0\), which the orthogonality condition forbids.
+
+Every positive pair has together mass \(a+b\) and every negative pair
+has mass zero. Thus \(L^{\rm cl}_2\le P(1-a-b)\).
+For \(H=K_m\), \(m\ge5\), we have \(P=3\binom m3\) and
+\(I=2\binom m3-5\) by \cite[Section~8]{main}. As \(m\to\infty\),
+\[
+      \frac{I}{L^{\rm cl}_2}\ \ge\
+      \frac{2\binom m3-5}{3\binom m3(1-a-b)}\ \longrightarrow\ \frac43 .
+\]
+
+One can even make the excess over \(L\) exponentially small in \(m\).
+In each star use all proper subsets of size at least two in place of
+the two-edge subsets. The same formulas work with \(k=2^{d-1}-2\),
+the number of these subsets containing a fixed edge. A positive pair
+belongs to \(2^{d-2}-1=k/2\) of them, giving together mass
+\(a+kb/2=1/2-1/(8k)\). For \(K_m\) we have \(L=P/2\), so
+\(0\le L^{\rm cl}_2-L\le P/(8k)=o(1)\) and \(4L^{\rm cl}_2/3-I\to5\).
+Padding with isolated objects uses singleton vectors \(h\) and gives
+the same lower examples for all intermediate orders. Since
+\(L^{\rm cl}_2\ge L\), the finite-order upper bound from \cite{main}
+also applies. The worst ratio on \(n\) objects at degree two is
+\(4/3-\Theta(n^{-3/2})\).
+
+The same construction applies whenever \(d\to\infty\) and
+\(I\ge(2/3-o(1))P\). This includes the explicit high-girth regular
+family of \cite[Appendices~K and~L]{baliga}. For girth greater than \(4d\)
+and least adjacency eigenvalue at least \(-2\sqrt{d-1}\), the spectral
+bound there gives \(I\ge |V(H)|(d^2/3-d/4-d\sqrt{d-1}/4)\).
+
+The \(4/3-o(1)\) lower bounds for Sherali--Adams and local partition
+laws in \cite{baliga} do not impose the global positive semidefinite
+moment condition used here. The separate \(52/49-o(1)\) lower bound
+for linear-degree sum of squares is compatible with Theorem~\ref{thm:main}.
+
+\subsection{Degree four on the two high-girth families}
+
+For the explicit regular and randomly pruned families of signed line
+graphs in \cite[Appendix~M]{baliga}, the degree-six cluster bounds there
+also hold at degree four. In particular the limiting gap is at most
+\(16/15\), taking the size limit before the degree of the base graph
+tends to infinity. We give the change needed in that proof. The next
+subsection gives a stronger limiting bound by a different argument.
+
+Fix a degree-four column pseudoexpectation. For intersecting distinct
+columns \(S,R\), orthogonality gives
+\(\widetilde{\E}[(u_Su_R)^2]=0\). Cauchy--Schwarz on polynomials of
+degree at most two gives \(\widetilde{\E}[u_Su_R q]=0\) for every
+\(\deg q\le2\). Consequently any sum \(U\) over a subfamily of columns
+containing a fixed object satisfies
+\(\widetilde{\E}[(U^2-U)q]=0\) for all such \(q\). The diagonal terms
+cancel by the Boolean equalities and every cross term vanishes.
+
+Use the assignment of each edge in each column to an endpoint from
+\cite[Appendix~K]{baliga}. For an edge \(e=ij\) the indicator \(J\)
+of assignment to \(i\) sums the columns containing \(e\) that assign it
+to \(i\). Assignment to \(j\) is \(1-J\) by the cover equation. Take
+one incident edge slot at each of \(i,j\) and let \(U,V\) indicate
+assignment of those slots to \(i,j\), respectively, with empty slots
+giving zero. The slack in the edge inequality of \cite[Appendix~M]{baliga} is
+\[
+ Q=U+V-UV-UJ-V(1-J)=U-UV-UJ+VJ .
+\]
+On the Boolean cube this is \(U(1-V)\) for \(J=0\) and \(V(1-U)\)
+for \(J=1\). Thus \(Q^2-Q\) reduces to zero under the three Boolean
+equalities. Each reduction uses a multiplier of degree at most two,
+so \(\widetilde{\E}Q=\widetilde{\E}Q^2\ge0\).
+
+This proves the required inequality for each choice of slots without
+a law on three column labels. The remaining label arguments use only
+two objects. For objects \(e,f\), the entries \(Z_{SR}\) with \(S\ni e\)
+and \(R\ni f\) are nonnegative with marginals \(z_S,z_R\) by the
+multiplied cover equations. These give the two-label laws, including
+agreement on repeated objects. The gain bound, averaging over slots,
+and the spectral and discrepancy estimates in \cite[Appendix~M]{baliga}
+then apply unchanged, since they use only these identities and
+positive semidefiniteness on affine forms.

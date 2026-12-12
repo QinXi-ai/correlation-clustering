@@ -1,0 +1,44 @@
+\section{Probability costs}\label{sec:probability}
+
+We record an extension in which a pair may have nonzero costs for both decisions. For each \(i<j\) let \(\pi_{ij}\in[0,1]\). Separating the pair costs \(w_iw_j\pi_{ij}\) and joining it costs \(w_iw_j(1-\pi_{ij})\). Interpret \(\pi_{ij}\) as the probability of a positive sign, and take \(\pi_{ii}=1\). Write \(\mu_{ij}(+)=\pi_{ij}\), \(\mu_{ij}(-)=1-\pi_{ij}\), and use a bar for expectation over this sign. For example,
+\[
+ \bar\ell_{ij}(y)=\pi_{ij}(1-y)+(1-\pi_{ij})y,\qquad
+ \bar B_{ij}(y)=\pi_{ij} B_+(y)+(1-\pi_{ij}) B_-(y).
+\]
+Define \(F,L,I\) using these costs.
+
+\begin{corollary}\label{cor:probability}
+The sharp upper bound \(I\le4L/3\) and strictness when \(L>0\) hold for probability costs. If the majority graph of pairs with \(\pi_{ij}\ge1/2\) is a disjoint union of cliques, \(I=L\). Otherwise the additive saving in Theorem~\ref{thm:gap} also holds. With unit vertex weights, rational probabilities and an explicit rational cover, deterministic polynomial-time rounding achieves \(4F(z)/3\), saving at least \(1/500000\) in the latter case.
+\end{corollary}
+
+\begin{proof}
+The prefix calculation is linear in the costs and budgets. For the residual inequality take a counterexample of minimum order. Fix its weights and maximize \(I-\sum_{i<j}w_iw_j\bar B_{ij}(y_{ij})\) over probabilities and covers. The domain is compact, and \(I\) is the minimum of finitely many affine functions of the probabilities. Thus a maximum exists. Its cover minimizes the averaged budget for the chosen probabilities. Every sign of positive probability satisfies \eqref{eq:admissible}. Indeed, transferring the entire mass \(x>0\) of a violating sign to its opposite would decrease the budget by more than \(xw_iw_j\), while changing the cost of any partition by at most \(xw_iw_j\).
+
+Average \eqref{eq:local} over three \emph{independent} signs, one for each pair position in the triple, even if two positions refer to the same unordered pair. This is valid pointwise by Lemma~\ref{lem:triples}. There are three facts to check when summing the averaged inequality.
+\begin{enumerate}
+\item Independence replaces \(G,u,V_0\) in \eqref{eq:variations} by their separate averages. These are exactly the row inequalities for \(\bar B\), since \(\bar G=-\bar B'\).
+\item For a fixed pivot \(i\), index the Gram matrices by \((j,s)\) with \(\mu_{ij}(s)>0\). Give that index weight \(w_j\mu_{ij}(s)\), hit indicator \(X_j\), and threshold determined by \((s,y_{ij})\). The same \(W\) is used at every index. The Gram argument for \eqref{eq:gram} proves nonnegativity of the averaged sum, including the terms with two copies of one vertex.
+\item In the actual extraction, independently sample one sign on each pivot arm and use the rule for that sign. For \(j\ne k\) the averaged \(D_i(j,k)\) equals the expected surplus with the \emph{fixed} costs and budget of \(jk\). Even if \(i=j\) or \(i=k\), the opposite pair's averaging concerns only that fixed cost and budget. For \(j=k\), couple two formal selections using the same hit and threshold and separate coins, with their respective sampled signs. Their joint probability \(J\) is at most \((m_a+m_b)/2\). Thus the formal diagonal contributes \(2J-m_a-m_b\le0\).
+\end{enumerate}
+Summation as in Proposition~\ref{prop:local} gives a contradiction. Thus the residual bound and \eqref{eq:margin} hold with averaged costs, budgets and functions \(\bar f_{ij}\). Denote the corresponding weighted sum of \(\bar f_{ij}\) by \(\bar\D\).
+
+If the majority graph is a disjoint union of cliques, its components simultaneously attain the individual minima of all pair costs, proving \(I=L\). Otherwise normalize the smallest pair weight to one. For \(\bar\D>.001\), \eqref{eq:margin} suffices. For \(\bar\D\le.001\) use the majority signing. On each pair with probability \(\pi\), put \(\delta=\min(\pi,1-\pi)\) and write \(f^*\) for the majority sign's function. Then
+\[
+ f_+(y)+f_-(y)=\tfrac{15}{64}+(y-1/8)^2+y^2(1-y),\qquad
+ \bar f\ge(1-2\delta)f^*+2\delta\cdot\tfrac{15}{128}.
+\]
+Since \(\bar f\le.001\), we have \(f^*\le\bar f\). Thus the majority signing has \(\D\le.001\) and admits the saving \eqref{eq:near-margin}. The change of signing alters each of the costs of the given cover and any fixed partition by at most \(\sum_{i<j}w_iw_j\delta_{ij}\le64\bar\D/15\). Even using the algorithmic saving of \(.01\), this leaves
+\[
+             .01-(1+4/3)\cdot64\cdot .001/15>1/500000 .
+\]
+This proves the claim when the defect is small, including the unit-weight algorithm.
+
+In the large-defect case the unit-weight algorithm uses Section~\ref{sec:algorithm} with averaged budgets, derivatives and costs. Treat a transfer off a violating sign as a flip. At most \(N\) such transfers concern mixed pairs, and each pure flip saves more than one. The derivative bounds and diagonal restoration are unchanged. For each pivot, enumerate threshold intervals using all supported arm types. Given the pivot, column and interval, selections of distinct vertices are independent, with probabilities \(\lambda_j\) obtained by averaging the two conditional rules. The conditional surplus on \(jk\), for \(j\ne k\), is
+\[
+  (\bar B_{jk}-\pi_{jk})(\lambda_j+\lambda_k)
+       +(3\pi_{jk}-1-\bar B_{jk})\lambda_j\lambda_k .
+\]
+One can fix each selection by conditional expectation. All probabilities and sums have polynomial bit length, and the two losses of \(\epsilon_0\) leave the same guarantee as in Theorem~\ref{thm:algorithm}.
+\end{proof}
+
+The supplement includes a rational implementation in \code{a2_probability_round.py} and exact tests in \code{a2_probability_test.py}.

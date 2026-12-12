@@ -1,0 +1,96 @@
+\section{Stopping the column process}\label{sec:budget}
+
+For a signing and a cover, let
+\[
+        \B(z)=\sum_{i<j} w_iw_j B_{\sigma_{ij}}(y_{ij})
+\]
+where \(B_+, B_-\) are functions to be specified. Our intermediate objective is the universal residual inequality
+\begin{equation}\label{eq:residual}
+                  I\le \B(z) \qquad\text{for every instance and every cover.}
+\end{equation}
+We first determine how large the budgets can be.
+
+\begin{lemma}[A finite prefix]\label{lem:prefix}
+For \(h>1\) define
+\[
+ \kappa_+(y)=\frac{2(1-y)}{2-y},\qquad
+ \kappa_-(y)=\frac{y}{2-y},\qquad
+ \widehat B_\sigma(y)=\kappa_\sigma(y)
+       +\br{\tfracfour\ell_\sigma(y)-\kappa_\sigma(y)}h^{2-y}.
+\]
+If \eqref{eq:residual} holds, then for every input cover
+\begin{equation}\label{eq:slack}
+ I\le \tfracfour F(z)-
+   \sum_{i<j}w_iw_j h^{-(2-y_{ij})}
+       \bigl(\widehat B_{\sigma_{ij}}(y_{ij})-B_{\sigma_{ij}}(y_{ij})\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Run an independent Poisson clock of rate \(z_S\) for each column up to time \(\log h\). On each ring make one part of all still unassigned members of the column, skipping an empty set. For a pair with overlap \(y\), the rates of hitting both vertices and of hitting exactly one are \(y\) and \(2(1-y)\). The pair survives with probability \(h^{-(2-y)}\). Conditional on a hit, its first hit determines its disagreement with probability \(\kappa_\sigma(y)\).
+
+Restrict the cover to the surviving vertices, discarding empty columns and adding masses of coincident columns. Every remaining row still has mass one, and the overlaps of surviving pairs are unchanged. Use an optimal partition on the survivors and bound its total cost by \eqref{eq:residual}. This includes the possible outcome that no vertex was assigned. The contribution of each initial pair to this bound on expected total cost, per unit weight, is
+\[
+ (1-h^{-(2-y)})\kappa_\sigma(y)+h^{-(2-y)}B_\sigma(y)
+ =\tfracfour\ell_\sigma(y)-h^{-(2-y)}(\widehat B_\sigma(y)-B_\sigma(y)).
+\]
+Every outcome is a partition, so its expected cost is at least \(I\). This gives \eqref{eq:slack}.
+\end{proof}
+
+\subsection{Rational budgets}
+
+From now on \(h=(131/100)^2\), \(s=2-y\), and \(\beta=h^{3/2}=2.248091\).
+All finite decimals denote exact rationals. Write
+\[
+ R(s)=\frac{h^s-1}{s},\quad
+ P(s)=10^{-9}\sum_{j=0}^6 c_j s^j,\quad
+ P_*(s)=P(s)+R(3/2)-P(3/2).
+\]
+We take \(c_j=\lfloor 10^9(\log h)^{j+1}/(j+1)!\rfloor\). In ascending order these integers are
+\begin{equation}\label{eq:log}
+ (540054274,\ 145829309,\ 26251914,\ 3544364,\ 382829,\ 34458,\ 2658).
+\end{equation}
+For a rational check, put \(x=31/231\) and \(l=4\sum_{j=0}^7 x^{2j+1}/(2j+1)\).
+The series for \(4\operatorname{arctanh}x=\log h\) gives
+\(l<\log h<l+4x^{17}/(17(1-x^2))\). Both endpoints give exactly \eqref{eq:log}.
+The offset \(P_*-P\) is \(324541/96000000000\). Put \(\theta=3/500\) and set
+\[
+  f_+(y)=(1-y)(y-1/2)^2,\qquad f_-(y)=y,\qquad
+  \D(z)=\sum_{i<j} w_iw_j f_{\sigma_{ij}}(y_{ij}).
+\]
+We deduct a multiple of this nonnegative quantity from our budgets,
+\begin{equation}\label{eq:budgets}
+ \begin{aligned}
+ B_+(y)&=(1-y)\bigl[4+2(1-2y)P_*(2-y)\bigr]/3-\theta f_+(y),\\
+ B_-(y)&=y\bigl[4+(5-4y)P(2-y)\bigr]/3-\theta f_-(y),\qquad
+ G_\sigma(y)=-B_\sigma'(y).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Budget bounds]\label{lem:budget}
+On \(0\le y\le1\) we have \(B_\sigma(y)+\theta f_\sigma(y)\le\widehat B_\sigma(y)\). Moreover,
+\(B_+(1)=0\), and \(g=G_+(1)=123038094083/144000000000>0\).
+A type \((\sigma,y)\) satisfying
+\begin{equation}\label{eq:admissible}
+                  B_\sigma(y)\le 1+B_{-\sigma}(y)
+\end{equation}
+must have \(y\in[.165,1]\) on positives and \(y\in[0,.705]\) on negatives.
+\end{lemma}
+\begin{proof}
+Put \(B_\sigma^0=B_\sigma+\theta f_\sigma\). Replacing \(P,P_*\) by \(R\) in \(B_\sigma^0\) gives \(\widehat B_\sigma\). The series of \(T=R-P\) has nonnegative coefficients, so \(T\) is positive and increasing on \([1,2]\). This gives the negative budget bound immediately. For the positive bound use
+\[
+ \widehat B_+(y)-B_+^0(y)
+       =\tfrac23(1-y)(1-2y)\bigl(T(2-y)-T(3/2)\bigr)\ge0,
+\]
+where the last two factors have the same sign. Substitution at one gives \(g=(4-2P_*(1))/3-\theta/4\). At \(y=1/2\) the positive budget and its upper envelope agree to first order.
+
+For the range restriction put \(P_0(s)=(540+145s+26s^2+3s^3)/1000\).
+For \(s\ge0\) we have \(P_*(s)\ge P(s)\ge P_0(s)\). For \(0\le y\le .165\),
+\[
+ 3(B_+^0-B_-^0-1)\ge 1-8y+(2-11y+8y^2)P_0(2-y)>0.
+\]
+The quadratic factor is positive and decreasing there and the right side is above \(.047\) at the upper endpoint. With \(v=1-y\in[0,.295]\) we have
+\[
+ 3(B_-^0-B_+^0-1)\ge 1-8v+(1+5v-8v^2)P_0(1+v)>0.
+\]
+In this interval \(B_+^0\) has a nonpositive coefficient of \(P_*\). The displayed lower bound has only negative nonconstant coefficients after expansion and exceeds \(.023\) at \(v=.295\). Reinstating the deductions reduces either bound by at most \(3\theta=.018\), proving both exclusions.
+\end{proof}

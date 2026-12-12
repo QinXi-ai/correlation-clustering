@@ -1,0 +1,154 @@
+\section{Reflection at a host edge}\label{sec:complete}
+
+Average over all permutations of the \(m\) host vertices, averaging Gram
+matrices, cover masses and local probabilities. This preserves feasibility
+and the objective. Write \(y,r\) for the common positive and negative
+marginals. Use \(p,a,q,b,c\) for the probabilities of joining all three
+items when their three host edges form a triangle, a three-edge star, a
+three-edge path, a two-edge path with a disjoint edge, or a matching,
+respectively. For example, \eqref{eq:laws} implies
+\[
+                       p\ge(3y-1)/2,\qquad q\le r .
+\]
+The notation \(X_{i;jk}\) refers to the vector for the pair of items \(ij,ik\).
+
+\begin{lemma}\label{lem:reflect}
+Define \(f_d(x)=4x^2+(1-6/d)x-(1-2/d)\). The Gram and triangle constraints imply
+\begin{equation}\label{eq:quad}
+                            f_d(y)\le 4(1-1/d)r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a host edge \(ij\). For each of the \(d\) other vertices \(k\), put
+\[
+        U_k=X_{i;jk}-yh,\qquad V_k=X_{j;ik}-yh .
+\]
+Write \(\bar U,\bar V\) for the means over \(k\).
+Each \(U_k,V_k\) has squared norm \(y(1-y)\). The inner product
+\(\ip{U_k}{V_l}\) is \(p-y^2\) when \(k=l\), and \(q-y^2\) otherwise.
+Reflect the second list by replacing \(V_k\) by \(V_k-2\bar V\), preserving
+its total squared norm. Then
+\begin{align*}
+ 0 &\le \frac1{2d}\sum_k\|U_k-V_k+2\bar V\|^2\\
+   &= y(1-y)-(p-y^2)+2\left(\frac{p+(d-1)q}{d}-y^2\right).
+\end{align*}
+Substituting the lower bound on \(p\) and the upper bound on \(q\) proves
+\eqref{eq:quad}. Equality in the square requires \(U_k-V_k\) to be constant
+over \(k\), and \(\bar U=-\bar V\).
+\end{proof}
+
+Our goal is to maximize \(y-(d-1)r/4\). For \(d\ge6\),
+\(f_d(1/3)=-2/9\), \(f_d(1/2)=1/2-1/d>0\), and the positive root \(z_d\)
+satisfies
+\[
+          f_d'(z_d)>11/3-6/d\ge16/d .
+\]
+The tangent at \(z_d\) in \eqref{eq:quad} yields \(y-(d-1)r/4\le z_d\).
+For \(d=5\) we instead maximize \(y-d f_d(y)/16\). Its vertex is
+\(y=(22/d-1)/8=17/40\). Equality requires \(r=3/256\), giving
+\(\Lt/P\ge751/1280\). Neither argument used a cover.
+
+\subsection{A family attaining the reflection inequality}
+
+Take \(y=z_d\) for \(d\ge6\) and \(y=17/40\) for \(d=5\). Put
+\[
+ u=\frac{1-y}2,\qquad t=\frac{d}{2(d-1)},\qquad
+ \sigma=y(1-y)-u\frac{3d-2}{4(d-1)}.
+\]
+For \(d\ge6\), positivity of \(\sigma\) follows from
+\[
+ f_d\left(\frac{3d-2}{8(d-1)}\right)
+                       =-\frac{(d-2)^3}{16d(d-1)^2}<0 .
+\]
+For \(d=5\), \(\sigma=69/6400\).
+
+Use vectors \(R_{ijk}\) indexed by unordered triples of host vertices, with
+permutation-invariant Gram matrix, squared norm \(\sigma\), and
+\(\sum_{k\notin\{i,j\}} R_{ijk}=0\) for each \(ij\).
+For their existence, project the standard coordinate vectors on triples
+orthogonally onto the kernel of the pair versus triple inclusion matrix.
+The kernel has positive dimension since \(\binom m3>\binom m2\).
+The projection commutes with all permutations, so its diagonal is constant
+and positive. A common scaling suffices. The zero sums follow by projecting
+the rows of the inclusion matrix.
+
+In a separate space let \(v_i=\sqrt u(e_i-\ind/m)\), using the coordinate
+vectors of \(\mathbb R^m\). Use a unit \(h\) orthogonal to both spaces.
+Define the positive vectors by
+\begin{equation}\label{eq:construction}
+      X_{i;jk}=yh+v_i-t(v_i+v_j+v_k)+R_{ijk}.
+\end{equation}
+The simplex term has squared norm
+\[
+     u\left(1-2t+3t^2-\frac{(1-3t)^2}{m}\right)
+                           =u\frac{3d-2}{4(d-1)} .
+\]
+Thus the norm and the inner product with \(h\) satisfy \eqref{eq:gram}.
+The difference \(X_{i;jk}-X_{j;ik}=v_i-v_j\) has squared norm \(2u\),
+giving \(p=y-u=(3y-1)/2\). The mean of \(X_{i;jk}-yh\) over \(k\) is
+\((v_i-v_j)/2\), so the reflection square vanishes. Taking the inner
+product of the two means and the squared norm of one mean before centering gives
+\[
+     p+(d-1)q=d(y^2-u/2),\qquad y+(d-1)a=d(y^2+u/2).
+\]
+In particular
+\begin{equation}\label{eq:pa}
+                   q=\frac{d f_d(y)}{4(d-1)},\qquad a=q+u.
+\end{equation}
+
+\paragraph{Complete hosts of order at least eight.}
+Here \(q=0\). Set every negative vector to zero, so \(r=b=c=0\).
+The positive triples have \(p=(3y-1)/2\) and \(a=(1-y)/2\), both
+between \((3y-1)/2\) and \(y\) since \(1/3<y<1/2\).
+All other triples have at most two positive pairs and use probability zero
+of joining all three. This verifies \eqref{eq:laws}. Give each full star
+mass \(y\) and each singleton item mass \(1-2y\), which realizes these
+marginals. Thus \(\Lt/P=1-z_d\). Taking \(d\to\infty\) gives
+\[
+  \lim I/\Lt=\frac{2/3}{1-(\sqrt{17}-1)/8}=\frac{9+\sqrt{17}}{12}.
+\]
+
+\paragraph{Seven host vertices.}
+Put \(r=q=3/256\), so that \(p=11/80\) and \(a=383/1280\).
+For a negative pair \(f\) let \(F_f\) be its four host vertices. Define
+\[
+   X_f=rh+v(f)+n_f,\qquad
+   \ip{v_i}{v(f)}=
+      \begin{cases}-69/8960&i\in F_f,\\23/2240&i\notin F_f.\end{cases}
+\]
+These seven prescribed inner products sum to zero. Taking the corresponding
+linear combination of the \(v_i\) divided by \(u\) gives \(v(f)\).
+For \(s=|F_f\cap F_g|\) we get
+\(\ip{v(f)}{v(g)}=(69/35840)(7s-16)/12\).
+Use another orthogonal space for the \(n_f\). Their Gram matrix is
+\[
+  \ip{n_f}{n_g}=\frac1{2293760}
+    \begin{cases}
+        22149 & f=g,\\
+        -1035 & f\ne g,\ f,g\text{ share an item},\ s=3,\\
+        421 & f,g\text{ share an item},\ s=2,\\
+        0 &\text{otherwise}.
+    \end{cases}
+\]
+There are twelve partners of the second kind and six of the third in each
+row. Since \(22149>12\cdot1035+6\cdot421\), this is positive definite.
+
+Substitution gives \(\|X_f\|^2=r\). For negative pairs sharing an item the
+inner product is \(1/2048\) when \(s=3\), and zero when \(s=2\). A positive
+pair vector sharing an item with \(f\) uses three host vertices, either all
+in \(F_f\), or just two, including its center. Writing \(\alpha=-69/8960\)
+and \(\beta=23/2240\), the corresponding inner products are
+\[
+       yr+(1-3t)\alpha=q,\qquad
+       yr+\alpha-t(2\alpha+\beta)=1/2048 .
+\]
+Thus the common triple probabilities are consistent with \(b=1/2048\)
+and \(c=0\). The five types satisfy \eqref{eq:laws}. Use mass \(r\) on the
+whole set, \(y-r\) on each full star and \(1-2y+r\) on each singleton.
+All masses are nonnegative and the objective attains the lower bound.
+
+The programs \code{a2_line_moment_check.py} and \code{a2_line_seven_check.py}
+check the constructions on \(K_8,K_9,K_{10}\) and \(K_7\), respectively.
+The first uses exact quadratic fields and the second also checks the full
+signed Gram matrix by integer elimination. The proofs above apply independently
+of these finite checks.

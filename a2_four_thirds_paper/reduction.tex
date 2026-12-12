@@ -1,0 +1,122 @@
+\section{A reduction to signed triples}\label{sec:reduction}
+
+\subsection{Reoptimization on the residual graph}
+
+Suppose \eqref{eq:residual} fails. Choose a counterexample with the fewest vertices. Keep its vertex weights fixed. For each signing on these vertices, the cover polytope is compact, since every nonempty column has mass at most one. If that signing has a counterexample, its global budget minimizer is also a counterexample. Among the finitely many such signings choose one with smallest minimum budget and take a minimizing cover \(z\).
+
+Every pair now satisfies \eqref{eq:admissible}. Flipping a pair violating it would lower the budget for the same cover by more than \(w_iw_j\), whereas the optimum partition cost would fall by at most \(w_iw_j\). This would give a counterexample of smaller budget.
+
+For a nonempty set \(S\), \emph{extracting} \(S\) means making it a part and removing its vertices. It resolves the set \(\inc(S)\) of pairs meeting \(S\). Its cost \(\err(S)\) consists of the internal negatives and the crossing positives, counted with their weights. Define the surplus
+\[
+       \sum_{ij\in\inc(S)}w_iw_j B_{\sigma_{ij}}(y_{ij})-\err(S).
+\]
+Every nonempty extraction has strictly negative surplus. Indeed, a nonnegative surplus would allow us to apply \eqref{eq:residual} on fewer vertices with the restricted cover and obtain a partition of cost at most \(\B(z)\).
+
+\subsection{Two changes to one row}
+
+Think of the columns as atoms of a measure space with masses \(z_S\), and of a row as the set of atoms containing its vertex. One may split an atom into smaller atoms. After any changes, add the masses of atoms with identical incidence and discard empty columns. For ordered indices \(i,j,k\), possibly repeated, set
+\[
+ a=y_{ij},\qquad b=y_{ik},\qquad c=y_{jk},\qquad
+ t=\sum_{S\supseteq\{i,j,k\}}z_S.
+\]
+Each subscript carries its sign, so \(G_a=G_{\sigma_{ij}}(a)\), and similarly for \(b,c\). Equal overlaps can have different signs. The diagonal has \(y_{ii}=1\) and \(\sigma_{ii}=+\).
+
+Let \(u,V_0\) be nonnegative real functions on signed types. Define
+\begin{equation}\label{eq:variations}
+ \begin{aligned}
+ U_i(j,k)&=
+ \begin{cases}
+ u_c(G_a-G_b)(a-b)/(1-c),&c<1,\\
+ 0,&c=1,
+ \end{cases}\\
+ Z_i(j,k)&=\frac{V_{0,c}}2\bigl[G_a(t-cb)+G_b(t-ca)\bigr].
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Row inequalities]\label{lem:rows}
+At the minimizing cover, for every \(j,k\),
+\[
+                \sum_i w_i U_i(j,k)\ge0,\qquad
+                \sum_i w_i Z_i(j,k)\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+If \(j=k\) then \(c=1\) and \(a=b=t\), so both terms vanish. For distinct \(j,k\), on an \(\epsilon\) fraction of each atom replace membership of \(j\) by membership of \(k\), leaving all other rows fixed. The new \(j\)-row has mass one. For \(i\ne j\) its overlap with \(i\) changes by \(\epsilon(b-a)\). A right derivative of the budget at zero divided by \(w_j\) gives
+\[
+                         \sum_{i\ne j}w_iG_a(a-b)\ge0.
+\]
+Interchange \(j,k\) and add the two inequalities, restoring the omitted diagonal term of each. This yields
+\begin{equation}\label{eq:copy}
+ \sum_i w_i(G_a-G_b)(a-b)\ge (w_j+w_k)g(1-c).
+\end{equation}
+It gives the first assertion for \(c<1\). The case \(c=1\) is by definition.
+
+For the second change, on an \(\epsilon\) fraction of each atom containing \(k\), reset membership of \(j\) with probability \(c\) independently of its previous membership. This is a deterministic splitting of the affected mass in proportions \(c,1-c\). The mass removed from row \(j\) before reinsertion is \(\epsilon c\), equal to the reinserted mass. The change of \(y_{ij}\) for \(i\ne j\) is \(\epsilon(cb-t)\). The derivative now gives
+\[
+               \sum_{i\ne j}w_i G_a(t-cb)\ge0 .
+\]
+At \(i=j\) the omitted term is \(w_j g c(1-c)\). Restoring it and averaging with the reversed inequality gives
+\begin{equation}\label{eq:reset}
+ \sum_i w_i Z_i(j,k)\ge \frac{V_{0,c}}2(w_j+w_k)g c(1-c)\ge0 .
+\end{equation}
+The argument uses feasible directions at the minimum and requires no convexity of \(\B\).
+\end{proof}
+
+\subsection{One pivot and one shared threshold}
+
+Choose a pivot \(i\) with probability \(w_i/\sum_v w_v\) and draw one column containing \(i\) with probabilities \(z_S\). Let \(X_j\) indicate a hit on vertex \(j\). Independently draw a \emph{single} uniform random variable \(W\) on \([0,1]\) for the entire round. For an arm \(ij\) of overlap \(a\), write \(\eta_a=\ind_{\{a>1/2\}}\). Choose \(r_a,p_a,q_a\in[0,1]\) according to the signed type, using the following rule.
+\begin{itemize}
+\item On a positive arm select \(j\) according to \(\eta_a\) if \(W<r_a\), and according to \(X_j\) otherwise.
+\item On a negative arm put \(r_a=0\). Select \(j\) with probability \(p_a\) on a hit and \(q_a\) on a miss, using an independent coin for each such vertex.
+\end{itemize}
+The self arm is positive and has overlap one, so the pivot is always selected. Define
+\[
+ (m_a,d_a)=
+ \begin{cases}
+  (a+r_a(\eta_a-a),\,1-r_a),&ij\text{ positive},\\
+  (ap_a+(1-a)q_a,\,p_a-q_a),&ij\text{ negative}.
+ \end{cases}
+\]
+For the arms from \(i\) to \(j,k\), put
+\begin{equation}\label{eq:joint}
+ \begin{aligned}
+ K&=t-ab,\qquad E=\min(r_a,r_b)-r_ar_b,\qquad A=(\eta_a-a)(\eta_b-b),\\
+ J&=m_am_b+d_ad_b K+E(K+A).
+ \end{aligned}
+\end{equation}
+For distinct \(j,k\), \(m_a,m_b\) are the individual probabilities and \(J\) is the joint probability of selection. To see this, condition on \(W\). On positives the conditional slope of the selection probability as a function of \(X_j\) is \(1-\ind_{\{W<r_a\}}\). On negatives it is \(p_a-q_a\). The expected product of the slopes is \(d_ad_b+E\). This multiplies the hit covariance \(K\), while the covariance of the two conditional means is \(EA\).
+
+The expected pair surplus per unit weight for distinct \(j,k\) is
+\begin{equation}\label{eq:score}
+ D_i(j,k)=(B_c-\ind_{\{jk+\}})(m_a+m_b)
+       +\bigl(2\ind_{\{jk+\}}-\ind_{\{jk-\}}-B_c\bigr)J .
+\end{equation}
+Indeed, the pair is resolved with probability \(m_a+m_b-J\), a positive error occurs with probability \(m_a+m_b-2J\), and a negative error with probability \(J\).
+
+For \(j=k\), \eqref{eq:joint} gives \(J=m_a\) on positive arms. On negative arms it treats the two coins as independent given one hit indicator and gives \(J=ap_a^2+(1-a)q_a^2\le m_a\). As \(B_+(1)=0\), the diagonal contribution in \eqref{eq:score} is \(2(J-m_a)\le0\). Including these terms gives a lower bound on actual surplus. The diagonal terms are needed for the covariance argument.
+
+\subsection{Summing the local condition}
+
+Let \(H,M,F_0\) be arbitrary real functions on signed types. Subtract the correction
+\begin{equation}\label{eq:gram}
+ Q_i(j,k)=\tfracfour\bigl[H_aH_b K+M_aM_b EK+F_{0,a}F_{0,b} EA\bigr].
+\end{equation}
+For fixed \(i\), the matrix \(K\) indexed by \(j,k\) is the covariance matrix of the hit indicators. The matrix \(E\) is the covariance matrix of \(\ind_{\{W<r_a\}}\), and \(A\) is an outer product. Their entrywise products \(EK\) and \(EA\) are positive semidefinite by the Schur product theorem. Equivalently they are Gram matrices of tensor products of Gram vectors. Scaling both sides by a real diagonal matrix preserves this property. Thus
+\[
+                         \sum_{j,k} w_jw_k Q_i(j,k)\ge0 .
+\]
+
+\begin{proposition}[Local criterion]\label{prop:local}
+Put \(R_i(j,k)=D_i(j,k)-Q_i(j,k)-U_i(j,k)-Z_i(j,k)\). Suppose that
+\begin{equation}\label{eq:local}
+                R_i(j,k)+R_j(k,i)+R_k(i,j)\ge0
+\end{equation}
+for all three signed types in the ranges of Lemma~\ref{lem:budget} and all
+\begin{equation}\label{eq:range}
+          \max(0,a+b-1,b+c-1,c+a-1)\le t\le\min(a,b,c).
+\end{equation}
+Then \eqref{eq:residual} holds for every cover.
+\end{proposition}
+\begin{proof}
+At the selected counterexample, \eqref{eq:range} follows by inclusion-exclusion inside each row of mass one, including for repeated indices. Sum \eqref{eq:local} over all ordered triples with weights \(w_iw_jw_k\). The three summands have the same total. By Lemma~\ref{lem:rows} and the covariance argument, adding back the corrections leaves \(\sum_{i,j,k}w_iw_jw_k D_i(j,k)\ge0\). Division by \(2\sum_iw_i\) gives a lower bound on the expected surplus of the nonempty extraction. This contradicts strict negativity of every such surplus.
+\end{proof}

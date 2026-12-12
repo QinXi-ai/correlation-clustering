@@ -1,0 +1,18 @@
+\section{Sharpness}\label{sec:sharp}
+
+We compute both optima on the lower-bound family of Cao et al.\ \cite{cao}. Take the edges of \(K_m\) as the items. Two items form a positive pair precisely when their edges meet. Write \(T=\binom m3\) and \(M=\binom m2\). The \(3T\) positive pairs give the singleton cost. The \emph{gain} of a column is its internal positive count minus its internal negative count. Summing gains with column masses gives \(3T-F(z)\), and a partition is the special case of disjoint columns of mass one.
+
+\begin{proposition}\label{prop:line}
+For \(m\ge5\), the optima are \(L=3T/2\) and \(I=2T-5\).
+\end{proposition}
+\begin{proof}
+If a column has a vertex of degree \(d\ge4\) as an edge set of \(K_m\), split off its entire star of \(d\) edges. Each remaining edge meets at most two star edges, so its net contribution across the split was at most \(4-d\le0\). Repeat on the remainder. Total gain cannot decrease.
+
+Any remaining column of \(k\) edges with maximum degree at most three has gain at most \(3k/2\). For \(k\le4\) use \(\binom k2\). For \(k\ge6\) each edge meets at most four others, so the gain is at most \(4k-\binom k2\). For \(k=5\) there must be at least two disjoint pairs of edges. Otherwise deleting one edge would leave four pairwise intersecting edges, necessarily a star, violating the degree bound. Thus its gain is at most six.
+
+Each split-off star gains \((d-1)/2\) per edge. For \(m\ge5\), every column therefore gains at most \((m-2)/2\) per edge. Fractionally the total gain is at most \(M(m-2)/2=3T/2\), attained by mass \(1/2\) on each full star.
+
+For partitions we prove maximum gain \(T+5\) by induction from \(m=4\). At \(m=4\) keeping all six edges together gains nine, attaining the degree-three bound. For \(m\ge5\) a full star followed by an optimal partition on \(K_{m-1}\) gains \(\binom{m-1}{2}+\binom{m-1}{3}+5=T+5\). For the upper bound apply the splitting procedure. If no star was split off, the gain is at most \(3M/2\le T+5\) for every \(m\ge5\). Otherwise take a largest split-off star of size \(d\ge4\). Move all remaining edges incident to its center into this star, one at a time. Each move gains at least \(d\), and loses at most \(d-1\) in another star or at most four in a column of maximum degree three. Thus some optimal partition starts with a full star. Induction on the remaining complete graph proves the bound.
+\end{proof}
+
+It follows that \(I/L=4/3-10/(3T)\), completing Theorem~\ref{thm:gap}. In particular \(4L/3-I=5\) on this family. A uniform additive saving cannot grow without bound even as \(L\) tends to infinity.

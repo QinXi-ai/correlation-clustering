@@ -1,0 +1,47 @@
+Pair moments on line graphs
+CPython 3.12.3 Linux
+c776472be5b9129d8b32751b66e8318d8065a3676ac2bb4f19b27f189450dc60 A2_PROOFS_README.md
+e57bb480388d29ab695b810e49d53ca13eb1fdf6110d737bf5c97dacd23c5209 a2_line_moment_check.py
+cca5c39a0b33d1b774a2fc4474cfd84a5cebcbad7af3ca8a38b01a6c619087c3 a2_line_moment_paper/compact.tex
+614b7c8cb58859f7ea6ad1fadc7c425d0693802ef11f22bed8e0f22495a71e87 a2_line_moment_paper/complete.tex
+7a10419b2cc61e576a5561c6af3ff66aad7d58415ea9a8d4db26d6cdfd10cc01 a2_line_moment_paper/hosts.tex
+5e007a02ffd13c62188d50cfa233b97e76c5280e495b81680426380a72de4cc0 a2_line_moment_paper/line_moments.pdf
+94a3d62e0f2d0b6d46a5c0663b66cd2542557b3a8b0ffebaecd468990bcf85d7 a2_line_moment_paper/line_moments.tex
+4fd8a12281228a9df303e1d237a435a2b28da7e45bd88f9bb15d8f4031984d90 a2_line_moment_paper/six.tex
+1820bdd741c72e5e022ddb9053afe05f018bd46c3ebdfd1778a01bcef4a19085 a2_line_package.py
+6e2275402989af3092c715127c2ac98f9c3ed939a42623fbbaba2ea816a5a9df a2_line_seven_check.py
+4913d467b5aa49aef404a7b6b87090e6f60cbd0290944bfa5d08eeecb82495bd a2_line_six_check.py
+30f09ff756a0827de9dcbfbf720e8f95b632278f4e9977fd4e749f8e51a13f97 a2_line_spectral_check.py
+3d38c955ab8058daf4e735c98f4606cb057f2146f29927e36638a3e854d75728 a2_line_verify_all.py
+Manuscript input files and references verified.
+
+Running a2_line_six_check.py
+14 equations, verified contraction at radius 10^-36, Lipschitz bound 18432
+All 105 leading principal minors positive, determinant digits 427
+K6: 0.5633262238194307490789163888969241 < L_triangle/P
+    < 0.5633262238194307490789163888969242
+LINE_SIX_CHECKS_PASSED
+
+Running a2_line_seven_check.py
+K_7  P=105  Q=105  L_triangle/P=751/1280  completed-square lower bound tight
+29 cover columns, 21 rows, 210 pair rates and 1330 item triples checked.
+Negative residual diagonal dominance margin = 1029/327680 in all 105 rows.
+The full 211 by 211 signed Gram matrix is PSD with exact rank 126.
+LINE_SEVEN_CHECKS_PASSED
+
+Running a2_line_moment_check.py
+K_8  P=168  Q=210  L_triangle/P=(48-sqrt(384))/48
+  3276 item triples, 72010 upper-triangular Gram entries, 28 tight edge inequalities
+K_9  P=252  Q=378  L_triangle/P=(57-sqrt(561))/56
+  7140 item triples, 199396 upper-triangular Gram entries, 36 tight edge inequalities
+K_10  P=360  Q=630  L_triangle/P=(66-sqrt(772))/64
+  14190 item triples, 491536 upper-triangular Gram entries, 45 tight edge inequalities
+Exact checks of the lower bound, cover, triangle laws and PSD construction for these three instances only.
+LINE_MOMENT_CHECKS_PASSED
+
+Running a2_line_spectral_check.py
+Conflict graphs K4..K11: [12, 30, 60, 105, 168, 252, 360, 495]
+Slot cases (P, triangles, maximum multiplicity): [(168, 56, 8), (104, 28, 8), (48, 0, 4), (252, 84, 8), (148, 35, 8), (70, 0, 4), (495, 165, 8), (318, 87, 8), (135, 0, 4)]
+Cayley family (field size, least eigenvalue): [(8, -5), (16, -9), (32, -9), (64, -17), (128, -17), (256, -33)]
+LINE_SPECTRAL_CHECKS_PASSED
+LINE_NOTE_CHECKS_PASSED

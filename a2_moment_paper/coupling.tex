@@ -1,0 +1,64 @@
+\section{Coupling columns and local laws}\label{sec:alignment}
+
+We prove \eqref{eq:aligned} with \(B=L_\triangle\). The algorithm only needs one column per round of an auxiliary optimization procedure. Its row sums are repaired exactly at the end.
+
+\paragraph{The external oracle.}
+We use the bounded-weight approximate separation theorem of Garc\'ia-Soriano and Schohn \cite[Theorem~E.4]{gs}. For rational pair weights in \([1,3]\), rational vertex prices \(q_i\) of either sign, and accuracy \(\eps>0\), it either returns a nonempty \(S\) whose total price exceeds its column cost or certifies that every column has price at most \(1+\eps\) times its cost. The running time is \(2^{\operatorname{poly}(1/\eps)}\) times a polynomial in the input length. We also use weights in \([1/2,3/2]\), multiplying both weights and prices by two before a call. The column cost with weights \(t_e\) is
+\[
+      c_t(S)=\sum_{\substack{ij\in E^-\\i,j\in S}}t_{ij}
+            +\frac12\sum_{\substack{ij\in E^+\\|\{i,j\}\cap S|=1}}t_{ij}.
+\]
+Write \(c\) for unit pair weights. For an arbitrary nonnegative vector of column masses \(z\), write \(r_i(z)=\sum_{S\ni i}z_S\) and \(x_{ij}(z)=\sum_{S\supseteq\{i,j\}}z_S\). The row sums can differ from one during the procedure. For a cover, \(c\cdot z=F(x(z))\).
+
+\subsection{Responding to pair and vertex prices}
+
+Use prices \(a\in[-1/2,1/2]^N\), \(b\in[-n,n]^n\) and define the affine expression
+\[
+     \mathcal L(z,y;a,b)=c\cdot z+a\cdot(x(z)-y)+b\cdot(\mathbf 1-r(z)).
+\]
+Set \(t_e=1-a_e\) for positives and \(t_e=1+a_e\) for negatives, and \(h_i=\frac12\sum_{j:ij\in E^+}a_{ij}\). Expanding the crossing costs gives the identity
+\begin{equation}\label{eq:priceidentity}
+ \mathcal L(z,y;a,b)=c_t\cdot z+(b-h)\cdot(\mathbf1-r(z))
+                              +\sum_{e\in E^+}a_e-a\cdot y .
+\end{equation}
+
+Let \(L_t\) be the optimum of the ordinary cluster LP with weights \(t\). For a trial value \(C\), set \(d=b-h\) and
+\[
+                 q_i=d_i+\frac{C-\sum_j d_j}{n}.
+\]
+If the oracle gives its certificate, summation against any cover shows \(C\le(1+\eps)L_t\). If it returns \(S\), put mass \(n/|S|\) on \(S\) alone. This vector satisfies
+\[
+                  c_t\cdot z+d\cdot(\mathbf1-r(z))<C .
+\]
+Bisect \([0,4N]\) until its width is at most \(\eps\), replacing the upper endpoint on a violation and storing its column, and replacing the lower endpoint on a certificate. The lower invariant holds at zero. The initial upper endpoint must have a violation since \(L_t\le3N/2\). The stored column therefore achieves the last bound with \(C\le(1+\eps)L_t+\eps\).
+
+Use \eqref{eq:response} for \(y\). Let \(z^*,y^*\) attain \(L_\triangle\). Then \(L_t\le c_t\cdot z^*\le 1.5 L_\triangle\) and \(x(z^*)=y^*\). Substituting into \eqref{eq:priceidentity} shows that the two responses satisfy
+\begin{equation}\label{eq:responseprice}
+                  \mathcal L(z,y;a,b)\le L_\triangle+1.5\eps L_\triangle+2\eps .
+\end{equation}
+The optimal solution was used only in the analysis.
+
+\subsection{A rational averaging procedure}
+
+Set \(K=\lceil4n^4/\eps\rceil\). Start all prices at zero and perform \(K^2\) rounds. In each round compute the responses above and let
+\[
+                g=(x(z)-y,\ \mathbf1-r(z)).
+\]
+Round each component of \(g\) to a nearest multiple of \(1/K\), obtaining \(\hat g\). Add \(\hat g/K\) to the prices and clip each coordinate to its prescribed interval.
+
+For any fixed comparison price vector \(p\) in the box, and actual prices \(p_j\), clipping does not increase squared distance to \(p\). Therefore
+\[
+  \frac1{K^2}\sum_{j=1}^{K^2}(p-p_j)\cdot\hat g_j
+          \le \frac{\|p\|_2^2+\max_j\|\hat g_j\|_2^2}{2K}.
+\]
+Indeed expand the squared distance after each step and telescope. We have \(\|p\|_2^2\le2n^3\), and \(\|\hat g_j\|_2^2\le n^4\) because \(N+n\le n^2\) and all components lie in \([-n,n]\). Replacing \(\hat g_j\) by \(g_j\) adds at most \((N+2n^2)/(2K)\) to the bound. The total is below \(\eps\).
+
+Average the returned column vectors and the triangle laws and matrices. Write \(z,y\) for the resulting data. The linear constraints on the laws and the approximate matrix inequality are preserved. Using \eqref{eq:responseprice} and choosing the comparison prices to maximize the expression at the average gives
+\begin{equation}\label{eq:rowerror}
+        c\cdot z+\tfrac12\|x(z)-y\|_1+n\|\mathbf1-r(z)\|_1
+                           \le (1+1.5\eps)L_\triangle+3\eps .
+\end{equation}
+
+Repair each overfull row by removing membership of that vertex on precisely the excess mass. Split a column when needed, discarding any resulting empty column. Supply each deficit with a singleton. These operations affect no other row sum. Per unit of adjusted mass, \(c\cdot z\) increases by at most \((n-1)/2\), since a removal can only add half a positive crossing cost per neighbor, and the same bound holds for adding a singleton. The norm term with its factor \(1/2\) increases by at most another \((n-1)/2\). Thus the last term on the left of \eqref{eq:rowerror} pays for the repair. This yields \eqref{eq:aligned} with \(B=L_\triangle\).
+
+All persistent prices have denominator dividing \(2K^2\), so the bit lengths of the oracle inputs are polynomial independently of previous oracle responses. Each round supplies a single column. Averaging the polynomially many rational local solutions and carrying out the row repair requires only polynomial bit length, even using products of the input denominators. This proves polynomial running time for fixed \(\eps\). Equations~\eqref{eq:firstbound} and \eqref{eq:near} and Proposition~\ref{prop:near} now prove Theorem~\ref{thm:main}.

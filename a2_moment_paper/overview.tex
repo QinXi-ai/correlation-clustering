@@ -1,0 +1,90 @@
+\section{A relaxation with joint pair events}\label{sec:setup}
+
+For a complete graph signed on distinct vertex pairs, let \(G=(V,E^+)\) consist of the positive pairs and let \(E^-\) consist of the rest. A partition pays one for each positive pair it separates and each negative pair it joins. Write \(I\) for the minimum cost, \(n=|V|\), \(N=\binom n2\), and
+\[
+ F(y)=\sum_{e\in E^+}(1-y_e)+\sum_{e\in E^-}y_e,\qquad
+ \D(y)=\sum_{e\in E^+}(1-y_e)(y_e-\tfrac12)^2+\sum_{e\in E^-}y_e.
+\]
+Here the entry \(y_e\) represents a probability of joining the two vertices. The cluster LP \cite{cao} requires it to arise from a \emph{cover}, a vector \(z\ge0\) indexed by nonempty vertex sets with
+\[
+     \sum_{S\ni i}z_S=1\quad(i\in V),\qquad
+                       x_{ij}(z)=\sum_{S\supseteq\{i,j\}}z_S .
+\]
+Write \(L\) for the minimum of \(F(x(z))\). The accompanying paper \cite{main} proves the sharp upper bound \(I\le4L/3\). Its lower examples preclude a fixed improvement using \(L\) as the benchmark. We impose additional constraints that all partitions satisfy.
+
+\paragraph{Triangle laws and pair moments.}
+On each set of at most three vertices take a probability distribution on its partitions, consistent on overlaps. Write \(X_{ij}\) for the indicator that \(i,j\) belong to the same part, \(X_{ii}=1\) and \(y_{ij}=\E X_{ij}\). On a triple \(T\) write \(p_T\) for the probability that all three vertices are together. The five partition probabilities are
+\[
+       p_T,\qquad y_f-p_T\quad(f\subset T,\ |f|=2),\qquad
+                          1-\sum_{f\subset T,\,|f|=2}y_f+2p_T .
+\]
+Require a symmetric matrix \(M\) indexed by the \(N\) unordered pairs and a constant index \(0\), with unit diagonal, entries in \([-1,1]\), and
+\begin{equation}\label{eq:pairgram}
+ \begin{aligned}
+       M_{0f}&=2y_f-1,\\
+       M_{fg}&=1-2(y_f+y_g-2p_T)
+                 &&(f\ne g,\ f\cup g=T,\ |T|=3).
+ \end{aligned}
+\end{equation}
+The latter entries are the expectations of \((2X_f-1)(2X_g-1)\) in the triangle law. For disjoint pairs the entries are free within the specified range. There is no distribution requirement on four vertices.
+
+Define \(L_\triangle\) as the minimum of \(F(y)\) with these data, \(M\succeq0\), and \(y=x(z)\) for some cover. The triangle probabilities are coupled to the cover only through the pair marginals. Each partition gives point masses and a rank-one matrix with the required entries. All the feasible sets defining this minimum are compact, and \(L\le L_\triangle\le I\).
+
+\begin{theorem}\label{thm:main}
+Given an unweighted complete signed graph, there is a deterministic polynomial-time algorithm returning a partition of cost at most
+\[
+                         (4/3-2\cdot10^{-22})L_\triangle .
+\]
+In particular, \(I/L_\triangle\le4/3-2\cdot10^{-22}\) when \(L_\triangle>0\).
+\end{theorem}
+
+\begin{theorem}\label{thm:product}
+Suppose that separating \(ij\) costs \(w_iw_j\pi_{ij}\) and joining it costs \(w_iw_j(1-\pi_{ij})\), where \(0\le\pi_{ij}\le1\) and \(w_i>0\). Use the corresponding objective in \(I\) and \(L_\triangle\). Then \(I\le(4/3-2\cdot10^{-22})L_\triangle\). For rational input, a partition with this bound can be found deterministically in time polynomial in the input bit length.
+\end{theorem}
+
+We use the bounded-weight approximate separation theorem of Garc\'ia-Soriano and Schohn \cite{gs} to achieve the algorithmic bound relative to \(L_\triangle\). The gap bound itself is independent of that theorem. Appendix~\ref{sec:hierarchy} gives the same approximation ratio relative to \(I\) without approximate separation, using considerably larger local distributions. Both approaches use the computer-assisted scalar inequality from \cite{main}. No part of the sharp cluster-LP bound depends on this paper.
+
+\paragraph{Context and proof plan.}
+Consistent local distributions and conditional rounding for correlation clustering appear in Cohen-Addad, Lee and Newman \cite{cln}. We also use ideas from the preclustering and size-conditioned techniques of \cite{clln,cao}. The signed vectors for pair events have a precedent in the compact wedge semidefinite program in Baliga's author-review draft \cite[Appendix~O]{baliga}. Here triangle laws specify part of a Gram matrix, and the pair marginals have to come from full cluster columns. Appendix~\ref{sec:lifts} compares this relaxation with two sum-of-squares formulations. In the cluster variables with Boolean and cover equalities, degree two still has gap \(4/3\) whereas degree four has a strictly smaller gap. On the lower examples of \cite{main} and on the two high-girth line graph families of \cite{baliga}, the limiting upper bound at degree \(2k\ge4\) is \(1/(1-1/(4(k+1)^3))\) by Theorem~\ref{thm:threshold}.
+
+The rounding of a cover gives a discount proportional to \(\D\). A small \(\D\) means that most of the positive pairs relevant to the cost have overlap close to \(1/2\), and most negative pairs have overlap close to zero. In this case the vectors of the two positive pairs on an induced path of length two are nearly opposite. On a triangle of positive pairs with marginals close to \(1/2\), either the three vectors nearly coincide or the triangle has a neighborhood that can be split into two sides at low cost. After processing the latter triangles we use a common random labeling of the pair vectors. A repair procedure turns the labels into a partition. Sections~\ref{sec:local}--\ref{sec:repair} prove the rounding estimates. Sections~\ref{sec:opt}--\ref{sec:alignment} construct the fractional data by rational operations.
+
+\subsection{The two bounds used in the proof}
+
+If \(G\) is a disjoint union of cliques we return its components. Otherwise a shortest positive path between nonadjacent vertices gives a triangle with two positive pairs and one negative pair. Every local law, as well as every cover, pays at least one in total on these pairs. Hence \(I\ge L_\triangle\ge1\). Fix the rational constants
+\begin{equation}\label{eq:constants}
+ \begin{gathered}
+    \eps=10^{-28},\qquad \beta=10^{-19},\qquad
+    t=10^{-7},\qquad \tau=t/100,\\
+                     \gamma=48t,\qquad
+    \eta=.09,\qquad \lambda=.07 .
+ \end{gathered}
+\end{equation}
+
+The following formulation accommodates both methods for obtaining fractional data. For a benchmark \(B\ge1\) we require an explicit cover with pair array \(x\), together with triangle laws and a matrix satisfying the linear constraints of \eqref{eq:pairgram} with pair array \(y\). These data must be rational and satisfy
+\begin{equation}\label{eq:aligned}
+       M\succeq-\eps\Id,\qquad
+       F(x)+\tfrac12\|x-y\|_1\le(1+10\eps)B .
+\end{equation}
+The norm sums over unordered distinct pairs. We shall obtain \eqref{eq:aligned} with \(B=L_\triangle\), and alternatively with \(B=I\).
+
+\begin{lemma}[Cover estimate from \cite{main}]\label{lem:discount}
+A deterministic algorithm polynomial in the size of the explicit cover and graph finds a partition of cost at most
+\begin{equation}\label{eq:discount}
+                  \tfrac43 F(x)-.00203\,\D(x)+2\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the first prefix and residual grid of Sections 2, 6 and 7 of \cite{main}, with tolerance \(\eps\) at both stages, regardless of the value of \(\D(x)\). Each pair budget deducts \(.006\) times its defect term. The pair survives the prefix with probability at least \((131/100)^{-4}\), and \(.006(131/100)^{-4}>.00203\). The two finite procedures cost at most \(\eps\) each above the corresponding bounds. The constant tolerance keeps the grid polynomial. The separate stopping rule for an absolute finite-instance saving in \cite{main} is unnecessary here.
+\end{proof}
+
+Set \(\Delta=\D(y)+\|x-y\|_1\). The two defect functions have absolute derivative at most two on \([0,1]\), so \(\Delta\le\D(x)+3\|x-y\|_1\). Using \(B\ge1\), \eqref{eq:aligned} and \eqref{eq:discount} give
+\begin{equation}\label{eq:firstbound}
+             \cost\le(4/3+16\eps)B-.00203\,\Delta .
+\end{equation}
+If \(\Delta\ge\beta B\) this saves at least \((.00203\beta-16\eps)B>2.02\cdot10^{-22}B\) from \(4B/3\). For \(\Delta\le\beta B\),
+\begin{equation}\label{eq:near}
+       \D(y)\le\beta B,\qquad
+       F(y)\le(1+10\eps+\beta/2)B .
+\end{equation}
+We will give a second algorithm costing less than \(1.31B\) under \eqref{eq:near}. Returning the cheaper of the two partitions avoids knowing \(B\).

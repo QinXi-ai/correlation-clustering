@@ -1,0 +1,23 @@
+\section{Exact checks and scope}\label{sec:checks}
+
+The nonnegativity certificate used in Lemma~\ref{lem:discount} belongs to the accompanying proof \cite{main}. It concerns polynomials on continuous domains. The proofs in the present paper use no new numerical optimization assumptions. We provide the following checks to make comparisons of constants, counting identities and the scope of the local conditions easier to audit. None requires floating-point arithmetic.
+
+\paragraph{Boundary cases.}
+The program \code{a2_moment_triangle_check.py} independently verifies Lemma~\ref{lem:boundary} by upper bounds on squared distances. It enumerates the pair types at a fixed hard triangle and at most two more vertices. It uses the five outcomes on a triple, with no joint law on four or five vertices. For a pair of signed vectors, it propagates upper bounds on \(d^2\) using
+\[
+              d(f,g)^2\le 2\bigl(d(f,h)^2+d(h,g)^2\bigr)
+\]
+and the spread bound \(2t\) for squared distances on a hard triangle. The initial bounds from \eqref{eq:length} are valid throughout the corresponding intervals. A sum below one for the two upper bounds on opposite signs proves infeasibility. If all three upper bounds on the original triangle are below \(\gamma\), ambiguity is impossible.
+
+There are six patterns for a single contact, 52 for the external boundary, 24 for a negative pair with one endpoint in \(T\), and 676 for a negative pair with both endpoints outside \(T\) but inside \(C(T)\). Of these 758 tests, 672 give a triangle contradiction, 35 a vector contradiction and 23 rule out ambiguity. In the remaining 28 tests the required squared distance to the reversed vector is bounded above by \((2t+2\tau+\eps/2)/(1+\eps)\). These last tests establish implications without asserting feasibility.
+
+\paragraph{Finite regressions.}
+\begin{itemize}
+\item \code{a2_moment_peel_check.py} checks the contraction on 2,198 graph and weight choices. It enumerates the 59,809 colorings of pairs by three types on one through five labeled vertices. The 32,854 surviving the triangle and length-three restrictions are tested with two weight profiles. For the median-degree argument it checks 32,898 choices, including blow-ups by cliques of twins. A separate test in this script assumes actual laws on five vertices, with the earlier common tolerance \(10^{-7}\) and discrepancy threshold \(40\cdot10^{-7}\). It reconstructs 228 infeasibility certificates and 30 primal-dual certificates. This last test concerns a more restrictive distribution model and is unnecessary for Lemma~\ref{lem:boundary}.
+\item \code{a2_moment_repair_check.py} checks all nested graphs \(H\subseteq G\subseteq G^*\) on four labeled groups with three sets of twin multiplicities. It evaluates all 24 possible orders of first appearances in each of 12,288 cases. In 1,824 cases an active group can use a private singleton as a label.
+\item \code{a2_moment_numeric.py} checks the rational bounds, the two optimization error calculations, a 49-step price trajectory with prescribed responses, three triples of unit vectors with all clock orders and interval signs, a conditional variance example, a centered two-by-two random block and the losses from the two reductions.
+\item \code{a2_moment_lifts_check.py} checks moment identities, mixtures over partitions of up to six objects, both degree-two constructions on six root graphs and the integral optimum over all 115,975 partitions of the ten objects of the line graph of \(K_5\).
+\item \code{a2_moment_threshold_check.py} checks polynomial identities and degree bounds for \(2\le k\le16\), weighted projection examples for \(2\le k\le5\), and the integrated bound for \(2\le k\le500\). In particular, it checks the contribution of the top-degree term in \eqref{eq:topterm}.
+\end{itemize}
+
+The supplement includes a driver, \code{a2_moment_verify_all.py}, and a separate archive for \cite{main}. The finite regressions check selected constructions and do not replace the arguments for arbitrary graphs. They do not implement the full graph-input algorithm. In particular the fixed accuracy in the oracle route and the depth in Appendix~\ref{sec:hierarchy} preclude a practical running-time claim.

@@ -1,0 +1,68 @@
+\section{Deterministic rounding}\label{sec:algorithm}
+
+We now assume unit weights and an explicit rational cover. If the positive graph is a disjoint union of cliques, return these cliques. Otherwise write \(n=|V|\), \(N=\binom n2\), and put
+\[
+                     \epsilon_0=10^{-9},\qquad C=50.
+\]
+The constant \(C\) bounds the absolute values of both budgets and their first two derivatives on \([0,1]\). Indeed, expanding \eqref{eq:budgets} in \(y\), the sum of the absolute coefficients of these six polynomials is \(6922113139133/144000000000<50\).
+
+When \(\D(z)>.001\) we use a finite approximation to the prefix, followed by a local search for the residual problem. When \(\D(z)\le.001\) we compare the construction of Section~\ref{sec:uniform} with the same local search applied to the full graph. We describe both parts of the algorithm with tolerance \(\epsilon_0\).
+
+\subsection{Choosing a finite sequence of columns}
+
+The total mass \(Z\) of the original cover is at most \(n\) by summing \eqref{eq:cover}. The number \(Q\) of rings in the prefix has Poisson mean \(Z\log h\). Given \(Q=q\), the labels are independent draws from the original distribution \(z_S/Z\), which we keep fixed even if the selected column has no survivors. With \(q\) draws left the expected charge of a surviving pair, including its budget if unresolved, is
+\begin{equation}\label{eq:charge}
+ A_q(y,\sigma)=\kappa_\sigma(y)
+   +\bigl(B_\sigma(y)-\kappa_\sigma(y)\bigr)(1-(2-y)/Z)^q ,
+\end{equation}
+where a zeroth power is one. The total charge averaged over \(Q\) is the right side of \eqref{eq:slack}.
+
+Take \(K_0=n+\lceil\log_2(2CN/\epsilon_0)\rceil\). Since \(\E 2^Q=h^Z\le2^n\), the probability of \(Q>K_0\) is at most \(2^{n-K_0}\). Replacing \(Q\) by \(\min(Q,K_0)\) changes the expected total charge by at most \(2CN\,2^{n-K_0}\le\epsilon_0\). Enumerate \(q=0,\ldots,K_0\) and choose the least sum of \eqref{eq:charge} over all pairs. This sum is at most the truncated expectation. With \(q>0\) draws remaining, choose the label minimizing its immediate cost plus the sum of \(A_{q-1}\) on survivors. The weighted average of these options is the sum of \(A_q\), so the cost plus the remaining charge never increases. All powers have exponent \(\bigO(n+\log n)\). The cutoff is obtained by integer comparisons, and the procedure needs no evaluation of logarithms or Poisson probabilities.
+
+\subsection{Equal-mass atoms and local search}
+
+It remains to partition the residual graph within its initial budget plus \(\epsilon_0\). For an empty residual this is immediate. Otherwise let \(m\) be the number of remaining nonempty columns and put
+\begin{equation}\label{eq:grid}
+             D=\left\lceil\max\{1,CNm/\epsilon_0,2Cn/g\}\right\rceil .
+\end{equation}
+Replace a column of mass \(z_S\) by \(\lfloor Dz_S\rfloor\) atoms of mass \(1/D\), and fill row deficits with singleton atoms. Every overlap decreases by at most \(m/D\), so the budget increases by at most \(CNm/D\le\epsilon_0\). This is done only once. At all times there are at most \(nD\) nonempty atoms, because each surviving row uses \(D\) atoms.
+
+Perform the following operations in order of priority, returning to the first after every change.
+\begin{enumerate}
+\item If a pair violates \eqref{eq:admissible}, flip its sign. This saves more than one unit of budget and can change the cost of any fixed partition by at most one.
+\item For atoms \(A,B\) and a vertex \(j\in A\setminus B\), define
+\[
+    H_j(A,B)=\sum_{i\ne j}G_{\sigma_{ij}}(y_{ij})
+                        (\ind_{\{i\in A\}}-\ind_{\{i\in B\}}).
+\]
+If \(H_j(A,B)<-g/2\), move the membership of \(j\) from \(A\) to \(B\), dropping \(A\) if empty. The first-order budget change is \(H_j(A,B)/D\). At most \(n-1\) overlaps change, each by at most \(1/D\). By \eqref{eq:grid} the budget change is bounded above by
+\[
+                     -\frac{g}{2D}+\frac{Cn}{2D^2}\le-\frac{g}{4D}.
+\]
+\item If neither operation applies, extract a nonempty set of nonnegative surplus, as justified below. Restrict the atoms to the remaining vertices and discard empty atoms.
+\end{enumerate}
+
+\begin{lemma}\label{lem:stable}
+In the third operation an admissible extraction can be found deterministically in polynomial time.
+\end{lemma}
+\begin{proof}
+We recover both inequalities of Lemma~\ref{lem:rows} despite the tolerance \(g/2\). Fix distinct \(j,k\) and use the notation of Section~\ref{sec:reduction}. If \(c<1\), average \(H_j(A,B)\) over a uniform atom \(A\) containing \(j\) but not \(k\), and an independent uniform atom \(B\) containing \(k\) but not \(j\). Both lists have \(D(1-c)>0\) entries. The mean incidence difference for \(i\) is \((a-b)/(1-c)\). Stability gives
+\[
+                   \sum_{i\ne j}G_a(a-b)\ge-\tfrac g2(1-c).
+\]
+Restoring the \(i=j\) term adds \(g(1-c)\). Reversing \(j,k\), adding, and multiplying by \(u_c/(1-c)\) proves the required copy inequality.
+
+For \(0<c<1\) instead draw \(A\) uniformly among atoms containing both \(j,k\), with \(B\) as before. The mean incidence difference for \(i\) becomes
+\[
+          \frac tc-\frac{b-t}{1-c}=\frac{t-cb}{c(1-c)}.
+\]
+Hence \(\sum_{i\ne j}G_a(t-cb)\ge-(g/2)c(1-c)\). Restoring \(i=j\) adds \(gc(1-c)\). Reversing the rows and averaging proves the reset inequality. The reset term vanishes at \(c=0,1\), and the copy term vanishes at \(c=1\) by definition. When \(j=k\) both are zero.
+
+All signed types satisfy \eqref{eq:admissible}. Thus Lemma~\ref{lem:triples} and the summation in Proposition~\ref{prop:local} guarantee nonnegative expected surplus. Enumerate the pivot, its incident atom and the positive-length intervals between the sorted thresholds in \([0,1]\). Given these choices, only independent negative-arm coins remain. Compute the expected surplus as a sum over distinct pairs, choose the largest conditional value and then fix each remaining coin to maximize that value. This never decreases it. The resulting part contains the pivot.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:algorithm}]
+Each extraction costs at most the budget it removes. Each sign flip saves enough to pay for evaluating the final partition on the preceding signing. Moves change no partition cost. Telescoping bounds the residual cost by the budget after discretization. For \(\D(z)>.001\) the prefix and discretization together lose at most \(2\epsilon_0\). By \eqref{eq:margin} the saving is at least \(.00203\cdot .001-2\epsilon_0>1/500000\). For \(\D(z)\le.001\), run the grid procedure directly and return the cheaper of its partition and the partition bounded by \(\Psi(V)\). By \eqref{eq:near-margin} this saves at least \(.0104-\epsilon_0>.01\).
+
+The budget stays in \([-CN,CN]\) and cannot increase on extraction. There are at most \(2CN/\min(1,g/(4D))\) flips and moves together and at most \(n\) extractions. Both \(D\) and the number of atoms are polynomial in the explicit input length. After the initial discretization every overlap is a multiple of \(1/D\). The functions and comparisons use fixed-degree rational polynomials and all intermediate numbers have polynomial bit length. This proves the running time claim.
+\end{proof}

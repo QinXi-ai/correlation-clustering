@@ -1,0 +1,86 @@
+\section{Removing neighborhoods of ambiguous triangles}\label{sec:peel}
+
+\subsection{An inexpensive partition of a neighborhood}
+
+For each \(x\in C(T)\), use the vector of the pair \(ax\), including the constant vector when \(x=a\). Lemma~\ref{lem:boundary} says that good negative pairs correspond to nearly opposite vectors. We exploit this fact without sampling the vectors. Throughout \(h_C,b_C\) count hard and bad pairs inside \(C=C(T)\), and \(F_C\) denotes the restriction of \(F(y)\) to \(C\).
+
+\begin{lemma}\label{lem:two}
+A partition of \(C\) into at most two parts can be found deterministically with cost at most \(F_C+t h_C+6b_C\).
+\end{lemma}
+\begin{proof}
+First take the graph on \(C\) consisting only of easy pairs. Every wedge of this graph has a bad base. Indeed the overlap at the base is at least \(1-2\tau\), so if good it would also be easy. Use the closed-neighborhood pivot rule \cite{acn}, with charge one on bad pairs and zero elsewhere. The path-counting argument of Appendix C of \cite{main} gives a partition into blocks with at most \(3b_C\) disagreements in this auxiliary graph. In particular at most \(3b_C\) easy pairs are split. Within a block any two vectors \(u_{ax},u_{aw}\) have distance \(d(ax,aw)\le.22s\), by comparison to the pivot using Lemma~\ref{lem:local}(iii). This excludes good negative pairs inside a block.
+
+Give each block its cardinality as weight. Choose a representative in each, and classify pairs of blocks as follows.
+\begin{itemize}
+\item Put an edge in a graph \(R\) if some cross pair is good negative. For representatives \(x,w\) we have \(d(ax,\overline{aw})\le(1.43+.44)s<2s\).
+\item Mark the pair positive if some cross pair is good positive. The representatives satisfy \(d(ax,aw)\le .71+.44s<.72\).
+\item All remaining pairs are unknown, with total product weight at most \(b_C\).
+\end{itemize}
+The first two bounds follow by comparing each representative with a witnessing endpoint in its block and applying Lemmas~\ref{lem:local} and~\ref{lem:boundary}. Along any walk of length three in \(R\), the final vector is within \(6s\) of the reversal of the initial vector by three applications of the edge estimate. In particular \(R\) has no triangle, since the distance from a vector to its reversal is one. The first two classes are disjoint, and endpoints of every such walk must form an edge or an unknown pair, because \(.72^2+(6s)^2<1\).
+
+We next cut these blocks into two sides, keeping the expected cost of a hard pair at most half while controlling uncut edges of \(R\). Work on the current induced graph of blocks. Write \(m_i\) for the block weights, \(d_i\) for the sum of weights of its neighbors in \(R\), and \(b_i\) for the total weight of its unknown partners. Choose an edge \(ij\) of \(R\) and remove the disjoint sets
+\[
+                          A=N_R(j),\qquad B'=N_R(i).
+\]
+These are open neighborhoods, so they contain \(i\) and \(j\), respectively. Each set is independent in \(R\), and every pair across the two sets is an edge or unknown, by the length-three property. If \(u\in A\) has a neighbor \(v\) outside \(A\cup B'\), the walk \(v,u,j,i\) shows \(vi\) is unknown. The boundary weight of edges leaving \(A\cup B'\) is therefore at most \(d_j b_i+d_i b_j\).
+
+There is a choice for which this last bound is at most \(\sum_{u\in A\cup B'}m_u b_u\). Indeed the two quantities have the same sum over \(ij\in R\) with multipliers \(m_i m_j\). Both sums equal
+\[
+                  \sum_j m_j d_j \sum_{u\in N_R(j)}m_u b_u .
+\]
+Choose such an edge by inspection, record \(A\cup B'\) as one removed set with two sides, and repeat. The total weight of edges between different removed sets is at most twice the initial unknown weight, as each unknown pair is charged at most twice. When there are no edges left, put the remaining blocks into a single side of a final set.
+
+For each removed set use \(A,B'\) as the two sides. Independently flip the sides in each set and merge like sides globally. No good positive is forced apart within a set. Thus each hard pair errs with probability at most \(1/2\), at most \(3b_C\) easy pairs can err, and at most \(2b_C\) good negatives can err, counting blocks with their product weights. Charge all original bad pairs another \(b_C\). The hard pairs pay at least \(1/2-t\) each in \(F_C\). Conditional expectation over the flips gives the stated deterministic bound.
+\end{proof}
+
+\subsection{When to remove a set}
+
+Enlarge the current positive graph \(G\) by adding all bad pairs, including bad negatives, and call this graph \(G^*\). Its closed neighborhoods and closed degrees are \(N^*[v]\) and \(D_v\). Let \(b_v,h_v\) be the current numbers of incident bad and hard pairs. All these quantities are recomputed after removals. For an ambiguous triangle \(T\) put
+\[
+       d_T=\max_{v\in T}D_v,\qquad
+       m_T=\med_{v\in T}D_v,\qquad b_T=\sum_{v\in T} b_v .
+\]
+Remove \(C(T)\) whenever
+\begin{equation}\label{eq:peel}
+                        b_T d_T\le\eta h_{C(T)}.
+\end{equation}
+Use Lemma~\ref{lem:two} inside it and keep all its parts separate from future parts. Repeat until no such triangle remains.
+
+By Lemma~\ref{lem:boundary}(i) we have \(|C|\le3d_T/2\). There are at most \(b_T\) vertices outside \(C\) bad to some member of \(T\). Each other outside vertex is good negative to all of \(T\). By Lemma~\ref{lem:boundary}(ii), any positive pair between such a vertex and \(C\) is itself bad. Hence the boundary cost is at most \(3b_Td_T/2\) plus the number of bad pairs on this boundary. Write \(h_P\) for the total hard count internal to the removed sets. Since each pair is resolved only once, the total cost on the resolved pairs exceeds their fractional cost by at most
+\begin{equation}\label{eq:peeled}
+                     (1.5\eta+t)h_P+6b .
+\end{equation}
+
+\subsection{Counting the remaining triangles}
+
+The following elementary counting fact will be used several times. Fix a center \(v\) and a family of triples \(vxy\) with leaves among its hard neighbors. Let \(q_x\) be the number of leaf pairs in this family containing \(x\). If
+\(\med(D_v,D_x,D_y)\ge\max(q_x,q_y)\)
+for every such pair, then
+\begin{equation}\label{eq:counting}
+ \sum_{vxy}\frac1{\med(D_v,D_x,D_y)}
+       \le\sum_{\{x,y\}}\frac12(1/q_x+1/q_y)\le h_v/2 .
+\end{equation}
+In particular this holds for any subfamily of hard triangles through \(v\), since \(q_x\le\min(D_v,D_x)\).
+
+\begin{lemma}\label{lem:remaining}
+On the remaining graph,
+\[
+             \sum_{T\ {\rm ambiguous}}\frac1{m_T}
+                       \le 2(2/\eta+5/2)b .
+\]
+\end{lemma}
+\begin{proof}
+Every remaining ambiguous triangle has \(b_T>0\) by the failure of \eqref{eq:peel}. Also \(d_T\le2m_T+b_T\). Indeed, in the largest closed neighborhood every vertex, except possibly those bad to \(T\), is in at least one other closed neighborhood by Lemma~\ref{lem:boundary}(i).
+
+For a fixed \(v\) contained in an ambiguous triangle let \(K_v\) be the minimum of \(b_Td_T\) over such triangles through \(v\). Use a minimizing triangle. Its \(C(T)\) contains \(N^*[v]\) except for at most \(b_T\) vertices. Thus the number of hard pairs inside \(N^*[v]\) is at most
+\[
+                 h_{C(T)}+b_T D_v\le(1+1/\eta)K_v .
+\]
+This bounds the number of all remaining ambiguous triangles through \(v\), by counting their opposite hard pairs. Since
+\[
+           \frac1{b_Tm_T}
+            \le\frac2{b_Td_T}+\frac1{d_Tm_T}
+            \le\frac2{K_v}+\frac1{D_vm_T},
+\]
+we obtain \(\sum_{T\ni v}1/(b_Tm_T)\le2(1+1/\eta)+1/2\) by \eqref{eq:counting}, summing only over ambiguous triangles. Multiply by \(b_v\) and sum over \(v\). The shares \(b_v/b_T\) add to one for each triangle and \(\sum_v b_v\le2b\), proving the result.
+\end{proof}

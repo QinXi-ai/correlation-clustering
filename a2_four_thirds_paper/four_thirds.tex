@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage[tracking=true]{microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{193650}
+\definecolor{ocean}{HTML}{005E68}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+            pdfauthor={},pdftitle={The sharp integrality gap of the cluster LP for correlation clustering}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The cluster LP gap}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{}{\thesection\enspace #1}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.9em}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\inc}{\operatorname{inc}}
+\newcommand{\bigO}{\mathrm O}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tfracfour}{\tfrac43}
+\newcommand{\br}[1]{\left(#1\right)}
+\numberwithin{equation}{section}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ocean}\small\sffamily\textls[90]{RESEARCH MANUSCRIPT}\quad\textbar\quad 12 DECEMBER 2026}\par
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries The sharp integrality gap of the cluster LP\\[3pt]
+for correlation clustering\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+We prove that the integrality gap of the cluster linear program for minimum-disagreement correlation clustering on complete signed graphs is exactly \(4/3\). On \(n\) vertices the worst ratio is \(4/3-\Theta(n^{-3/2})\). Both statements hold for unit weights and for arbitrary positive vertex weights with multiplicative pair costs. For finite signed instances of positive optimum we also obtain an additive saving of at least \(2\cdot10^{-6}\) times the smallest pair weight.
+The proof stops cluster sampling after a finite time and reoptimizes the resulting budget on the remaining vertices. Two feasible changes to a single row of the cover supply inequalities that complement the covariance analysis of pivot rounding. A single random threshold couples the decisions on positive arms. We certify the resulting inequality on signed triples by exact polynomial arithmetic. An independent checker reconstructs the coefficients by finite differences.
+We give a deterministic polynomial-time rounding algorithm for an explicitly supplied rational cover, including binary-encoded vertex weights. Together with known approximate optimization of the cluster LP, it yields a \(4/3+\eps\) approximation for unweighted graphs for every fixed \(\eps>0\).
+\end{abstract}
+\input{introduction}
+\input{budget}
+\input{reduction}
+\input{parameters}
+\input{certificate}
+\input{uniform}
+\input{algorithm}
+\input{lower}
+\input{finite}
+\appendix
+\input{reproduction}
+\clearpage
+\input{probability}
+\input{rate}
+\input{weighted}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+
+\bibitem{bbc}
+N.~Bansal, A.~Blum, and S.~Chawla.
+Correlation clustering.
+\emph{Machine Learning} 56 (2004), 89--113.
+\href{https://doi.org/10.1023/B:MACH.0000033116.57574.95}{doi:10.1023/B:MACH.0000033116.57574.95}.
+
+\bibitem{cao}
+N.~Cao, V.~Cohen-Addad, E.~Lee, S.~Li, A.~Newman, and L.~Vogl.
+Understanding the cluster linear program for correlation clustering.
+In \emph{STOC 2024}, 1605--1616.
+\href{https://doi.org/10.1145/3618260.3649749}{doi:10.1145/3618260.3649749}.
+Revised full version, \emph{Understanding the Cluster LP for Correlation Clustering},
+\href{https://arxiv.org/abs/2404.17509v3}{arXiv:2404.17509v3}, 2025.
+
+\bibitem{gs}
+D.~Garc\'ia-Soriano and A.~Schohn.
+Approximate dual separation for the cluster LP: a \(1.387\)-approximation for correlation clustering.
+\href{https://arxiv.org/abs/2607.27829v3}{arXiv:2607.27829v3}, 2026.
+
+\bibitem{baliga}
+K.~Baliga.
+Hardness and hierarchy separations for correlation clustering.
+Author-review draft, version 1.1, 28 November 2026.
+\href{https://doi.org/10.5281/zenodo.24635313}{doi:10.5281/zenodo.24635313}.
+
+\bibitem{acn}
+N.~Ailon, M.~Charikar, and A.~Newman.
+Aggregating inconsistent information: ranking and clustering.
+\emph{Journal of the ACM} 55(5), article 23 (2008).
+\href{https://doi.org/10.1145/1411509.1411513}{doi:10.1145/1411509.1411513}.
+
+\end{thebibliography}
+\end{document}

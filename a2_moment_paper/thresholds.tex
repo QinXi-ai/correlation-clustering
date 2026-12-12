@@ -1,0 +1,149 @@
+\subsection{Thresholds in the column formulation}\label{sec:thresholds}
+
+We give a sharper limiting estimate on the two high-girth families and on the lower examples from \cite{main}. We use a threshold argument related to the polynomial thresholds of \cite[appendix on polynomial thresholds]{baliga}. Here the variables are entire columns. At a single vertex only a bounded number of disjoint columns can each account for a large fraction of the incident edges. This limits the degree needed to identify a vertex with no such column. A projection handles the highest-degree term.
+
+Let \(H\) be a simple graph on \(q\) vertices with \(m\) edges, obtained by deleting edge copies from a loopless \(d\)-regular multigraph \(H_0\) on the same vertices. The objects are the edges of \(H\), with \(P=\sum_i\binom{\deg_H(i)}2\) positive pairs. Count edges of the host \(H_0\) with multiplicity. For its adjacency matrix \(A_0\) there are two choices of error bound.
+\begin{itemize}
+\item If the least eigenvalue of \(A_0\) is at least \(-\lambda\), put \(\xi=\lambda/(8d)\).
+\item A second choice uses sign discrepancy,
+\[
+  \Delta_H=\max_{\sigma,\tau\in\{-1,1\}^q}
+    \left|\sigma^\top\left(A_0-\frac dq\mathbf1\mathbf1^\top\right)\tau\right|,
+  \qquad \xi=\frac{\sinh(\pi/2)\Delta_H}{8qd}.
+\]
+\end{itemize}
+
+\begin{theorem}\label{thm:threshold}
+Take \(d\ge2\), \(k\ge2\) integral and \(a=1/(k+1)\). Then the degree-\(2k\) cluster formulation satisfies
+\begin{equation}\label{eq:thresholdstatement}
+   L^{\rm cl}_{2k}\ge P-\frac{qd^2}{2}
+             \left(\frac13+\frac{a^3}{6}+(2-a)\xi\right)-\frac{m}{3}.
+\end{equation}
+When \(d\to\infty\), \(P\sim qd^2/2\) and \(\xi=o(1)\), the limiting upper bound on \(I/L^{\rm cl}_{2k}\) is
+\[
+                   \frac{1}{1-1/(4(k+1)^3)}.
+\]
+In particular the bound at degree four is \(108/107\). The same statement holds for iterated limits under the corresponding asymptotic hypotheses.
+\end{theorem}
+
+\begin{proof}
+For vectors \(v_i\) with \(\|v_i-h/2\|=1/2\) and a common unit vector \(h\), both choices of \(\xi\) give
+\begin{equation}\label{eq:thresholdspectral}
+   \sum_{ij\in E(H_0)}\langle v_i,v_j\rangle
+    \ge \frac{d}{2q}\left\|\sum_i v_i\right\|^2-qd\,\xi .
+\end{equation}
+Indeed \(A_0-d\mathbf1\mathbf1^\top/q\) annihilates constants, so its quadratic form can be evaluated on \(v_i-h/2\). In the first case this form is at least \(-\lambda q/4\). In the second case the sign-to-vector inequality of \cite[Appendix~M]{baliga} applied to \(2v_i-h\) gives a lower bound of \(-\sinh(\pi/2)\Delta_H/4\). Divide by two to count undirected edges.
+
+\paragraph{Assigning edges within a column.}
+Fix an assignment of each edge of each column \(S\) to one of its endpoints, writing \(b_{iS}\) for the number assigned to \(i\). We can ensure
+\[
+       \operatorname{gain}(S)\le\sum_i\binom{b_{iS}}2+\tfrac56|S|,
+\]
+where the gain counts positive pairs in \(S\) minus negative pairs in \(S\). Whenever at least four remaining edges meet at a vertex, assign all \(l\) of them to it and remove them. Each other remaining edge meets at most two of the \(l\), so its contribution across the split is at most \(4-l\le0\). At termination the maximum degree is at most three. If \(l\) edges and \(p\) positive pairs remain, assign each edge to its earlier endpoint in a uniform random vertex order. Each positive pair is assigned to its common endpoint with probability \(1/3\), so some order contributes at least \(p/3\). The remaining gain minus this contribution is at most \(5p/3-\binom l2\le5l/6\). For \(l\le3\) use \(p\le\binom l2\). For \(l\ge6\) each edge meets at most four others, giving \(p\le2l\). For \(l=4,5\) use \(p\le5,8\), respectively. Indeed four pairwise intersecting edges would form a star, and with five edges at most one disjoint pair would allow four pairwise intersecting edges after removing one.
+
+Fix a degree-\(2k\) pseudoexpectation, denoted in this proof by \(\mathcal E\). Put \(z_S=\mathcal E u_S\), \(x_{iS}=b_{iS}/d\) and \(\mu=q^{-1}\sum_{i,S}z_S\,\delta_{x_{iS}}\), with point masses on \([0,1]\). This measure has \(\int x\,d\mu=m/(qd)\le1/2\). Since \(\sum_S|S|z_S=m\), the objective satisfies
+\begin{equation}\label{eq:thresholdcost}
+  P-\sum_S z_S\operatorname{gain}(S)
+     \ge P-\frac{qd^2}{2}\int x^2\,d\mu-\frac{m}{3} .
+\end{equation}
+
+\paragraph{A polynomial for the event that no load exceeds a threshold.}
+Fix \(a\le t\le1\). Call \(S\) active at \(i\) when \(x_{iS}>t\). Put
+\[
+ A_i=\sum_{S\ {\rm active\ at}\ i}u_S,\qquad
+ T_i=\binom{A_i}{k},\qquad C_i=\sum_{j=0}^k(-1)^j\binom{A_i}{j},
+                     \qquad C_i'=C_i-(-1)^k T_i .
+\]
+Binomial symbols here are falling-factorial polynomials divided by factorials. Any \(k+1\) active columns at \(i\) include two intersecting columns since their assigned edge counts sum to more than \(d\).
+
+Every monomial of degree at most \(2k\) containing distinct intersecting columns has zero pseudoexpectation. Indeed \(\mathcal E[(u_Su_R)^2]=0\) for such a pair, by the argument for degree four. Write the remaining monomial as \(fg\) with \(\deg f\le k-2,\ \deg g\le k\). Cauchy--Schwarz gives \(\mathcal E[u_Su_Rf]=0\). By Boolean reduction this is also the squared norm of \(u_Su_R f\), so a second use of Cauchy--Schwarz allows the multiplier \(g\).
+
+It follows that univariate identities on \(A_i\in\{0,\ldots,k\}\) hold under \(\mathcal E\) whenever the total degrees, including any multipliers, are at most \(2k\). Indeed the vanishing polynomial \(\prod_{j=0}^k(A_i-j)\) expands after Boolean reduction into products of \(k+1\) distinct active variables. Thus \(C_i,T_i\) act as the indicators of zero and \(k\), respectively. A nonnegative function on this finite set is the square of a polynomial of degree at most \(k\) on the set, by interpolation of its square roots. In particular
+\begin{equation}\label{eq:excess}
+       \mathcal E A_i\ge\mathcal E(1-C_i)+(k-1)\mathcal E T_i,\qquad
+                        \mathcal E T_i\ge0 .
+\end{equation}
+
+\paragraph{Three orthogonal subspaces for an edge.}
+Represent polynomials of degree at most \(k\) as Gram vectors with inner product \(\langle f,g\rangle=\mathcal E[fg]\), quotienting out zero-norm vectors. Use the same symbols for the polynomials and their vectors. In particular \(h=1\) is a unit vector.
+
+For an edge \(e=ij\) of the host let \(U\) sum the variables of columns assigning \(e\) to \(i\) and active at \(i\). Define \(V\) at \(j\) in the same way and \(D=1-U-V\). For a deleted edge take \(U=V=0,\ D=1\). These three affine polynomials are pairwise orthogonal indicators under Boolean and conflict reduction, since distinct columns containing \(e\) intersect. For \(X\in\{U,V,D\}\) let \(P_X\) project onto the span of \(Xf\) with \(\deg f\le k-1\). The three spaces are mutually orthogonal and their sum contains all vectors of degree at most \(k-1\). On those vectors \(P_X f=Xf\) since the three components sum to \(f\). Let \(P_\perp\) project onto the remaining orthogonal complement.
+
+We have \(P_U C_i=P_V C_j=0\). Indeed each summand \(u_S\) of \(U\) implies \(A_i\ge1\) in the following algebraic sense. Multiplying by \(u_S\), we may replace \(A_i\) by \(1+\sum_{R\ne S,\ R\ {\rm active\ at}\ i} u_R\). The product \(u_S\prod_{l=1}^k(A_i-l)\) vanishes by conflict reduction, so \(u_S C_i\) vanishes against every polynomial of degree at most \(k-1\). The same reasoning applies at \(j\).
+
+Since \(\deg C_i'\le k-1\),
+\begin{align}
+ \|P_D C_i\|^2
+    &=\mathcal E\!\left[D\big((C_i')^2+2(-1)^k C_i'T_i\big)\right]
+                       +\|P_D T_i\|^2 \nonumber\\
+    &=\mathcal E[D(C_i-T_i)]+\|P_D T_i\|^2 .\label{eq:topterm}
+\end{align}
+The polynomial in parentheses equals \(C_i^2-T_i^2\) after cancellation of the leading terms. It has degree at most \(2k-1\) and takes the values \(C_i-T_i\) at \(0,\ldots,k\). This degree reduction before using the multiplier \(D\) is important.
+
+We claim that \(\mathcal E[D(C_i-T_i)]\le\mathcal E D\). For \(k=2\) we have \(1-C_i+T_i=A_i\). By the cover equality, \(D\) on a surviving edge is the sum of the remaining column variables containing it, and every product of two column variables has nonnegative pseudoexpectation. This proves the claim, including the case \(D=1\).
+
+For \(k\ge3\), represent \(1-C_i+T_i\) on \(0,\ldots,k\) as a sum of two squares of polynomials of degree at most \(k-1\). To see this, take planar vectors \(w_0,\ldots,w_k\) of lengths \(0,1,\ldots,1,\sqrt2\) satisfying
+\(\sum_{j=0}^k(-1)^j\binom kj w_j=0\).
+For \(1\le j<k\) take \((1,0)\) except for \(w_1,w_{k-1}\), which are \((\cos\theta,\pm\sin\theta)\), respectively. Before including \(w_k\), the sum for odd \(k\) has length \(2k\sin\theta\). For even \(k\) its length is \(|-2+2k(1-\cos\theta)|\). Both attain \(\sqrt2\) on \([0,\pi/2]\). Choose \(w_k\) to cancel the sum. Interpolate each coordinate. The displayed vanishing finite difference removes the term of degree \(k\), and the squared lengths give the required values. For either coordinate polynomial \(f\), \(\mathcal E[D f(A_i)^2]=\mathcal E[(D f(A_i))^2]\ge0\). The identity on the finite set is used with total degree at most \(2k\), proving the claim.
+
+The orthogonal complement gives \(P_\perp C_i=(-1)^kP_\perp T_i\). On the other hand \(P_U C_i=0\) implies \(P_U T_i=-(-1)^k U C_i'\). Hence
+\[
+         \|P_U T_i\|^2=\mathcal E[U(C_i')^2]=\mathcal E[U T_i].
+\]
+Here \((C_i')^2=T_i\) at \(1,\ldots,k\), and the multiplier \(U\) removes the value at zero as above. Combining this with \eqref{eq:topterm} and \(\|T_i\|^2=\mathcal E T_i\) gives
+\[
+     \|P_D C_i\|^2+\|P_\perp C_i\|^2
+        \le \mathcal E D+\mathcal E T_i-\mathcal E[U T_i].
+\]
+Only the \(D\) space and the orthogonal complement can contribute to \(\langle C_i,C_j\rangle\). Applying twice the inequality \(2\langle u,v\rangle\le\|u\|^2+\|v\|^2\) yields
+\begin{equation}\label{eq:projbound}
+   \langle C_i,C_j\rangle\le \mathcal E D+
+        \tfrac12\big(\mathcal E T_i-\mathcal E[U T_i]
+                         +\mathcal E T_j-\mathcal E[V T_j]\big).
+\end{equation}
+
+\paragraph{Summing and integrating.}
+Sum the \(\mathcal E[U T_i]\) terms over the \(d\) edge slots at \(i\), using \(U\) for the indicator on that endpoint. The result is at least \(ktd\,\mathcal E T_i\). Indeed \(T_i\) expands as a sum of products of \(k\) distinct active variables. Multiplying by a new active variable gives zero by conflict reduction, and multiplying by any one of the \(k\) leaves the product unchanged. Each product has nonnegative pseudoexpectation since it equals its own square modulo the Boolean equations. Its \(k\) columns together contribute more than \(ktd\) slots.
+
+Write \(g=q^{-1}\sum_i\mathcal E(1-C_i)\) and \(r=q^{-1}\sum_i\mathcal E T_i\). The sum of the \(\mathcal E D\) terms over the host edges is
+\(qd/2-qd\int_{x>t}x\,d\mu\).
+Since \(\|C_i-h/2\|=1/2\) and \(\langle h,\sum_i C_i\rangle=q(1-g)\), applying \eqref{eq:thresholdspectral} and \eqref{eq:projbound} gives
+\[
+        \int_{x>t}x\,d\mu\le g-g^2/2+(1-kt)r/2+\xi .
+\]
+By \eqref{eq:excess}, \(\mu((t,1])\ge g+(k-1)r\). Therefore
+\[
+ \Phi(t):=\int (x-t)_+\,d\mu
+   \le(1-t)g-g^2/2+\bigl(\tfrac12-(3k/2-1)t\bigr)r+\xi
+   \le(1-t)^2/2+\xi ,
+\]
+since \(t\ge1/(k+1)\) and \(k\ge2\). For \(x\le a\) use \(x^2\le ax\), and above \(a\) write \(x^2=ax+a(x-a)+(x-a)^2\). Then
+\[
+  \int x^2\,d\mu
+      \le\frac a2+a\Phi(a)+2\int_a^1\Phi(t)\,dt
+      \le\frac13+\frac{a^3}6+(2-a)\xi .
+\]
+Substituting in \eqref{eq:thresholdcost} proves \eqref{eq:thresholdstatement}. A uniform order of the base vertices assigns each edge to its earlier endpoint. Grouping by this endpoint keeps each positive pair with probability \(1/3\) and keeps no negative pair. Thus \(I\le2P/3\). Under the stated hypotheses \eqref{eq:thresholdstatement} gives a lower bound of \((2/3-a^3/6-o(1))P\). This proves the ratio.
+\end{proof}
+
+\begin{corollary}\label{cor:samefamilies}
+Under the asymptotic hypotheses of Theorem~\ref{thm:threshold},
+\(I/P\to2/3\) and \(I/L^{\rm cl}_2\to4/3\).
+\end{corollary}
+\begin{proof}
+For every fixed \(k\ge2\) the theorem and \(I\ge L^{\rm cl}_{2k}\) give
+\(\liminf I/P\ge 2/3-1/(6(k+1)^3)\). Let \(k\to\infty\) in this numerical inequality and use the upper bound \(I\le2P/3\).
+
+For the degree-two construction repeatedly remove a vertex of current degree less than four. At most \(3q\) edges are removed, deleting at most \(6q(d-1)\) positive pairs. Use the two-edge construction of Appendix~A.1 on the surviving stars, with the degree \(d_i\) of each individual star in its parameters. Every surviving object still receives \(h/2\) at each endpoint. Give each removed edge a singleton column with vector \(h\), taking all unspecified vectors to be zero.
+
+Negative pairs have together mass zero. At a surviving center the cost above half the number of its remaining positive pairs is
+\[
+          \binom{d_i}2\left(\frac{1}{4(d_i-1)}-\frac{1}{4(d_i-1)^2}\right)
+                 \le d_i/8 .
+\]
+Charging the deleted positive pairs in full gives
+\(L^{\rm cl}_2\le P/2+3q(d-1)+m/4=(1/2+o(1))P\).
+Together with the universal upper bound on the ratio, this proves the corollary.
+\end{proof}
+
+For complete graphs take \(\lambda=1\). The explicit regular family of \cite[Appendix~L]{baliga} has \(\lambda\le2\sqrt{d-1}\). The randomly pruned family there deletes at most \(\sqrt q\) edge copies and has \(\Delta_H\le16q\sqrt d+2d\). In the latter case \(q\binom d2-2d\sqrt q\le P\le q\binom d2\). These estimates give the conditions of Theorem~\ref{thm:threshold} in the iterated limit, first in \(q\) and then in \(d\). On these families a limiting upper bound of \(1+\nu\) therefore requires at most degree \(O(1+\nu^{-1/3})\) in the column formulation. This formulation has exponentially many variables.

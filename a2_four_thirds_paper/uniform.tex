@@ -1,0 +1,84 @@
+\section{A uniform additive saving}\label{sec:uniform}
+
+Suppose \(L>0\). Scale all vertex weights by a common factor so that the smallest pair weight is one. By Lemmas~\ref{lem:prefix} and~\ref{lem:budget},
+\begin{equation}\label{eq:margin}
+ I\le \tfracfour F(z)-\theta h^{-2}\D(z),\qquad
+                           \theta h^{-2}>.00203 .
+\end{equation}
+Thus \(\D(z)>.001\) already saves more than \(1/500000\). For smaller \(\D(z)\), all overlaps are near the zeros of \(f_\sigma\). In this case we stop whole-column sampling when a single supported column can meet all the remaining positive pairs of overlap near \(1/2\).
+
+\subsection{The structure near the zeros}
+
+Fix a cover with \(\D(z)\le .001\). Call a positive pair \emph{easy} if \(y>3/4\) and \emph{hard} otherwise. The following bounds hold individually since pair weights are at least one,
+\begin{equation}\label{eq:types}
+ \begin{array}{ll}
+   \text{negative:}& y\le .001,\\
+   \text{easy:}&1-y\le16 f_+(y)\le .016,\\
+   \text{hard:}&|y-1/2|<1/21.
+ \end{array}
+\end{equation}
+For the last bound write \(d=|y-1/2|\). On the lower side \(f_+(y)\ge d^2/2\). On the upper side \(d^2(1/2-d)\) increases for \(0\le d\le1/4\), and at \(1/21\) it equals \(19/18522>.001\).
+
+The row constraints imply \(|y_{ik}-y_{jk}|\le1-y_{ij}\). The three ranges in \eqref{eq:types} are separated by more than \(.016\). Consequently an easy pair has the same type to each third vertex. With the diagonal added, easy pairs define equivalence classes. Contract them and give each class the sum of its members' weights. Between classes every pair is uniformly hard or uniformly negative. These facts persist on every induced subgraph.
+
+For a remaining vertex set \(U\) let \(H(U)\) be the total weight of hard pairs inside \(U\), and let \(K(U)\) be the sum of \(w_iw_j\kappa_{\sigma_{ij}}(y_{ij})\) over pairs inside \(U\). Write \(Q(U)\) for the portion of \(K(U)\) due to negative and easy pairs. Then
+\begin{equation}\label{eq:easy-cost}
+ Q(U)\le32\D(z)\le .032,\qquad
+ K(U)\ge (2/3-8/183)H(U).
+\end{equation}
+Indeed \(\kappa_-\le y\), \(\kappa_+\le 2(1-y)\), and on hard pairs
+\(\kappa_+\ge\kappa_+(1/2+1/21)=2/3-8/183\).
+
+\begin{lemma}[A clique meeting every hard pair]\label{lem:split}
+Suppose \(H(U)>0\) and some supported column on \(U\) contains no negative pair, separates no easy pair, and meets every hard pair. There is a partition of \(U\) costing at most \(3H(U)/5\).
+\end{lemma}
+\begin{proof}
+The column is a union of classes. In the contracted positive graph its classes form a clique \(C\), and the classes outside form an independent set \(J\). Put \(A\) equal to the weight of the pairs within \(C\), and \(B\) equal to the positive weight between \(C\) and \(J\). Thus \(A+B=H(U)\).
+
+Every class \(c\) in \(C\) has at most two neighbors in \(J\). To see this, take one representative vertex of each class and use their rows of the original cover. Three neighbors would give three events inside the unit row of \(c\), each of mass greater than \(1/2-1/21\), with pairwise intersections at most \(.001\). Their union would have mass greater than one. The same argument shows that if \(c\) has two neighbors, every other class in \(C\) is adjacent to at least one of them. Indeed, the two neighbors and a class missing both would again give three such events.
+
+It suffices to retain weight \(2(A+B)/5\) of the hard pairs in a partition into cliques. We can always retain \(A\) by keeping \(C\) intact. Alternatively, let each member of \(C\) with exterior neighbors independently choose one of them uniformly and join its part. Use a separate part for every member of \(J\), leaving vertices with no choice as singletons. All parts are cliques. If all exterior degrees are at most one, this retains \(B\). If a degree is two and all exterior neighborhoods intersect pairwise, each pair in \(C\) chooses the same neighbor with probability at least \(1/4\). The expected retained weight is at least \(B/2+A/4\). This suffices if \(A\le2B/3\), and otherwise \(A\) suffices.
+
+In the remaining case two disjoint neighborhoods must be singletons \(\{x\},\{y\}\). Every double neighborhood is then \(\{x,y\}\), and no other singleton is possible. Let \(X,Y,Z\) be the total class weights in \(C\) of these three kinds, respectively. Put \(B_1=Xw_x+Yw_y\) and \(B_2=Z(w_x+w_y)\), so \(B=B_1+B_2\). The expected retained weight is at least
+\[
+                  (A-XY)/2+B/2+B_1/2 .
+\]
+Since \(XYB_2\le (X+Y)ZB_1\le(A-XY)B_1\), we have \(XYB\le AB_1\). When \(B\ge A\) this gives \(XY\le B_1\), so the expectation is at least \((A+B)/2\). Otherwise \(A\) suffices. Fixing the choices by conditional expectation gives the claimed partition.
+\end{proof}
+
+\subsection{Choosing when to stop}
+
+Put \(\gamma=1/45\) and define
+\[
+         \Psi(U)=K(U)-\gamma\bigl(\ind_{\{H(U)>0\}}-Q(U)\bigr).
+\]
+We can partition each \(U\) at cost at most \(\Psi(U)\) by induction on its size. If \(H(U)=0\), take the easy classes at zero cost. If Lemma~\ref{lem:split} applies, its partition costs at most \(K(U)-\gamma\), since \(H(U)\ge1\) and \(2/3-8/183-3/5>1/45\).
+
+Otherwise draw a nonempty column \(S\) of the restricted cover proportionally to its mass and put \(U'=U\setminus S\). Let \(\err_0(S)\) count extraction errors on negative and easy pairs with their weights. The first-hit calculation gives
+\[
+ \E[\err(S)+K(U')]=K(U),\qquad
+ \E[\err_0(S)+Q(U')]=Q(U).
+\]
+If \(H(U')=0\), this column meets every hard pair. Since the preceding lemma did not apply to any supported column, this extraction must make a negative or easy error of weight at least one. Thus \(\Pr[H(U')=0]\le\E\err_0(S)\), and
+\[
+ \E[\err(S)+\Psi(U')]-\Psi(U)
+ =\gamma\bigl(\Pr[H(U')=0]-\E\err_0(S)\bigr)\le0 .
+\]
+Select a minimizing column and continue. At each step the rule uses only the current cover. In particular it does not require knowledge of any future draw. For an explicit rational cover, scanning the support and fixing the choices of Lemma~\ref{lem:split} use polynomial time.
+
+\subsection{Combining two bounds}
+
+We have \(H(V)>0\), since otherwise the easy classes give cost zero. In addition to the bound \(\Psi(V)\), we have the residual bound \(\B(z)\). Put \(\alpha=h^{-3/2}<.45\). For \(s=2-y\), \(|h^{s-3/2}-1|\le|y-1/2|\), by \(\sqrt h\log h<1\). Thus
+\begin{align*}
+ \alpha B_\sigma+(1-\alpha)\kappa_\sigma-\tfracfour\ell_\sigma
+ &\le (h^{s-3/2}-1)(\tfracfour\ell_\sigma-\kappa_\sigma)
+ \le \tfracfour f_\sigma .
+\end{align*}
+For positives use \(\tfracfour\ell_+-\kappa_+=4(1-y)(1/2-y)/(3s)\), and for negatives use \(0\le\tfracfour\ell_--\kappa_-\le4y/3\). Summing and applying \eqref{eq:easy-cost} gives
+\begin{equation}\label{eq:near-margin}
+ \min\{\B(z),\Psi(V)\}
+ \le \alpha\B(z)+(1-\alpha)\Psi(V)
+ \le \tfracfour F(z)+\tfrac43\cdot .001-\frac{.55\cdot .968}{45}
+ <\tfracfour F(z)-.0104 .
+\end{equation}
+This proves the additive saving in Theorem~\ref{thm:gap} upon taking an optimal cover, using \eqref{eq:margin} in the other case and undoing the weight normalization.

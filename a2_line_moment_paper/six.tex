@@ -1,0 +1,227 @@
+\section{The six-vertex host}\label{sec:six}
+
+Here \(P=60\), \(Q=45\) and there are 105 vectors, one for each pair of
+the fifteen items. We give an algebraic specification of the optimum and
+a rational certificate of global optimality. The proof uses only the
+standard library program \code{a2_line_six_check.py}. This calculation is
+separate from all the other host orders.
+
+\subsection{Five quadratic forms}
+
+Keep a unit vector \(h\) fixed. For an arbitrary list \(X\) of the 105 vectors
+let \(y,r\) be the average inner products with \(h\) on positive and negative
+pairs, and \(Y,R\) the corresponding average squared norms. Use the notation
+below for averages of the mixed inner products \(\ip{X_f}{X_g}\) with
+\(f,g\) distinct and sharing an item. Each average uses all ordered choices
+of that type. The symbols \(+,-\) describe \(f,g\), in either order.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \(p\) & \(a\) & \(q_x\) & \(q_m\) & \(b_m\) & \(b_n\) & \(c_n\) \\
+\midrule
+Host edges & triangle & star & path & path & path + edge & path + edge & matching\\
+Signs & \(++\) & \(++\) & \(++\) & \(+-\) & \(+-\) & \(--\) & \(--\)\\
+Count & 120 & 360 & 360 & 720 & 720 & 360 & 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a path has three edges when alone, and two when accompanied by a
+disjoint edge. Define the following five forms on the list:
+\begin{equation}\label{eq:forms}
+ \begin{aligned}
+   g_1&=Y-p-(1-y)/2,       &g_2&=R-c_n-r,\\
+   g_3&=q_x+Y/3-r-y/3,     &g_4&=q_m-r,\\
+   g_5&=b_n+R/2-b_m-r/2 . &&
+ \end{aligned}
+\end{equation}
+For any feasible system these five values are
+\[
+             \big((3y-1)/2-p,\ -c_n,\ q-r,\ q-r,\ 0\big).
+\]
+Indeed, mixed inner products from a common item triple must all equal its
+probability of joining all three. Each positive pair belongs to exactly one
+host triangle, so averaging the all-separate probability gives
+\(p\ge(3y-1)/2\). Each negative pair is the pair of outer edges of exactly
+four three-edge paths, so \(q\le r\) by averaging. In particular
+\begin{equation}\label{eq:upper6}
+       y-\tfrac34 r\le \mathcal L(X)
+          :=y-\tfrac34 r+\sum_{i=1}^5\lambda_i g_i(X)
+\end{equation}
+whenever \(\lambda_1,\lambda_2,\lambda_3+\lambda_4\le0\).
+We construct a list with \(g=0\) that maximizes this quadratic functional
+over \emph{all} lists, including those violating the constraints.
+
+\subsection{Nine parameters and two residual spaces}
+
+Use
+\[
+       x=(y,r,A,B,F_0,C_0,D_0,G,H).
+\]
+Take a centered simplex \(v_i=e_i-\ind/6\), and in a separate space the
+vectors \(u_e\) obtained by projecting the 15 edge coordinate vectors
+onto the kernel of the vertex-edge incidence matrix. The projection has
+entries
+\[
+      \ip{u_e}{u_f}=\ind_{\{e=f\}}-\tfrac14|e\cap f|+\tfrac1{10}.
+\]
+Indeed this matrix annihilates each vertex incidence row and acts as the
+identity on their orthogonal complement. Both spaces are orthogonal to
+\(h\). The preliminary list \(X^0(x)\) is
+\begin{equation}\label{eq:features}
+\begin{aligned}
+ X^0_{i;jk}&=yh+A v_i+B(v_j+v_k)+C_0(u_{ij}+u_{ik})+D_0u_{jk},\\
+ X^0_{ij,kl}&=rh+F_0(v_i+v_j+v_k+v_l)+G(u_{ij}+u_{kl})\\
+           &\hspace{9em}+H(u_{ik}+u_{il}+u_{jk}+u_{jl})
+                  \quad(i,j,k,l\text{ distinct}).
+\end{aligned}
+\end{equation}
+Here \(X^0_{ij,kl}\) denotes a negative pair. Write \(Y^0,R^0\) for the
+two squared norms. Add to each positive vector
+\(\sqrt{y-Y^0}\,t_{\{i,j,k\}}\). Add to each negative vector
+\(\sqrt{r-R^0}\,s_M\), where \(M\) is the unique perfect matching extending
+the two edges. The added spaces are orthogonal to all the preceding ones
+and to each other. For intersection size \(j=0,1,2,3\), the Gram entries
+of these unit vectors are
+\[
+ \begin{array}{c|rrrr}
+  j &0&1&2&3\\ \hline
+  \ip{t_U}{t_V},\quad j=|U\cap V| &-1&1/3&-1/3&1\\
+  \ip{s_M}{s_N},\quad j=|M\cap N| &1/4&-1/2&\text{unused}&1 .
+ \end{array}
+\]
+Both Gram matrices are positive semidefinite. On their 20 and 15 distinct
+indices, squaring the matrices gives four and three times the original
+matrix, respectively. The completed list is denoted \(X(x)\).
+
+The additions leave all five forms in \eqref{eq:forms} unchanged. For
+example the positive addition increases \(p\) by the same amount as \(Y\)
+and increases \(q_x\) by minus a third of that amount. The negative addition
+raises \(c_n\) by the same amount as \(R\) and changes \(b_n\) by minus half
+that amount. Since the construction is invariant in inner products under
+host permutations, all pairs in each of the displayed classes have the
+same value.
+
+\subsection{Specifying the algebraic point}
+
+Let \(g_i^0(x)=g_i(X^0(x))\). Set \(z=(x,\lambda)\) in the order above,
+followed by \(\lambda_1,\ldots,\lambda_5\). Use the 14 quadratic equations
+\begin{equation}\label{eq:system}
+   \mathcal F(z)=720\left(
+     \nabla_x\left(y-\tfrac34r+\sum_i\lambda_i g_i^0(x)\right),
+                         g_1^0(x),\ldots,g_5^0(x)\right)=0 .
+\end{equation}
+The following prescription fixes one root unambiguously. Start with the
+fourteen integers below divided by \(10^9\), in row order:
+\[
+ \begin{array}{rrrrr}
+ 517877869&108272124&103713545&-387261562&-232385157\\
+ 18362367&20814458&53867736&38475142&-315413576\\
+ -66570200&-855640788&441432985&-58600317&
+ \end{array}
+\]
+Take four exact Newton steps, rounding each coordinate after each step
+to the nearest multiple of \(10^{-48}\), breaking ties to even. Let \(z_0\)
+be the result. The root \(z_*\) is the unique zero in the closed
+infinity-norm ball of radius \(\rho=10^{-36}\) about \(z_0\).
+
+Here and below the numerical inequalities in the certificate are verified
+with rational arithmetic. At the center, \(\|\mathcal F(z_0)\|_\infty<10^{-42}\)
+and \(J=\mathcal F'(z_0)\) has \(\|J^{-1}\|_\infty<1\).
+The Jacobian is affine. Summing absolute linear coefficients over each row
+gives a Lipschitz bound of \(18432\) in the induced infinity norm.
+Thus \(z\mapsto z-J^{-1}\mathcal F(z)\) has derivative norm at most
+\(18432\rho<1/2\) throughout the ball and moves the center by less than
+\(\rho/2\). It maps the closed ball into itself and is a contraction. This
+proves existence and uniqueness there. The Jacobian is nonsingular at the
+root by the same bound, so the isolated solution of this rational polynomial
+system is algebraic.
+
+\paragraph{Feasibility at the root.}
+At the center the coefficients have absolute value less than \(1-\rho\),
+the two residual squared lengths exceed \(1/100\) and the three multiplier
+sign tests of \eqref{eq:upper6} have slack greater than \(1/1000\).
+Every coordinate in \eqref{eq:features} has magnitude at most \(9\cdot4\)
+throughout the ball and changes by at most \(36\rho\). There are 22
+coordinates. Thus each preliminary Gram entry changes by at most
+\(2\cdot22\cdot36^2\rho\), and each final entry changes by less than
+\(10^{-29}\), using the residual Gram formulas.
+
+Use the exact root, where the five equations force
+\[
+   p=(3y-1)/2,\qquad c_n=0,\qquad q_x=q_m=r,\qquad b_n=b_m=b .
+\]
+The center alone need not satisfy these equalities. At the center the
+quantities
+\[
+ \begin{gathered}
+    r,\ y-r,\ 1-2y+r,\ p,\ y-p,\ a,\ y-a,\ 1-3y+2a,\\
+                          b_m,\ r-b_m,\ 1-y-2r+2b_m,\ 1-3r
+ \end{gathered}
+\]
+all exceed \(1/1000\). They remain positive at the root. Together with the
+equalities these give every probability in \eqref{eq:laws}. The first three
+quantities give a cover by using them as masses on the full set, on each
+full star and on each singleton, respectively.
+
+\subsection{Certifying optimality on the full vector space}
+
+Let \(S_i\) be the symmetric \(105\times105\) matrix of the quadratic
+part of \(g_i\) on one coordinate of an arbitrary vector list. For example,
+the average \(q_x\) contributes \(1/360\) at each ordered position of that
+class. Put \(S=\sum_i\lambda_i S_i\) at the exact root. We show that the
+stationarity in \eqref{eq:system} gives full stationarity and that
+\(S\preceq0\). All the following matrix checks are finite.
+
+View vector lists as matrices of 105 rows with the Frobenius inner product.
+In each of the three coordinate spaces of \eqref{eq:features} write \(V_j\)
+for its coefficient matrices. The groups of parameters are
+\((y,r)\), \((A,B,F_0)\), \((C_0,D_0,G,H)\). The checker takes
+\[
+     D_{ab}=\ip{V_a}{V_b},\qquad (M_i)_{ab}=\ip{V_a}{S_i V_b}
+\]
+within each group, verifies invertibility of \(D\), and checks entry by entry
+\begin{equation}\label{eq:invariance}
+                  S_i V_b=\sum_a V_a (D^{-1} M_i)_{ab}.
+\end{equation}
+It uses \(60V_j\) and \(720S_i\) to clear denominators, compensating for
+these factors in the reduced matrices and in \eqref{eq:system}.
+The two lifted residual Gram matrices on the 105 indices are annihilated
+by every \(S_i\), also checked directly. Thus any realizing residual
+vectors, as a matrix of rows, are annihilated as well, since a matrix and
+its product with its transpose have the same column space.
+
+The gradient of \(\mathcal L\) with respect to the list at \(X(x_*)\) is
+\(2S X(x_*)\) plus a linear-term gradient along \(h\) constant on each
+of the two pair types. By \eqref{eq:invariance} it belongs to the span of
+the nine coefficient matrices. Its inner products with each of them
+vanish by \eqref{eq:system}. Thus the full gradient is zero. In particular
+\(S\) annihilates the coordinates perpendicular to \(h\), giving
+\(SK=0\) for the Gram matrix \(K\) of the vectors after subtracting their
+components along \(h\).
+
+Finally evaluate \(K_0,S_0\) at the rational center and form the integer matrix
+\[
+          B=\operatorname{round}\bigl(10^6(K_0-S_0)\bigr)-106\,\mathrm{Id}.
+\]
+The maximum row sum of absolute values summed over the five \(720 S_i\)
+is at most 72. The root box estimates therefore bound the difference between
+each rounded entry before the diagonal subtraction and the corresponding
+entry of \(10^6(K-S)\) by less than one. This gives operator norm error
+at most 105. Fraction-free elimination verifies all 105 leading principal
+minors of \(B\) are positive. Its determinant has 427 decimal digits.
+Consequently \(K-S\succ0\). Since \(SK=0\) and both matrices are symmetric,
+any eigenvector of \(S\) with nonzero eigenvalue belongs to \(\ker K\),
+where \(S\) is negative definite. This proves \(S\preceq0\).
+
+The stationary list globally maximizes \(\mathcal L\) by concavity, also
+after embedding in larger spaces by zero coordinates. At this list all five
+forms vanish. By \eqref{eq:upper6} the exact optimum is therefore
+\[
+       \Lt/P=1-y_*+3r_*/4 .
+\]
+Evaluation on the root box gives the strict interval in
+Theorem~\ref{thm:complete}. The command
+\code{python -I -S -B a2_line_six_check.py} reproduces the calculation
+using Python 3.10 or later. No numerical solver is required.

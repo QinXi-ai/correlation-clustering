@@ -1,0 +1,101 @@
+\section{Probability costs and vertex weights}\label{sec:product}
+
+We prove Theorem~\ref{thm:product} by two reductions. Write \(W_{ij}=w_iw_j\) and
+\[
+      F_{ij}=W_{ij}\big[\pi_{ij}(1-y_{ij})+(1-\pi_{ij})y_{ij}\big],
+                   \qquad F=\sum_{i<j}F_{ij}.
+\]
+As a comparison take data attaining \(F=L_\triangle\) with this objective. Alternatively, to avoid the separation theorem, compare with an optimal partition throughout, using the algorithm of Appendix~\ref{sec:hierarchy} on signed instances. The reductions never need access to the comparison data.
+
+We use two elementary properties. First, the data restrict to any subset, by intersecting columns, restricting the triangle laws and taking a principal submatrix. Second, one can replace vertices by groups of clones, keeping each group together. Replace a vertex in each column by its entire group. For a triangle of clones use the law of its set of original vertices, giving all copies of each original the same part. In the matrix, map a pair between groups to the original pair and a pair within a group to the constant index \(0\). Copy the corresponding rows and columns, preserving positive semidefiniteness and satisfying \eqref{eq:pairgram}. Both properties also hold for partitions.
+
+Put
+\[
+   \rho=10^{-25},\qquad \alpha=4/3-2\cdot10^{-22},
+        \qquad \alpha_p=\alpha-10\rho,\qquad
+                      \alpha_s=\alpha-20\rho
+\]
+as in \eqref{eq:spare} for the signed guarantee.
+
+\subsection{Unit vertex weights with rational probability costs}
+
+Give a pair majority sign positive when \(\pi_{ij}\ge1/2\) and negative otherwise. If the majority positive graph is a union of cliques, its components minimize each pair cost. Otherwise \(F\ge1/2\), since every partition of a majority wedge makes at least one majority error and the triangle law averages over such partitions.
+
+Replace each vertex by \(k=\lceil(6N/\rho)^4\rceil\) clones and make each group a positive clique. For each original pair \(ij\) construct a \(k\times k\) zero-one matrix \(A\) specifying the positive pairs between its groups. Write \(R=A-\pi_{ij}\mathbf1\mathbf1^\top\). We can ensure
+\begin{equation}\label{eq:blockop}
+                      \|R\|_{\rm op}\le 2 k^{3/4}.
+\end{equation}
+Indeed start with independent entries of \(A\) of mean \(\pi_{ij}\). Then
+\[
+ \E\operatorname{tr}((RR^\top)^2)
+     =\sum_{a,b,u,v}\E[R_{au}R_{bu}R_{bv}R_{av}]\le2k^3.
+\]
+Each term has absolute value at most one, and it vanishes unless \(a=b\) or \(u=v\), by centering and independence. Fix the entries successively by conditional expectation of this trace, keeping deterministic entries fixed. Each term requires at most fourth moments of individual entries. All comparisons use rational numbers of polynomial bit length. The fourth power of the largest singular value is at most the trace, proving \eqref{eq:blockop}.
+
+Compare the signed instance to the clone instance with the original probabilities between groups and the same positive cliques within groups. For any cover let \(P_S,Q_S\) be the intersections of column \(S\) with the two groups for \(i,j\). Then
+\[
+      \sum_S z_S|\ind_{P_S}^\top R\ind_{Q_S}|
+      \le \|R\|_{\rm op}\sum_S z_S\sqrt{|P_S||Q_S|}
+      \le k\|R\|_{\rm op}
+\]
+by Cauchy--Schwarz and the cover equations. The deviation over the whole block has absolute value at most \(k\|R\|_{\rm op}\). The cost difference is the whole-block deviation minus twice the weighted deviation on joined rectangles. Its absolute value summed over blocks is at most \(6Nk^{7/4}\). After division by \(k^2\) the cost difference is at most \(\rho\), uniformly for all covers, in particular for partitions.
+
+Lifting the comparison data gives a signed benchmark divided by \(k^2\) of at most \(F+\rho\). Apply the signed algorithm. Choose one independent uniform representative per group and use the partition induced on the representatives. Its expected original cost is exactly the cross-group probability cost of the clone partition divided by \(k^2\). Within-group costs are nonnegative. Fix representatives successively by conditional expectation, computing each pair contribution from at most two groups. The decoded cost is at most
+\[
+              \alpha_s(F+\rho)+\rho\le\alpha_p F ,
+\]
+using \(F\ge1/2\). Both the number of clones and the number of operations are polynomial in the input length.
+
+\subsection{Positive rational vertex weights}
+
+We first find a partition \(P\) of cost \(F\le A_0\le n F\). Solve the metric LP with \(0\le l_{ij}\le1\), triangle inequalities and objective
+\[
+       \sum_{i<j} W_{ij}\big[\pi_{ij}l_{ij}+(1-\pi_{ij})(1-l_{ij})\big].
+\]
+Its optimum is at most \(F\) since \(l_{ij}=1-y_{ij}\) is feasible. Take the components of pairs with \(l_{ij}<1/n\). A separated pair has length at least \(1/n\), and a joined pair has length at most \((n-1)/n\) along a simple path. Thus each decision costs at most \(n\) times its LP contribution. Return \(P\) if \(A_0=0\), handling \(n\le1\) directly.
+
+Choose a power of two \(R_0\) with \(A_0\le R_0^2<4A_0\), and put
+\[
+ H_0=\{i:w_i>2R_0\},\qquad \ell=\frac{\rho R_0}{16n^3},
+                      \qquad L_0=\{i:w_i<\ell\}.
+\]
+Call \(H_0\) the heavy vertices and \(L_0\) the light vertices. Temporarily set aside \(L_0\). For a pair \(ij\) let \(e_{ij}\) be the probability, according to \(y\), of a decision opposite to \(P\). The two decisions cost \(W_{ij}\) in total, and the decision made by \(P\) costs at most \(A_0\). Consequently
+\begin{equation}\label{eq:opposite}
+       e_{ij}\le\frac{F_{ij}}{W_{ij}-A_0}\qquad(W_{ij}>A_0).
+\end{equation}
+
+\paragraph{Parts fixed using a large vertex.}
+Remove each whole part of \(P|_{V\setminus L_0}\) that contains a vertex \(r\) of weight exceeding \(16A_0/\ell\). Keep the removed parts separate from one another and the residual parts. For each such \(r\) and any other vertex \(j\) outside \(L_0\), we have \(W_{rj}>16A_0\) and \(e_{rj}\le1/15\). If \(i\) belongs to the removed part of \(r\), the triangle law gives \(e_{ij}\le e_{ir}+e_{rj}\le2/15\) for every \(j\) outside \(L_0\) distinct from \(i,r\), with \(e_{rr}=0\). Indeed agreement with \(P\) on both pairs through \(r\) forces agreement on \(ij\). Thus each pair settled now costs at most \(15/13\) times its contribution to \(F\).
+
+\paragraph{The residual instance.}
+All residual weights lie between \(\ell\) and \(16A_0/\ell\). Put \(s=\rho\ell\) and replace each residual vertex \(i\) by \(m_i=\lfloor w_i/s\rfloor\) unit clones. We have
+\begin{equation}\label{eq:cloneweight}
+    (1-\rho)w_i\le s m_i\le w_i,\qquad
+         m_i\le\frac{16A_0}{\rho\ell^2}\le\frac{4096 n^6}{\rho^3}.
+\end{equation}
+Use positive pairs within groups and copy the probabilities between groups. Apply the unit probability algorithm, skipping an empty residual instance. Choose one uniform representative independently from each group and fix the choices by conditional expectation of the original weighted residual cost.
+
+Let \(F_{\rm res}\) be the portion of \(F\) on the residual vertices. Lifting the restricted comparison data gives clone cost at most \(F_{\rm res}/s^2\). Conversely the expected weighted cost using representatives is at most \(s^2/(1-\rho)^2\) times the clone partition cost, by \eqref{eq:cloneweight}. Thus the decoded residual cost is at most
+\[
+        \frac{\alpha_p}{(1-\rho)^2}F_{\rm res}
+                   \le(\alpha_p+4\rho)F_{\rm res}<2A_0 .
+\]
+Here \((1-\rho)^{-2}\le1+3\rho\) and \(F_{\rm res}\le F\le A_0\). Any residual heavy pair has product weight above \(4A_0\), so a decision opposite to \(P\) would alone cost more than \(3A_0\). Hence the final partition restricted to \(H_0\) agrees with \(P|_{H_0}\).
+
+\paragraph{Inserting the light vertices.}
+For each \(l\in L_0\) choose the cheapest placement for its pairs to \(H_0\), either joining a part containing heavy vertices or opening a private part. We adapt the insertion estimate of \cite[Appendix~D]{main}. In the comparison cover draw a column containing \(l\) with probabilities \(z_S\). Following its hits on heavy vertices separately would cost \(\sum_{k\in H_0}F_{lk}\) in expectation. If a heavy vertex \(j\) is hit, join the part of one such \(j\), otherwise open a private part. Any other heavy vertex \(k\) whose decision differs from the hit pattern must be missed when \(j,k\) are together in \(P\), or hit when \(j,k\) are apart in \(P\). For fixed ordered \(j,k\), the mass of these columns is at most \(1-y_{jk}\) in the first case and \(y_{jk}\) in the second, hence at most \(e_{jk}\).
+
+By \eqref{eq:opposite}, \(e_{jk}\le2F_{jk}/W_{jk}\) on heavy pairs. The extra expected cost of this placement, and thus the extra cost of the cheapest placement, is at most
+\[
+       \sum_{\substack{j,k\in H_0\\ j\ne k}}
+                   2\frac{w_l}{w_j} F_{jk}
+                 \le \frac{2\ell}{R_0}F .
+\]
+Over all light vertices this adds at most \(\rho F/8\). The total weight of pairs incident to \(L_0\) whose other endpoint lies outside \(H_0\) is at most \(2R_0n^2\ell<\rho A_0/(2n)\le\rho F/2\). Since \(15/13<\alpha_p\), the total cost is at most
+\[
+                  (\alpha_p+4\rho+\rho/8+\rho/2)F\le\alpha F .
+\]
+The power of two can be chosen by comparisons of integers of polynomial bit length. The clone bound is polynomial in \(n\) independently of the ratio of input weights. All arithmetic and both applications of representative selection have polynomial bit complexity.
+
+\paragraph{Real data and the gap.}
+For the gap alone no approximate optimization is needed. For unit weights and real probabilities take \(k\to\infty\) in the block argument, choosing a realization with \eqref{eq:blockop} by averaging. The signed gap \eqref{eq:spare} and representative selection give \(I\le\alpha_s F\) in the limit. For general positive real weights use \(m_i=\lceil K w_i\rceil\) unit clones, keeping each group together in the lifted comparison. With \(w_{\min}=\min_i w_i\), their cost is at most \(K^2(1+1/(Kw_{\min}))^2 F\). Decoding divides the cost bound by at least \(K^2\). Letting \(K\to\infty\) proves \(I\le\alpha_s F\). This completes Theorem~\ref{thm:product}.

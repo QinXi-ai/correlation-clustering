@@ -1,0 +1,83 @@
+\section{Certifying the local inequality}\label{sec:cert}
+
+\begin{lemma}[Signed triples, computer-assisted]\label{lem:triples}
+For the budgets \eqref{eq:budgets} and the functions \eqref{eq:positive}--\eqref{eq:negative}, the inequality \eqref{eq:local} holds on the entire domain of Proposition~\ref{prop:local}.
+\end{lemma}
+
+\begin{proof}
+We give a finite certificate using rational polynomials on tetrahedra. The steps specifying all the tetrahedra and all further bisections are in Appendix~\ref{sec:repro}.
+
+\paragraph{Ordering and subdivision.}
+Each pivot expression is symmetric in its two arms. We may therefore sort \(a\le b\le c\) and retain all eight assignments of signs in this order. The score is affine in \(t\). The region is given by the individual signed ranges and
+\begin{equation}\label{eq:ordered}
+ a\le b\le c,\qquad b+c\le1+a,\qquad
+ t\in\{\max(0,b+c-1),a\}
+\end{equation}
+when testing the two endpoints. Each coordinate lies in one or more of the closed pieces
+\[
+\begin{array}{c|ccccc}
+\text{label}&\mathrm N&\mathrm D&\mathrm L&\mathrm R&\mathrm T\\ \hline
+\text{sign}&-&-&+&+&+\\
+\text{overlap}&[0,.28]&[.28,.705]&[.165,.5]&[.5,.815]&[.815,1].
+\end{array}
+\]
+Cut at \(b+c=1\) and at each \(y_i+y_j=1\) for a pair of coordinates of types \(\mathrm L,\mathrm R\). Here \(y_0=a,y_1=b,y_2=c\) are coordinates of the sorted triple. The endpoints of \(t\) are affine on each cell. All junctions agree in the true score. At \(y=1/2\) the forced bit changes, but its threshold and the corresponding \(E\) both vanish.
+
+\paragraph{Replacing a minimum by two polynomials.}
+A threshold of zero or one makes \(E\) zero, so we need only pairs in \(\{\mathrm L,\mathrm R\}\). For \(i<j\), two R coordinates have smaller threshold \(r_i\). An L coordinate followed by R with \(y_i+y_j\ge1\) also has minimum \(r_i\), since \(r_R\) increases and dominates \(r_L\) on nonnegative arguments.
+
+In the remaining cases let \(u=1-2y_i\), \(v=|1-2y_j|\). Then \(0\le v\le u\le .67\). We claim
+\begin{equation}\label{eq:interval}
+             r_L(v)-v(u-v)\le\min(r_i,r_j)\le r_j .
+\end{equation}
+Indeed \(r_j\ge r_L(v)\), and
+\[
+ r_L(u)-r_L(v)+v(u-v)
+ =(u-v)\bigl[s_0-1.1368u-.1368v-.1061(u^2+uv+v^2)\bigr]\ge0.
+\]
+The bracket is at least \(.12784863\) by substituting \(u=v=.67\). The interval width vanishes to second order as \((u,v)\to(0,0)\).
+
+Every minimum enters the cyclic score affinely, with no products of different minima. Test all combinations of the two endpoints of \eqref{eq:interval} for the uncertain pairs. This works for either sign of their multipliers. Some combinations need not arise from a random choice of threshold.
+
+\paragraph{Clearing the denominators.}
+Multiply by \(\Phi=\prod_{k:\,\mathrm T}(1-y_k)\), with the product over all coordinates of type T. This suffices because all other copy terms vanish. When \(c<1\), \(\Phi>0\). Each expression to be checked is now a polynomial \(P_1(a,b,c)\) with rational coefficients.
+
+For two positive arms put \(\lambda=\min(r_a,r_b)\). Conditioning on the threshold interval gives an identity that extends algebraically to both formal endpoints,
+\begin{equation}\label{eq:joint2}
+ J=\lambda\eta_a\eta_b+(r_a-\lambda)\eta_a b
+          +(r_b-\lambda)\eta_b a+(1-r_a-r_b+\lambda)t .
+\end{equation}
+For a positive arm \(a\) and a negative arm \(b\), we have \(J=r_a\eta_a m_b+(1-r_a)(tp_b+(a-t)q_b)\). For two negative arms use the four states of respective mass \(t,a-t,b-t,1-a-b+t\) with conditional joint probabilities \(p_ap_b,p_aq_b,q_ap_b,q_aq_b\). Thus \(J\) has degree at most seven, \(m\) at most four, \(B\) at most eight, and \(G\) at most seven. The covariance correction has degree at most ten. The reset term has degree at most eleven, and the copy numerator has degree at most ten. A common degree bound is therefore \(15+\#\mathrm T\).
+
+\paragraph{Coefficient signs.}
+For vertices \(p_0,\ldots,p_3\) of a tetrahedron, take \(d\ge\deg P_1\) and form the homogeneous polynomial
+\begin{equation}\label{eq:bern}
+ \mathcal H(X)=D^d P_1\left(\frac{\sum_{\ell=0}^3p_\ell X_\ell}{D}\right),
+ \qquad D=X_0+X_1+X_2+X_3 .
+\end{equation}
+Nonnegative ordinary coefficients suffice for \(P_1\ge0\) throughout the tetrahedron, by taking nonnegative barycentric coordinates with sum one. A test whose initial coefficients do not suffice is subdivided at edge midpoints. Each split produces two tetrahedra covering the parent. All leaves must pass.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact certificate for Lemma~\ref{lem:triples}. Each test fixes a tetrahedron, an endpoint for \(t\) and all required minimum choices. The last two columns count nonnegative coefficients.}\label{tab:cert}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Negative pairs & Tetrahedra & Tests & Splits & Leaves & Expansion & Interpolation\\
+\midrule
+0 & 38 & 212 & 73 & 285 & 137,235 & 244,946\\
+1 & 124 & 362 & 0 & 362 & 301,097 & 305,220\\
+2 & 89 & 178 & 0 & 178 & 147,696 & 147,696\\
+3 & 21 & 42 & 0 & 42 & 34,272 & 34,272\\
+\midrule
+Total & 272 & 794 & 73 & 867 & 620,300 & 732,134\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cert} gives the counts. Direct symbolic expansion uses the actual degree, at most 16, with 1,555 zero coefficients. Independent interpolation uses \(d=15+\#\mathrm T\), with 1,611 zero coefficients. All remaining coefficients in both computations are positive. After elevation to the same degree, the two calculations agree exactly up to a positive scalar on every leaf. The maximum subdivision depth is nine.
+
+\paragraph{The face \(c=1\).}
+Clearing denominators gives no information on this face. Feasibility forces \(a=b=t\). If \(a<1\), hold \(a=b=t\) and all signs fixed and let \(c\) tend to one from below. The copy term opposite \(c\) is identically zero on this path, even if the signs at \(a,b\) differ. All other terms converge to their prescribed values. Finally, if \(a=b=c=1\), all signs are positive and all terms are zero by direct substitution. This proves the lemma.
+\end{proof}
+
+Proposition~\ref{prop:local} now gives \eqref{eq:residual}. Lemmas~\ref{lem:prefix} and~\ref{lem:budget} imply \(I\le4F(z)/3\) for every cover, hence \(I\le4L/3\).

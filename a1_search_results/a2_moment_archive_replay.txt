@@ -1,0 +1,295 @@
+moments_supplement.zip 27 files 1214021 bytes
+a57611fcf88b19d7c90ca8e8105b4ad63ef81f8143ac2ca9e33eb67c28744412 moments_supplement.zip
+Pair moments verification
+CPython 3.13.9 Windows
+8b24b956a10432c4e60cb3c98f244560d701371a44d49e858fd2486694a5055d A2_MOMENTS_README.md
+1af768daf14964f0f55fcabdd14264860d2b92cd982e272bbc2bdd3d85c07da8 a2_four_thirds_paper/four_thirds_supplement.zip
+db15d097c2f5714174a738584f1eeda109ae449de8c3654258119d9ca7df1e84 a2_moment_extension.md
+1be18267fa63e43a9568e8ac9eb8985dca095837ef7d93dcc75ca3a402d50c12 a2_moment_lifts_check.py
+030c4ac1bfef471d837796d13a012e709258ae6b8d6a830fc2a69ae09492240d a2_moment_numeric.py
+0a023e04adec87f65bc03136aafb39554465daad5fdb01ec0a76d4982ccc87e0 a2_moment_package.py
+8e6cd49e84c7f6d8b90a547ad891e82ffb995fb89c3fb233c1daf522347c9321 a2_moment_paper/bits.tex
+88c9cff0d5f2389b1952099a9eaf1de0d8decb526c9d72f08b1ed7f2796d6f59 a2_moment_paper/checks.tex
+03eb8dfd2c7490a5500af980478207de68b0a76cfe95b4f67cbe638f4f7eb447 a2_moment_paper/coupling.tex
+cd6e7e8a6546caf192cfa28817d34085247f27a1b7eec43ce9fe3bd1003f97cb a2_moment_paper/hierarchy.tex
+424ec086a9fddbfd7e4554be95c93c738f26865cd7c97e6ad442949e2b0c87d1 a2_moment_paper/lifts.tex
+a98681c77f5be550f938e25b02195d4dba5da724eccf25a78535fb2395efea5e a2_moment_paper/moments.pdf
+71933c70d03d88842d51a45ca21ef83bd3150e2842c01e6a06654cc399ca037e a2_moment_paper/moments.tex
+3d8bb0d060d3fdaaa0f6336240a78a14314b8e59d6b50512f28d6276ad0309e3 a2_moment_paper/near.tex
+1db492e3d690bc61a1a026020e25f2634ddadc1ac9b5955dac65a5eff59117b7 a2_moment_paper/optimization.tex
+7fd5681d7a94214a881eab9d994e167380b8538f056094123bd2c70d1b3f9e83 a2_moment_paper/overview.tex
+0b63d9f734b64fbc37981afae2080f1fec39f35938d57280f05e1071d8d07bf9 a2_moment_paper/peel.tex
+0f948fdfd7a6a12c477dc99ad2a8b68f9753d10f30326b284e0363ccbe70a5dc a2_moment_paper/product.tex
+23c46b821b30d5168a7db31c7a42cb736cd7d37c26dc19eb94bae2b23b2c0124 a2_moment_paper/repair.tex
+16436ff6f4db89d6f1fc2968d8d38990a8e6b3a817396fb1702dc85dfb75897a a2_moment_paper/thresholds.tex
+f02f01ca546a07bc07beb69cec7621063285ddd88ab8f240a637f8ef4eb561eb a2_moment_peel_check.py
+9d5e408e9d1218598dbd8d8fea89261fc84a31fc4d4f28223157c172db80a434 a2_moment_repair_check.py
+99e707cb63d58c0fddb366b1411eca2a10ea1ac4dfee73d4d6054d028329b9e3 a2_moment_threshold_check.py
+92085a3a2543c444332f0483d9f0b8e67fdeacf9f90b48f84d45dbd764b70244 a2_moment_triangle_check.py
+03f4fbf0fd4c5a1ff5b935960db6a3741e11129bd84c4067d5a4821529755a92 a2_moment_verify_all.py
+All companion archive hashes verified.
+Manuscript inputs, references, and check file names verified.
+
+Running a2_moment_triangle_check.py
+private 6 {'triangle': 3, 'unambiguous': 3}
+boundary 52 {'triangle': 45, 'unambiguous': 4, 'vector': 3}
+inside4 24 {'opposite': 7, 'triangle': 15, 'unambiguous': 2}
+inside5 676 {'opposite': 21, 'triangle': 609, 'unambiguous': 14, 'vector': 32}
+contact patterns 758 {'opposite': 28, 'triangle': 672, 'unambiguous': 23, 'vector': 35}
+distance and contracted block bounds verified
+MOMENT_TRIANGLE_CHECKS_PASSED
+
+Running a2_moment_numeric.py
+Cover discount > 0.00203. Far-case saving > 2.02 * 10^-22.
+Triangle and PSD distance thresholds passed. Hard pairs <= 2.001 B and bad pairs < 2.01e-5 B.
+Signed wedge and repair bounds passed. c_P < .136, c_R < .142, c_b < 1110 and near-case cost < 1.31 B.
+PSD descent constants, response grid and rational square examples passed.
+Price bounds passed. Projected regret plus quantization <= 11 epsilon / 16.
+Price identity, clipping, denominators and regret passed on 49 test rounds.
+Three-bit clocks passed on 3 vector triples and all 7 nonempty submasks each.
+Hierarchy passed. Conditioning example and cover error <= epsilon F(y) checked.
+Centered trace example and clone bounds passed. Product ratio <= 4/3 - 2 * 10^-22.
+Exact constants and finite examples only. This is not a full algorithm or a verification of the full proof or external results.
+MOMENT_NUMERIC_CHECKS_PASSED
+
+Running a2_moment_peel_check.py
+private patterns 6 triangle contradictions 3 Farkas 9 bounded 0
+boundary patterns 52 triangle contradictions 45 Farkas 21 bounded 0
+inside4 patterns 24 triangle contradictions 15 Farkas 18 bounded 9
+inside5 patterns 676 triangle contradictions 609 Farkas 180 bounded 21
+maximum good-negative agreement / t 4
+easy contraction weighted instances 2198
+negative graph colourings {'admissible': 32854, 'path': 10980, 'triangle': 15975} weight profiles 2
+median loads {'graphs': 32898, 'peelable': 7334, 'peelable with bad pairs': 336, 'residual': 32206}
+MOMENT_PEEL_CHECKS_PASSED
+
+Running a2_moment_repair_check.py
+multiplicities (1, 1, 1, 1) {'cases': 4096, 'private': 0, 'used': 0, 'shared': 0}
+multiplicities (1, 2, 31, 127) {'cases': 4096, 'private': 2928, 'used': 480, 'shared': 0}
+multiplicities (2, 5, 61, 1000000000001) {'cases': 4096, 'private': 3680, 'used': 1344, 'shared': 96}
+all profiles {'cases': 12288, 'private': 6608, 'used': 1824, 'shared': 96}
+orders checked 294912 prefixes checked 798720
+MOMENT_REPAIR_CHECKS_PASSED
+
+Running a2_moment_lifts_check.py
+Boolean assignments 8, Gram coefficients 5
+partitions of 1 through 6 objects [1, 2, 5, 15, 52, 203]
+K5 two-edge and expanded costs 50/3 125/8
+K6 two-edge and expanded costs 525/16 855/28
+K7 two-edge and expanded costs 567/10 847/16
+K9 two-edge and expanded costs 936/7 505/4
+K4,4 two-edge and expanded costs 80/3 25
+circulant two-edge and expanded costs 30 225/8
+K5 line graph partitions 115975 optimum 15
+MOMENT_LIFTS_CHECKS_PASSED
+
+Running a2_moment_threshold_check.py
+Polynomial identities and degree budgets: k=2..16
+Weighted projection models: 16, including deleted edges
+Integrated bounds: k=2..500, degree-four ratio 108/107
+MOMENT_THRESHOLD_CHECKS_PASSED
+
+These are exact auxiliary calculations and finite regressions.
+They do not implement the full graph-input algorithm.
+
+Replaying the separate base certificate from the pinned archive.
+
+Running a2_prefix_verify_all.py
+Four-thirds certificate verification
+CPython 3.13.9 Windows
+786ad8c5f65977982ed15b12c6aba5cacbb45f4159e59aa74e7475b666af134e a1_search_results/a2_majority_tree.json
+472b91c9c5a5e28776a82b447365b9fb690c057e7ead2b38d745b823de4a9554 a1_search_results/a2_prefix_mesh.json
+71656edf5a11fc6ba3f55fcf8b8c85509ab90d03d80dd6949288898a72f2dc61 a1_search_results/a2_prefix_tree.json
+16689be0b8cf6d44dc5ba3230e81cf7fb9770b0b3109518483258a7f5457d114 a2_four_thirds_paper/algorithm.tex
+e1e45a52e309c7e8c8d18d666237e2834f8ad549facb2443b03866c791f6922a a2_four_thirds_paper/budget.tex
+6eb0d00fe808eaa2a8dbae48069b4626ec3d3568e782e2b37d55a230a2f3c905 a2_four_thirds_paper/certificate.tex
+ee8cb606667acb11c48f2b061156f765f0bec573ee88a043d65f8e466f8d5a01 a2_four_thirds_paper/finite.tex
+6fd1c3e1f46764205a2fe0fa92a5dfc605fc54aab8ffddf1abacce29dc533bd4 a2_four_thirds_paper/four_thirds.tex
+7a81a2ca027442a21600ac79fb277c628d1745e3814e08db377c95beb18cf1ea a2_four_thirds_paper/introduction.tex
+0691304d4025682894609d615fa207663388642ebecbe9c41b2640816136240d a2_four_thirds_paper/lower.tex
+d9e4bbaa7481403efe3d1c0141ccb3cebf238ccc00ffb38aec05ff2e40329da4 a2_four_thirds_paper/parameters.tex
+0cde84112c37d308262a5e3b34ece76aeeabc2de7ce6535c7e9498162e995271 a2_four_thirds_paper/probability.tex
+777311fa8923744327f0c0c2142ec61f9430a5a960c76b23c9ed8140e9453488 a2_four_thirds_paper/rate.tex
+e9f96a79e74ef1f9c9e19b7f2842226123209713a536d59ac631d9b5deef4c54 a2_four_thirds_paper/reduction.tex
+a5ddbbd63037bde1d15dadbc5a234d26a3a5a4ae121441b411e61f43e86d0573 a2_four_thirds_paper/reproduction.tex
+caca82702f88d8101df6908bbccfb845867be063d677536ddee0685c92c63b73 a2_four_thirds_paper/uniform.tex
+13653bd3f4314857aaded7c71927f9a8ae4e81668dd735b8589af0e8ff9aab37 a2_four_thirds_paper/weighted.tex
+3e9750841f98b99f3ffb7b7166c76bd6eb065942e2a5fa5d779203f79ef907df a2_gapexp_constructive.py
+2cbf426c66b4569c61b85f72e8dd2c937ba0ed3d9357e707aee352e8fa9d8487 a2_gapexp_constructive_test.py
+a481c7eeb9158f6396a530c90830c509a26fc5c5b32776541054389725fc558e a2_gapexp_multi.py
+cd8fed40a134b275820d7c5791fe39b92f79ae8769926f8e3d9dcb24286c997b a2_majority_audit.py
+9175af9e3f8fdf0f028c8f2921a393027c0b60a34272918c8b273d15ff0b4373 a2_optex_crosscheck.py
+10affcd2af13e63d3258da5f68972f7ec07f46be53f718c1b662d7219cd0a7a1 a2_optex_positive.py
+71866be876342c1f7a8b237fa6e838c0c3d434562856df1837a6dad476452a06 a2_prefix_bernstein.py
+e1889698855de4eb535648fa802782b1a921761e40fec6ea6c7e9ac3a3e45361 a2_prefix_certificate.py
+43170f556e916547729674461d2969195ae56df51d0ad5e0bc6b92aeded5d0b7 a2_prefix_consistency.py
+dc2e4e38b174bd268518df4252255326d2bc018f6a1f89ab687956957b7a9c35 a2_prefix_domain.py
+b342f2b0604e333d4c1bf000a30c53653b25d49ca079b76cc580b82ff6af67e0 a2_prefix_manuscript_check.py
+7463170bb309b45939d414edfe439008f5a70b5246262046d6be2cf3478b564e a2_prefix_margin_check.py
+f0f954f41b57d120e90be1876ee14eb3e3dc73ff0b405bd13878e86560900fb9 a2_prefix_polys.py
+b07227864d0143ac1b81e78bf77969faf12ca83520cf982b2c4450fa6e2fc472 a2_prefix_replay.py
+88ae73509f146d2b758bff06d5503f3ffff9c09e08ce44594398e476bf032ba5 a2_prefix_verify_all.py
+452403e7e5ad10c17c9b85ed80e9cbf9b723445a67929a6fdee3d6aea6aed207 a2_probability_round.py
+08ae6cbe8303b8e5e126188d53b541f48c7dbecbfc8f05daa66843ae6d76864d a2_probability_test.py
+94d697327a36173cc6f07383c6de64559c3eedb5393e8945bb789e9022ec0b65 a2_signedmaj_one_negative.py
+d5ddd771151938abffd8441ffdba042bb44b843cc94e8c2b40b5ee238b2b412c a2_signedmaj_several_negative.py
+255e86d9c798b300f0241d026c637ab4bb368b19aa508bf879beae67416b831e a2_weighted_round.py
+1a1f3a801e4a13062ceb8744b86ddb4a991a4462d8e0cb8f9e2618883f7f882a a2_weighted_survivors.py
+c0cafa2b9d087a84b62475d419cc96e79a0a4746ebe09172b14383289068ff90 a2_weighted_survivors_test.py
+879cdc2a3d67483d7e5c1a97652c06040a717ed33e169280a4c7810430380c23 a2_weighted_test.py
+All 54 entries in SHA256SUMS verified.
+Uniform additive margin and probability-cost constants verified.
+
+Running a2_prefix_margin_check.py
+Finite constants for all n >= 2 verified. Rate coefficient 1/6144000000
+Weighted reduction and tolerance inequalities verified.
+Weighted pivot cases 1783 admissible split cases 1567
+Pair and triple conditional charges verified on all 32 survivor sets.
+FINITE_RATE_CHECKS_PASSED
+
+Running a2_prefix_replay.py
+signs +++ roots 38 volume 4657463/96000000
+signs ++- roots 20 volume 96071/3840000
+signs +-+ roots 54 volume 849341/19200000
+signs +-- roots 17 volume 96071/3840000
+signs -++ roots 50 volume 2234481/32000000
+signs -+- roots 30 volume 534691/12000000
+signs --+ roots 42 volume 939671/12000000
+signs --- roots 21 volume 2527537/48000000
+negatives 0 {'tetrahedra': 38, 'tests': 212, 'leaves': 285, 'coefficients': 244946, 'zeros': 1000, 'cuts': 73}
+negatives 1 {'tetrahedra': 124, 'tests': 362, 'leaves': 362, 'coefficients': 305220, 'zeros': 328, 'cuts': 0}
+negatives 2 {'tetrahedra': 89, 'tests': 178, 'leaves': 178, 'coefficients': 147696, 'zeros': 212, 'cuts': 0}
+negatives 3 {'tetrahedra': 21, 'tests': 42, 'leaves': 42, 'coefficients': 34272, 'zeros': 71, 'cuts': 0}
+Independent certificate verified {'tetrahedra': 272, 'tests': 794, 'leaves': 867, 'coefficients': 732134, 'zeros': 1611, 'cuts': 73}
+
+Running a2_prefix_certificate.py
+0 [9, 38, Fraction(4657463, 96000000)]
+1 [22, 124, Fraction(4450641, 32000000)]
+2 [18, 89, Fraction(14196671, 96000000)]
+3 [4, 21, Fraction(2527537, 48000000)]
+negatives 0 {'cells': 9, 'tetrahedra': 38, 'tests': 212, 'degree': 13, 'depth': 9, 'proved': 285, 'coefficients': 137235, 'zeros': 948, 'cuts': 73} seconds 1.43
+negatives 1 {'cells': 22, 'tetrahedra': 124, 'tests': 362, 'degree': 16, 'depth': 0, 'proved': 362, 'coefficients': 301097, 'zeros': 324} seconds 3.2
+negatives 2 {'cells': 18, 'tetrahedra': 89, 'tests': 178, 'degree': 16, 'depth': 0, 'proved': 178, 'coefficients': 147696, 'zeros': 212} seconds 1.52
+negatives 3 {'cells': 4, 'tetrahedra': 21, 'tests': 42, 'degree': 15, 'depth': 0, 'proved': 42, 'coefficients': 34272, 'zeros': 71} seconds 0.39
+Verified 867 leaves, 620300 nonnegative coefficients, including 1555 zeros.
+Rebuilt JSON agrees with a1_search_results/a2_prefix_mesh.json
+Rebuilt JSON agrees with a1_search_results/a2_prefix_tree.json
+
+Running a2_prefix_bernstein.py
+Bernstein transform and subdivision checks passed
+
+Running a2_prefix_consistency.py
+Six invalid witnesses rejected, including an uncut LLR root.
+All normalized arrays agree exactly after degree elevation. {'roots': 794, 'leaves': 867, 'coefficients': 732134}
+
+Running a2_prefix_manuscript_check.py
+78 cells 272 tetrahedra verified using clipping
++++ 4657463/96000000
+++- 96071/3840000
++-+ 849341/19200000
++-- 96071/3840000
+-++ 2234481/32000000
+-+- 534691/12000000
+--+ 939671/12000000
+--- 2527537/48000000
+All JSON vertices and trees agree with the manuscript.
+0 {'tetrahedra': 38, 'tests': 212, 'leaves': 285, 'expanded': 137235, 'zeros': 948, 'elevated': 244946, 'zeros2': 1000}
+1 {'tetrahedra': 124, 'tests': 362, 'leaves': 362, 'expanded': 301097, 'zeros': 324, 'elevated': 305220, 'zeros2': 328}
+2 {'tetrahedra': 89, 'tests': 178, 'leaves': 178, 'expanded': 147696, 'zeros': 212, 'elevated': 147696, 'zeros2': 212}
+3 {'tetrahedra': 21, 'tests': 42, 'leaves': 42, 'expanded': 34272, 'zeros': 71, 'elevated': 34272, 'zeros2': 71}
+Total {'tetrahedra': 272, 'tests': 794, 'leaves': 867, 'expanded': 620300, 'zeros': 1555, 'elevated': 732134, 'zeros2': 1611}
+Verified both coefficient counts, all signs, maximum degree 16 and maximum depth 9
+
+Running a2_optex_positive.py
+signs (0, 0, 0)
+leaves 131 max depth 7
+signs (0, 0, 1)
+leaves 42 max depth 0
+signs (0, 1, 0)
+leaves 138 max depth 0
+signs (0, 1, 1)
+leaves 34 max depth 0
+signs (1, 0, 0)
+leaves 110 max depth 0
+signs (1, 0, 1)
+leaves 62 max depth 0
+signs (1, 1, 0)
+leaves 86 max depth 0
+signs (1, 1, 1)
+leaves 42 max depth 0
+Alternate triangulation: 299 tetrahedra, 598 tests, 645 leaves, 649909 coefficient positions.
+
+Running a2_optex_crosscheck.py
+B-minus derivatives at zero: [Fraction(0, 1), Fraction(442218373, 150000000), Fraction(-5434328153, 1500000000), Fraction(768025059, 250000000), Fraction(-70613799, 31250000), Fraction(38076829, 25000000), Fraction(-5818989, 6250000), Fraction(2926413, 6250000), Fraction(-55818, 390625)]
+All-negative linear t coefficient per pivot: 2164433261/750000000000
+All-negative coefficient of ab+bc+ca: 2816366388449/750000000000
+Exact tests: 5586
+Zero, negative, min: 35 0 0.0 ((Fraction(0, 1), 1), (Fraction(0, 1), 1), (Fraction(0, 1), 1), Fraction(0, 1))
+Signs (0, 0, 0) tetrahedra 42 6*volume 4657463/16000000 direct comparisons 588
+Signs (0, 0, 1) tetrahedra 21 6*volume 96071/640000 direct comparisons 294
+Signs (0, 1, 0) tetrahedra 69 6*volume 849341/3200000 direct comparisons 966
+Signs (0, 1, 1) tetrahedra 17 6*volume 96071/640000 direct comparisons 238
+Signs (1, 0, 0) tetrahedra 55 6*volume 6703443/16000000 direct comparisons 770
+Signs (1, 0, 1) tetrahedra 31 6*volume 534691/2000000 direct comparisons 434
+Signs (1, 1, 0) tetrahedra 43 6*volume 939671/2000000 direct comparisons 602
+Signs (1, 1, 1) tetrahedra 21 6*volume 2527537/8000000 direct comparisons 294
+All exact polynomial comparisons passed: 4186
+
+Running a2_signedmaj_one_negative.py
+one negative  volume=4450641/32000000  tetrahedra=116  polynomials=464  degree<=16  coefficients=397664  positive=397102  zero=562
+
+Running a2_signedmaj_several_negative.py
+negatives=2  volume=14196671/96000000  tetrahedra=83  polynomials=166  degree<=16  coefficients=137904  positive=137704  zero=200
+negatives=3  volume=2527537/48000000  tetrahedra=21  polynomials=42  degree<=15  coefficients=34272  positive=34201  zero=71
+
+Running a2_gapexp_multi.py
+Volumes Counter({(2, 1): Fraction(59643, 400000), (2, 0): Fraction(1451313, 16000000), (3, 0): Fraction(934407, 16000000), (3, 1): Fraction(934407, 16000000), (2, 2): Fraction(934407, 16000000)})
+Counter({(2, 'coefficients'): 98838, (3, 'coefficients'): 15504, (2, 'zeros'): 152, (2, 'tets'): 102, (3, 'zeros'): 75, (3, 'tets'): 16}) seconds 5.11
+
+Running a2_gapexp_constructive_test.py
+n 0 covers 1 signings 1
+n 1 covers 1 signings 1
+n 2 covers 3 signings 2
+n 3 covers 16 signings 8
+n 4 covers 139 signings 64
+complete rounds 9032 {'cluster_graph': 2173, 'prefix_draws': 281761, 'trials': 4943, 'split': 72, 'selected_phi': 72, 'phi_draws': 3}
+move checks {'stable_extractions': 3093, 'moves': 5938, 'batch_halvings': 1134}
+perturbed rounds 168 {'phi_draws': 8, 'split': 6, 'trials': 75, 'selected_phi': 6, 'prefix_draws': 6612}
+direct residual rounds 160 {'flips': 573, 'trials': 292}
+split checks 326 line graph rounds 3 {'phi_draws': 6, 'split': 3, 'trials': 12, 'selected_phi': 3}
+near budget comparison 6 5
+row identities with small denominators 48
+long rational round trips 2
+
+Running a2_probability_test.py
+ordered triples 64 strict artificial diagonals 12
+boundary and transfer cases {'phi_draws': 1, 'split': 3, 'trials': 9, 'selected_phi': 3, 'prefix_draws': 42, 'fractional_flips': 10, 'moves': 1}
+direct residual rounds 80 {'fractional_flips': 174, 'trials': 164, 'pure_flips': 23}
+exhaustive rounds 2017 {'cluster_graph': 1153, 'prefix_draws': 28659, 'trials': 515, 'split': 3, 'selected_phi': 3}
+
+Running a2_weighted_test.py
+invalid inputs rejected 8
+extreme and rescaled rounds 8 {'low_vertices': 13, 'anchors': 31, 'giant_vertices': 21, 'giant_parts': 16, 'core_vertices': 25, 'grids': 10, 'fractional_flips': 5, 'extractions': 20, 'budget_draws': 325, 'capped_draws': 45, 'whole_columns': 5, 'survivor_draws': 615, 'triple_terms': 20, 'survivor_blocks': 5, 'survivor_clusters': 5, 'selected_budget': 5, 'cluster_core': 3}
+boundary rounds 3 weighted split gain 175/8 {'low_vertices': 0, 'anchors': 0, 'giant_vertices': 0, 'core_vertices': 18, 'grids': 8, 'fractional_flips': 3, 'extractions': 23, 'budget_draws': 159, 'capped_draws': 18, 'whole_columns': 3, 'survivor_draws': 57, 'triple_terms': 24, 'survivor_blocks': 3, 'survivor_clusters': 3, 'selected_budget': 3, 'potential_draws': 2, 'split': 2}
+potential winner 1 capped line graph costs [3, 15, 35, 65]
+random weighted rounds 120 {'low_vertices': 0, 'anchors': 2, 'giant_vertices': 0, 'core_vertices': 647, 'grids': 153, 'fractional_flips': 498, 'extractions': 257, 'budget_draws': 4773, 'capped_draws': 1980, 'whole_columns': 83, 'survivor_draws': 11185, 'triple_terms': 53, 'survivor_blocks': 38, 'survivor_clusters': 38, 'selected_prefix': 25, 'pure_flips': 66, 'selected_budget': 82, 'merge_all': 19, 'selected_capped': 8, 'cluster_graph': 5}
+transfer checks 100 {'moves': 99, 'stable': 1, 'halvings': 1}
+exhaustive weighted rounds 4034 {'cluster_graph': 2306, 'low_vertices': 1638, 'anchors': 880, 'giant_vertices': 872, 'core_vertices': 2643, 'grids': 1348, 'fractional_flips': 891, 'extractions': 2151, 'budget_draws': 31371, 'capped_draws': 8047, 'whole_columns': 560, 'survivor_draws': 54093, 'triple_terms': 135, 'survivor_blocks': 508, 'survivor_clusters': 490, 'selected_budget': 584, 'giant_parts': 867, 'cluster_core': 864, 'pure_flips': 297, 'merge_all': 279, 'selected_capped': 269, 'selected_prefix': 11, 'retained_blocks': 9, 'orientation_flips': 3, 'split': 3}
+
+Running a2_weighted_survivors_test.py
+conditional charges 576 individual draw checks 3456
+half-grid terminal checks 4170 {'survivor_blocks': 8174, 'survivor_clusters': 6162, 'retained_blocks': 4197, 'orientation_flips': 213}
+fixed-core threshold checks 511 {'survivor_blocks': 1984, 'survivor_clusters': 1520, 'retained_blocks': 1700, 'orientation_flips': 436}
+survivor winner 8 vertices 1 draws 7 triples cost 135
+survivor winner 9 vertices 0 draws 0 triples cost 156
+
+Supplementary clique-only result (independent of the main theorem)
+
+Running a2_majority_audit.py
+negative pairs 1 leaves 2 volume 1 values 910 coefficients 182
+negative pairs 0 leaves 174 volume 1 values 1076712 coefficients 316680
+
+ALL_CHECKS_PASSED
+BASE_ARCHIVE_REPLAY_PASSED 1af768daf14964f0f55fcabdd14264860d2b92cd982e272bbc2bdd3d85c07da8
+MOMENT_CHECKS_PASSED
+MOMENTS_ARCHIVE_REPLAY_PASSED a57611fcf88b19d7c90ca8e8105b4ad63ef81f8143ac2ca9e33eb67c28744412

@@ -1,0 +1,79 @@
+\section{Local structure near the critical values}\label{sec:local}
+
+Assume \eqref{eq:aligned}. We describe the second algorithm for all such data. Its guarantee will use \eqref{eq:near}. A positive pair \(e\) is \emph{hard} when \(|y_e-1/2|\le t\), \emph{easy} when \(y_e\ge1-\tau\), and \emph{bad} otherwise. A negative pair is bad when \(y_e>\tau\). All other pairs are called good. Thus the good positives are precisely the easy and hard pairs. Let \(h,b\) be the total numbers of hard and bad pairs, respectively. Under \eqref{eq:near} we have
+\begin{equation}\label{eq:counts}
+     h\le\frac{F(y)}{1/2-t}\le2.001B,\qquad
+     b\le\frac{\D(y)}{(1/2-t)t^2}<2.01\cdot10^{-5}B .
+\end{equation}
+For the second bound, every bad positive has defect at least \((1/2-t)t^2\). Below \(1/2-t\) this is immediate. On \([1/2+t,1-\tau]\) the minimum is at an endpoint by differentiation, and \(\tau(1/2-\tau)^2>(1/2-t)t^2\). A bad negative pays more than \(\tau\) in the defect.
+
+\subsection{Distances on pair vectors}
+
+Take unit vectors \(u_f\), including \(u_0\), with Gram matrix
+\((M+\eps\Id)/(1+\eps)\). Use \(u_{ii}=u_0\) for all \(i\). Define
+\[
+          d(f,g)=\tfrac12\|u_f-u_g\|_2,\qquad
+          d(f,\bar g)=\tfrac12\|u_f+u_g\|_2 .
+\]
+A bar reverses the vector, so the triangle inequality applies to any chain of signed vectors. Also \(d(f,g)^2+d(f,\bar g)^2=1\). For distinct indices whose events lie in a common triangle law, with \(X_0=1\), we have
+\begin{equation}\label{eq:length}
+     d(f,g)^2=\frac{\Pr(X_f\ne X_g)+\eps/2}{1+\eps},\qquad
+     d(f,\bar g)^2=\frac{\Pr(X_f=X_g)+\eps/2}{1+\eps}.
+\end{equation}
+We use these formulas only within triangles. Vector distances also allow comparisons across different triangles. All tests on squared distances use rational numbers.
+
+A \emph{wedge} is an unordered triple inducing exactly two edges of the graph in question. Its two edges are its arms, and the missing pair is its base. Write \(s=\sqrt t\) in this section and the next two.
+
+\begin{lemma}\label{lem:local}
+The following facts hold for the triangle laws and vectors.
+\begin{enumerate}[label=(\roman*)]
+\item On an all-good wedge of \(G\), both arms \(f,g\) are hard and \(d(f,\bar g)\le1.43s\).
+\item On a triangle \(T\) of three hard pairs, the three squared distances of its edge vectors differ by at most \(2t\), and each is below \(.51\).
+\item If \(uv\) is good positive then for every vertex \(x\), \(d(xu,xv)<.71\). If \(uv\) is easy the bound improves to \(.11s\). In an all-good positive triangle with an easy pair the other two pairs have the same type.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a wedge, transitivity implies \(y_f+y_g\le1+\tau\) and rules out easy arms. The joint success probability is at most \(\tau\), so the agreement probability is at most \(1-y_f-y_g+2\tau\le2t+2\tau\). Apply \eqref{eq:length}.
+
+For a hard triangle \(\Pr(X_f\ne X_g)=y_f+y_g-2p_T\), and \(p_T\ge(\sum_{e\subset T}y_e-1)/2\ge1/4-3t/2\). This proves (ii). Finally \(X_{xu},X_{xv}\) agree whenever \(u,v\) are together. Their disagreement probability is at most \(1-y_{uv}\), which is at most \(1/2+t\) on good positive pairs and at most \(\tau\) on easy pairs. The latter bound also gives \(|y_{xu}-y_{xv}|\le\tau\), proving the type assertion.
+\end{proof}
+
+\subsection{Triangles with separated vectors}
+
+Call a triangle \(T\) of three hard pairs \emph{ambiguous} if
+\(\max_{f\ne g\subset T}d(f,g)^2\ge\gamma=48t\).
+All neighborhoods below are taken on the current induced graph.
+For \(T=\{a,b,c\}\) ambiguous, define \(C=C(T)\) to consist of vertices in the union of the three closed positive neighborhoods that are good to every distinct member of \(T\). In particular \(T\subseteq C\).
+
+\begin{lemma}[Boundary and two sides]\label{lem:boundary}
+\begin{enumerate}[label=(\roman*)]
+\item Every vertex of \(C\) belongs to at least two of the three closed neighborhoods.
+\item If \(x\in C\) and \(w\) is good and negative to all of \(T\), then \(xw\) cannot be good positive.
+\item For distinct \(x,w\in C\) with \(xw\) good negative, \(d(ax,\overline{aw})\le1.43s\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We say a vertex meets a member of the triangle when it is in that member's closed positive neighborhood. If \(x\) meets only \(a\), the wedges at \(a\) put \(ab,ac\) within \(1.43s\) of \(\overline{ax}\). Hence \(d(ab,ac)^2\le(2.86s)^2<8.18t\). All squared distances on \(T\) are below \(10.18t\), a contradiction. This also excludes such a vertex for any hard triangle with maximum squared distance at least \(11t\), provided the three incidences are good.
+
+For (ii), the case \(x\in T\) is immediate. Suppose first \(x\) misses \(a\) and meets \(b,c\). Both \(xb,xc\) are hard and their vectors are within \(1.43s\) of the reversals of \(ab,ac\), respectively. Hence
+\[
+       d(xb,xc)\ge d(ab,ac)-2.86s
+                       \ge(\sqrt{46}-2.86)s>3.9s .
+\]
+A good positive \(xw\) would make \(w\) meet only \(x\) in the hard triangle \(xbc\), contradicting the preceding paragraph.
+
+If \(x\) meets all of \(T\), a good positive \(xw\) makes each of \(xa,xb,xc\) hard and within \(1.43s\) of \(\overline{xw}\). Thus \(d(xa,xb)^2,d(xa,xc)^2<8.18t\). By Lemma~\ref{lem:local}(ii) on \(xab\) and \(xac\), both \(d(xa,ab)^2\) and \(d(xa,ac)^2\) are below \(10.18t\). This bounds all squared distances on \(T\) by \((4\cdot10.18+2)t<48t\).
+
+For (iii) let \(xw\) be good negative. If one endpoint is \(a\), use \eqref{eq:length} with the constant vector. If both meet \(a\), use the wedge estimate. Otherwise take \(w\) missing \(a\). It meets \(b,c\), so \(x\ne b,c\). The vectors \(wb,wc\) are within \(1.43s\) of the reversals of \(ab,ac\). If \(x\) also missed \(a\), then \(d(xb,wb)\le2.86s\), whereas \(d(xb,\overline{wb})\le1.43s\). The squared bounds sum to less than one. If \(x\) misses \(b\), use the three wedges at \(c\) along the chain
+\[
+                  bc,\quad \overline{cx},\quad cw,\quad \overline{ca}.
+\]
+They give \(d(bc,\overline{ca})\le3\cdot1.43s\), impossible since \(d(bc,ca)^2<.51\). Missing \(c\) is symmetric. Thus \(x\) meets all three vertices.
+
+The wedges at \(b,c\) now make \(xb,xc\) hard and give \(d(xb,ab),d(xc,ac)\le2.86s\). If \(xa\) were hard, the two hard triangles \(xab,xac\) would again give \(d(xa,ab)^2,d(xa,ac)^2<10.18t\), the same contradiction as in (ii). Thus \(xa\) is easy. Since \(wa\) is good negative we obtain
+\[
+       d(ax,\overline{aw})\le d(ax,0)+d(0,\overline{aw})
+                    \le 2\cdot .11s<1.43s
+\]
+from \eqref{eq:length}. This proves (iii).
+\end{proof}

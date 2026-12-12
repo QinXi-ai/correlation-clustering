@@ -1,0 +1,39 @@
+\section{Rational optimization of the local laws}\label{sec:opt}
+
+The set of triangle laws and matrices satisfying the linear entry constraints before imposing positive semidefiniteness is a rational polytope of polynomial description length. We need a routine that respects every linear constraint exactly, with a small tolerance only for the matrix inequality. We include the argument to make clear how lower-dimensional feasible sets are handled.
+
+\begin{lemma}\label{lem:psd}
+Given a bounded rational polytope and a rational affine map to symmetric \(p\times p\) matrices with entries in \([-1,1]\), one can either find a rational point whose image \(M\) satisfies \(M+\eps\Id\succeq0\), or certify that no point has positive semidefinite image. The time is polynomial in the description length, \(p\) and \(1/\eps\), for rational \(0<\eps\le1\).
+\end{lemma}
+\begin{proof}
+Check feasibility by linear programming. If the polytope is nonempty, let \(\mathcal P\) be its matrix image and start with the image \(M\) of any basic feasible point. Carry an associated point along with every persistent matrix. Use the Frobenius inner product and norm. The diameter of \(\mathcal P\) is at most \(2p\).
+
+If \(M+\eps\Id\succeq0\), accept. Otherwise rational symmetric elimination gives \(v\) with \(v^\top(M+\eps\Id)v<0\). One may take a positive diagonal pivot and lift a negative witness for the Schur complement by reversing completion of squares. A negative diagonal already gives a witness. When all diagonal entries are zero, a nonzero off-diagonal entry gives a witness on two coordinates. Set
+\[
+                 R=vv^\top/(v^\top v),\qquad X=M+\eps R.
+\]
+For every \(U\in\mathcal P\) with \(U\succeq0\) we have \(\langle R,M-U\rangle<-\eps\) and \(\|R\|=1\), whence
+\[
+                  \|X-U\|^2\le\|M-U\|^2-\eps^2 .
+\]
+Starting at \(Y=M\), use linear programming to minimize \(\langle Y-X,V\rangle\) over \(V\in\mathcal P\), taking the image of a basic optimum. Whenever \(\langle Y-X,Y-V\rangle>\eps^2/4\), update
+\[
+                    Y\gets(1-\xi)Y+\xi V,\qquad
+                             \xi=\frac{\eps^2}{16p^2},
+\]
+and recompute the minimizer. Each update decreases \(\|Y-X\|^2\) by at least
+\(\xi\eps^2/2-4p^2\xi^2=\eps^4/(64p^2)\). Its initial value is \(\eps^2\). At termination \(\langle Y-X,Y-U\rangle\le\eps^2/4\) for every \(U\in\mathcal P\), so
+\[
+           \|Y-U\|^2\le\|X-U\|^2-\|Y-X\|^2+\eps^2/2 .
+\]
+Replace \(M\) by \(Y\) and test again. Each such replacement decreases squared distance to any feasible positive semidefinite \(U\) by at least \(\eps^2/2\). After more than \(8p^2/\eps^2\) replacements, one may therefore certify nonexistence.
+
+The linear constraints do not change during the routine. By determinant bounds the basic points have polynomial bit length independently of the objectives. Each persistent point uses a convex combination with the fixed rational step \(\xi\). A common denominator grows in bit length by at most the lengths of the step denominator and a common denominator for the new basic point. The number of updates is polynomial. The temporary elimination witnesses and objectives also have polynomial bit length by rational elimination with minors. They do not enter the persistent convex combination coefficients.
+\end{proof}
+
+For any rational \(a\in[-1/2,1/2]^N\), this gives local laws and a matrix with
+\begin{equation}\label{eq:response}
+          M\succeq-\eps\Id,\qquad
+          a\cdot y\ge a\cdot y^*-\eps
+\end{equation}
+for every feasible system of local laws \(y^*\) with a positive semidefinite matrix. Indeed add the linear constraint \(a\cdot y\ge q\) and try \(q=N/2,N/2-\eps,\ldots,-N/2\) in descending order until accepted. Rejection is impossible below the true optimum. There are polynomially many trials for fixed \(\eps\). This use of approximate feasibility needs no monotonicity of decisions in the tolerance region.

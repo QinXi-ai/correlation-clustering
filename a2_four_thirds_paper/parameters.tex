@@ -1,0 +1,58 @@
+\section{An explicit choice of functions}\label{sec:functions}
+
+The equal-overlap triple of the lower-bound family explains one constraint on the parameters. If all three pairs are positive with \(a=b=c=1/2\), we choose \(r=0\) and \(H=1\) there. Then \(J=t\), \(B_c=2/3\), and \eqref{eq:score} is exactly \(\tfracfour(t-1/4)\). This coincides with \eqref{eq:gram}, and both row terms vanish. Thus \eqref{eq:local} is tight for the full interval \(0\le t\le1/2\). The behavior to both sides of this overlap matters.
+
+The following functions are a rational witness for Proposition~\ref{prop:local}. Their role is to give a checkable inequality. Their optimality within any family of pivot rules is immaterial.
+
+\paragraph{Positive pairs.}
+Put \(x=2y-1\), \(q=|x|\), \(s_0=\beta/2\) and
+\[
+ b_*=\frac{1-.63s_0-.0931(.63)^2}{(.63)^3}
+     =\frac{50979989}{50009400}.
+\]
+Use the polynomials
+\[
+ r_L(q)=s_0q-1.1368q^2-.1061q^3,\qquad
+ r_R(q)=s_0q+.0931q^2+b_*q^3.
+\]
+The threshold and covariance functions are
+\begin{equation}\label{eq:positive}
+\begin{aligned}
+ r_+(y)&=
+ \begin{cases}
+ r_L(q),& .165\le y\le .5,\\
+ r_R(q),& .5<y<.815,\\
+ 1,&.815\le y\le1,
+ \end{cases}\\[2pt]
+ H_+(y)&=(1-r_+(y))\left(1+\frac{2+\beta}{12}x\right)
+    + q^2
+ \begin{cases}
+ .2338+.5784q,&y\le .5,\\
+ .1142+.0616q+.0743q^2,&y>.5,
+ \end{cases}\\
+ (M_+(y),F_{0,+}(y))&=\begin{cases}
+ (1-.3269q,\,1+1.2169q),&y\le .5,\\
+ (1+.4142q,\,1-.1936q),&y>.5.
+ \end{cases}
+\end{aligned}
+\end{equation}
+For \(v=\max(0,(y-.815)/.185)\) take
+\begin{equation}\label{eq:positive-row}
+        u_+(y)=v(.1106+.0659v),\qquad V_{0,+}(y)=0.
+\end{equation}
+On the low branch \(q\le .67\), so \(s_0-1.1368q-.1061q^2\ge .31476121\) and \(r_L(q)\le .67s_0<1\). On the middle branch \(r_R\) increases from zero to one. We also have \(0\le u_+\le .1765\).
+
+\paragraph{Negative pairs.}
+On \(0\le y\le .705\), set \(r_-=M_-=F_{0,-}=u_-=0\). Use
+\begin{equation}\label{eq:negative}
+\begin{aligned}
+ p_-(y)&=\begin{cases}
+   .727+1.027724y-.1883y^2,& y<.28,\\
+   1,&y\ge .28,
+ \end{cases}
+ & q_-(y)&=y^2(.2925+.4092y),\\
+ H_-(y)&=-.7149+.7442y-.5095y^2,
+ & V_{0,-}(y)&=.4114-.0677y-.73y^2 .
+\end{aligned}
+\end{equation}
+The hit polynomial increases to one at \(.28\), and the miss polynomial lies between zero and \(.7017\). The reset weight decreases to \(3373/4000000>0\) at \(.705\). Thus the functions satisfy all probability and sign requirements. In particular \(u\) is supported on high positive overlaps and \(V_0\) on negative pairs.
