@@ -347,7 +347,7 @@ power of two whose square is at least $`F`$. Put
 
 ```math
 t=\frac{\delta}{100n^2},\qquad
- V_{\rm low}=\{i:w_i<tb\},\qquad
+ V_{\rm low}=\{i:w_i< tb\},\qquad
  A=\{i:w_i\ge2b\},\qquad G=\{i:w_i\ge16b/t\}.
 ```
 

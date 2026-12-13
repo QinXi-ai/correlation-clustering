@@ -26,7 +26,7 @@
 
 ```math
 y_{ij}=\sum_{S\supseteq\{i,j\}}z_S,\qquad
- F(z)=\sum_{i<j}w_iw_j\ell_{\sigma_{ij}}(y_{ij}),\qquad
+ F(z)=\sum_{i< j}w_iw_j\ell_{\sigma_{ij}}(y_{ij}),\qquad
  \ell_+(y)=1-y,\quad\ell_-(y)=y.
 ```
 
@@ -36,7 +36,7 @@ $`\kappa_+=2(1-y)/(2-y)`$、 $`\kappa_-=y/(2-y)`$。在正边 $`y=1/2`$ 处，�
 只运行到 $`\log h`$，其中 $`h=(131/100)^2`$。一对同时留下的概率为 $`h^{-(2-y)}`$。要得到目标上界，剩余图只须满足
 
 ```math
-I\ \le\ \mathcal B(z)=\sum_{i<j}w_iw_jB_{\sigma_{ij}}(y_{ij}),\qquad
+I\ \le\ \mathcal B(z)=\sum_{i< j}w_iw_jB_{\sigma_{ij}}(y_{ij}),\qquad
  B_\sigma(y)\le\kappa_\sigma(y)+
   \bigl(\tfrac43\ell_\sigma(y)-\kappa_\sigma(y)\bigr)h^{2-y}.
  \tag{1}
@@ -137,7 +137,7 @@ L=\frac{3T}{2},\qquad I=2T-5,\qquad
 还有一个有用的停止时间。记 $`F=F(z)>0,\ W_{ij}=w_iw_j,\ N=\binom n2`$，取
 
 ```math
-P=\sum_{i<j}\min(W_{ij},2F),\qquad s=(2P/F)^2.
+P=\sum_{i< j}\min(W_{ij},2F),\qquad s=(2P/F)^2.
 ```
 
 运行整列时钟到 $`\log s`$，余图在全并和继续整列抽样之间择优。临界的难正边与负边分别以 $`s^{-3/2}`$ 和 $`s^{-2}`$ 的概率存活，后者衰减更快。由于继续抽样的正费用始终至多 $`2F`$，可以把全并相对继续抽样的每项附加负费用截到 $`2F`$。再用 $`\exp(x)\ge3/4-x^2`$ 及 $`s^{y-2}\le(1-y)s^{-2}+ys^{-1}`$，所得费用上界为

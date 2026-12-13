@@ -306,7 +306,7 @@ $`G_+(1)=4/3-2Q(1)/3-\theta/4=123038094083/144000000000>0`$.
 Condition (2) allows testing positives only on $`[0.165,1]`$ and negatives
 only on $`[0,0.705]`$. Here is a rational check with some extra slack.
 Writing $`z=31/231`$, we have
-$`\log h=4\operatorname{arctanh}(z)>4(z+z^3/3+z^5/5)>0.54`$. Consequently
+$`\log h=4\mathrm{arctanh}(z)>4(z+z^3/3+z^5/5)>0.54`$. Consequently
 
 ```math
 Q(s)\ge P(s)\ge P_0(s)=(540+145s+26s^2+3s^3)/1000
@@ -337,7 +337,7 @@ To check the floors using rational arithmetic, take $`z=31/231`$ and
 $`l=4\sum_{j=0}^7 z^{2j+1}/(2j+1)`$. The series for the logarithm gives
 
 ```math
-l<\log h<l+\frac{4z^{17}}{17(1-z^2)}.
+l<\log h< l+\frac{4z^{17}}{17(1-z^2)}.
 ```
 
 Substituting each endpoint for $`\log h`$ gives the same seven floors.
@@ -367,7 +367,7 @@ On the testing interval $`0.165\le y\le1`$ take
 ```math
 r_+(y)=
  \begin{cases}
- (d/2)q-1.1368q^2-0.1061q^3,&y\le 0.5,\\ (d/2)q+0.0931q^2+bq^3,&0.5<y<0.815,\\ 1,& y\ge0.815.
+ (d/2)q-1.1368q^2-0.1061q^3,&y\le 0.5,\\ (d/2)q+0.0931q^2+bq^3,&0.5< y<0.815,\\ 1,& y\ge0.815.
  \end{cases}
 ```
 

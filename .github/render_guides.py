@@ -34,13 +34,17 @@ def inline(match):
     # A Chinese punctuation mark before a dollar sign can suppress inline math.
     start = match.start()
     prefix = " " if start and ord(match.string[start - 1]) > 127 else ""
-    return prefix + "$`" + match.group(1) + "`$"
+    # GitHub disallows operatorname in the inverse hyperbolic tangent formula.
+    formula = match.group(1).replace(r"\operatorname{arctanh}", r"\mathrm{arctanh}")
+    return prefix + "$`" + formula + "`$"
 
 
 def display(match):
     # GitHub leaves fences inside list items as code. At top level it treats
     # a TeX line break at the end of a Markdown line as a hard break as well.
     formula = re.sub(r"(?<=\\\\)\n[ ]*", " ", match.group(1))
+    # Prevent an inequality such as i<j from being parsed as an HTML tag.
+    formula = re.sub(r"<(?=[a-zA-Z])", "< ", formula)
     return "\n```math\n" + formula.strip() + "\n```\n"
 
 
