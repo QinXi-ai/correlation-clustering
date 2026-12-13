@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="576" viewBox="0 0 680 576" role="img" aria-labelledby="title description">
+  <title id="title">The line graphs of complete graphs approach the sharp gap</title>
+  <desc id="description">Two stars in the complete graph on eight vertices share one edge. On the right, the ratio of the partition optimum to the cluster LP optimum rises from one at five vertices toward four thirds. It is 107 over 84 at eight vertices.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2=".65">
+      <stop stop-color="#0b2834"/>
+      <stop offset="1" stop-color="#0b172a"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#51dfc7" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#51dfc7" stop-opacity=".01"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="576" fill="url(#paper)"/>
+
+  <!-- K8. The six unselected vertices induce K6. The two stars share one edge. -->
+  <g transform="translate(169 135) scale(.83)" fill="none" stroke-linejoin="round">
+    <circle r="138" stroke="#447080" stroke-width="1.5" stroke-dasharray="2 7"/>
+    <g stroke="#638699" stroke-width="1.7" opacity=".75">
+      <path d="M-87-87 0-123 87-87 87 87 0 123-87 87Z"/>
+      <path d="M-87-87H87L0 123Z M0-123 87 87H-87Z"/>
+      <path d="M-87-87 87 87 M0-123V123 M87-87-87 87"/>
+    </g>
+    <path stroke="#5be4c9" stroke-width="3.4" d="M-87-87-123 0 0-123 M87-87-123 0 87 87 M0 123-123 0-87 87"/>
+    <path stroke="#ffb16f" stroke-width="3.4" d="M-87-87 123 0 0-123 M87-87 123 0 87 87 M0 123 123 0-87 87"/>
+    <path stroke="#0b2331" stroke-width="11" d="M-123 0H123"/>
+    <path stroke="#fcfbec" stroke-width="5" d="M-123 0H123"/>
+    <g stroke="#0b2331" stroke-width="3.5" fill="#eef9f7">
+      <circle cy="-123" r="8.5"/><circle cy="123" r="8.5"/>
+      <circle cx="-87" cy="-87" r="8.5"/><circle cx="87" cy="-87" r="8.5"/>
+      <circle cx="-87" cy="87" r="8.5"/><circle cx="87" cy="87" r="8.5"/>
+      <circle cx="-123" r="13.5" fill="#5be4c9"/>
+      <circle cx="123" r="13.5" fill="#ffb16f"/>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="31" text-anchor="middle">
+      <text x="-162" y="10" fill="#5be4c9">½</text>
+      <text x="162" y="10" fill="#ffb16f">½</text>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="499" y="66" font-size="26" fill="#e1f0f4">8 vertices · 28 items</text>
+    <line x1="363" y1="88" x2="635" y2="88" stroke="#486375"/>
+    <g font-size="29" fill="#e1f0f4" text-anchor="start">
+      <text x="366" y="139">Partition</text>
+      <text x="366" y="204">Cluster LP</text>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="43" fill="#ffbd88" text-anchor="end">
+      <text x="629" y="141">107</text>
+      <text x="629" y="206">84</text>
+    </g>
+  </g>
+  <g transform="translate(-402 228)">
+    <g font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#d2e3ea" text-anchor="middle">
+      <g text-anchor="end">
+        <text x="470" y="290">1.0</text>
+        <text x="470" y="222">1.1</text>
+        <text x="470" y="153">1.2</text>
+      </g>
+      <text x="490" y="322">5</text>
+      <text x="589" y="322" fill="#ffbd88" font-weight="bold">8</text>
+      <text x="721" y="322">12</text>
+      <text x="853" y="322">16</text>
+      <text x="985" y="322">20</text>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="31" fill="#f1f7f5">
+      <text x="431" y="63">I/L</text>
+      <text x="1020" y="322">m</text>
+      <text x="1011" y="65" font-style="normal" font-weight="bold" fill="#ffbd88">4/3</text>
+    </g>
+    <g fill="none">
+      <path stroke="#3d5661" stroke-width="1.4" d="M490 145.2H985 M490 213.6H985 M490 282H985"/>
+      <path stroke="#ffb16f" stroke-width="2.5" stroke-dasharray="9 7" d="M490 54H995"/>
+      <!-- m = 5, ..., 20.  x = 490 + 33(m - 5), y = 54 + 2280 / binom(m,3). -->
+      <path fill="url(#area)" d="M490 282 523 168 556 119.143 589 94.714 622 81.143 655 73 688 67.818 721 64.364 754 61.972 787 60.264 820 59.011 853 58.071 886 57.353 919 56.794 952 56.353 985 56 V282Z"/>
+      <path stroke="#5be4c9" stroke-width="4" stroke-linejoin="round" d="M490 282 523 168 556 119.143 589 94.714 622 81.143 655 73 688 67.818 721 64.364 754 61.972 787 60.264 820 59.011 853 58.071 886 57.353 919 56.794 952 56.353 985 56"/>
+      <g fill="#5be4c9">
+        <circle cx="490" cy="282" r="5"/>
+        <circle cx="523" cy="168" r="5"/>
+        <circle cx="556" cy="119.143" r="5"/>
+        <circle cx="622" cy="81.143" r="5"/>
+        <circle cx="655" cy="73" r="5"/>
+        <circle cx="688" cy="67.818" r="5"/>
+        <circle cx="721" cy="64.364" r="5"/>
+        <circle cx="754" cy="61.972" r="3.4"/>
+        <circle cx="787" cy="60.264" r="3.4"/>
+        <circle cx="820" cy="59.011" r="3.4"/>
+        <circle cx="853" cy="58.071" r="3.4"/>
+        <circle cx="886" cy="57.353" r="3.4"/>
+        <circle cx="919" cy="56.794" r="3.4"/>
+        <circle cx="952" cy="56.353" r="3.4"/>
+        <circle cx="985" cy="56" r="3.4"/>
+      </g>
+      <path d="M589 106V282" stroke="#ffb16f" stroke-width="1.8" stroke-dasharray="4 6" opacity=".9"/>
+      <circle cx="589" cy="94.714" r="17" fill="#ffb16f" opacity=".18"/>
+      <circle cx="589" cy="94.714" r="8.5" fill="#ffb16f" stroke="#0b2231" stroke-width="3"/>
+      <path d="M601 107 668 174H695" stroke="#ffb16f" stroke-width="2"/>
+    </g>
+    <text x="709" y="184" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#fff2de">107 / 84</text>
+  </g>
+</svg>
