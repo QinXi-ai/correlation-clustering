@@ -1,0 +1,26 @@
+name: Proof checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Rebuild and check the certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the research package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify all three manuscripts with the Python standard library
+        run: |
+          python3 --version
+          python3 -I -S -B a2_line_verify_all.py --all
+      - name: Check that the verification left the sources unchanged
+        run: git diff --exit-code HEAD

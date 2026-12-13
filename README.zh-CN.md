@@ -1,6 +1,6 @@
 # 相关聚类的 Cluster LP 积分间隙恰为 4/3
 
-[**主论文 PDF**](a2_four_thirds_paper/four_thirds.pdf) · [中文证明](proofs/a2_prefix_four_thirds.md) · [下载三份论文与复现包](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [English](README.md)
+[**主论文 PDF**](a2_four_thirds_paper/four_thirds.pdf) · [中文证明](proofs/a2_prefix_four_thirds.md) · [下载三份论文与复现包](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [English](README.md) · [![Proof checks](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml)
 
 相关聚类把正边两端分开、把负边两端放在一起，都要付出一个单位的代价。分区要求每个顶点只能属于一个簇。Cluster LP 允许它把总量为一的权重分给多个簇。这样最多能节省多少代价？
 

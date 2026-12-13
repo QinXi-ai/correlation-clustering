@@ -1,6 +1,6 @@
 # The sharp 4/3 gap of the cluster LP
 
-[**Main paper (PDF)**](a2_four_thirds_paper/four_thirds.pdf) · [Full archive (ZIP)](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [Reproduce](#reproduce) · [中文](README.zh-CN.md)
+[**Main paper (PDF)**](a2_four_thirds_paper/four_thirds.pdf) · [Full archive (ZIP)](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [Reproduce](#reproduce) · [中文](README.zh-CN.md) · [![Proof checks](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml)
 
 In **correlation clustering**, a partition pays one for every positive pair it separates and every negative pair it joins. The cluster LP lets each vertex split its membership among several clusters. How much can that freedom save?
 
