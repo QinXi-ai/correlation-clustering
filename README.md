@@ -1,6 +1,6 @@
 # The sharp 4/3 gap of the cluster LP
 
-[**Main paper (PDF)**](a2_four_thirds_paper/four_thirds.pdf) · [Full archive (ZIP)](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [Reproduce](#reproduce) · [中文](README.zh-CN.md) · [![Proof checks](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml)
+[**Main paper (PDF)**](a2_four_thirds_paper/four_thirds.pdf) · [Proof guide](proofs/README.md) · [Archive (ZIP)](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [Reproduce](#reproduce) · [中文](README.zh-CN.md) · [![Proof checks](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/QinXi-ai/correlation-clustering/actions/workflows/verify.yml)
 
 In **correlation clustering**, a partition pays one for every positive pair it separates and every negative pair it joins. The cluster LP lets each vertex split its membership among several clusters. How much can that freedom save?
 
@@ -24,8 +24,8 @@ The difference $4L/3-I$ stays at five as the graph grows. Over **all** instances
 ## How the upper bound works
 
 1. **Stop sampling early.** [Section 2](proofs/a2_four_thirds_paper/budget.tex) stops the random cluster process at a fixed time. It assigns a budget to each pair that survives.
-2. **Change one row of the cover.** [Section 3](proofs/a2_four_thirds_paper/reduction.tex) minimizes the residual budget. Two ways of changing one vertex's memberships give inequalities that, together with a shared random threshold, reduce the proof to signed triples.
-3. **Check a continuous domain.** [Section 4](proofs/a2_four_thirds_paper/parameters.tex) and [Section 5](proofs/a2_four_thirds_paper/certificate.tex) specify rational polynomials and prove their nonnegativity on 867 tetrahedral pieces. [Appendix A](proofs/a2_four_thirds_paper/reproduction.tex) gives the data for rebuilding the certificate.
+2. **Change one row of the cover.** [Section 3](proofs/a2_four_thirds_paper/reduction.tex) minimizes the residual budget. [Two changes to one vertex's memberships](proofs/guide/reduction.md) give inequalities that, together with a shared random threshold, reduce the proof to signed triples.
+3. **Check a continuous domain.** [Section 4](proofs/a2_four_thirds_paper/parameters.tex) and [Section 5](proofs/a2_four_thirds_paper/certificate.tex) specify rational polynomials and prove their nonnegativity on [867 tetrahedral pieces](proofs/guide/certificate.md). [Appendix A](proofs/a2_four_thirds_paper/reproduction.tex) gives the data for rebuilding the certificate.
 
 The [direct expansion](proofs/a2_prefix_certificate.py) checks 620,300 coefficients. An [independent checker](proofs/a2_prefix_replay.py) reconstructs 732,134 coefficients at higher degrees by finite differences. The two arrays agree term by term after degree elevation and normalization.
 
@@ -58,13 +58,13 @@ SHA-256 of `a2_proofs.zip`
 9e3461b696c1a1064de496da6bf539572bb7249a0e5107e857f9e8e5351c4cb7
 ~~~
 
-[Manifest](proofs/A2_SHA256SUMS) · [Reproduction guide](proofs/A2_FOUR_THIRDS_README.md) · [Linux log](proofs/a1_search_results/a2_prefix_validation.txt) · [Windows log](proofs/a1_search_results/a2_line_archive_replay.txt)
+[Manifest](proofs/A2_SHA256SUMS) · [Reproduction guide](proofs/guide/cluster-lp.md) · [Linux log](proofs/a1_search_results/a2_prefix_validation.txt) · [Windows log](proofs/a1_search_results/a2_line_archive_replay.txt)
 
 </details>
 
 ## Can a stronger relaxation beat 4/3?
 
-[**Pair moments and a correlation clustering approximation below four thirds**](a2_moment_paper/moments.pdf) adds triangle partition laws and a positive semidefinite matrix of pair moments. For the stronger value $L_\triangle$, the manuscript proves $I\le (4/3-2\cdot 10^{-22})L_\triangle$. The improvement is theoretical. The [code](proofs/A2_MOMENTS_README.md) checks parts of the argument and omits the full graph-input algorithm.
+[**Pair moments and a correlation clustering approximation below four thirds**](a2_moment_paper/moments.pdf) adds triangle partition laws and a positive semidefinite matrix of pair moments. For the stronger value $L_\triangle$, the manuscript proves $I\le (4/3-2\cdot 10^{-22})L_\triangle$. The improvement is theoretical. The [code](proofs/guide/pair-moments.md) checks parts of the argument and omits the full graph-input algorithm.
 
 [**Pair moments on line graphs**](a2_line_moment_paper/line_moments.pdf) returns to the family pictured above. The limiting ratio drops from $4/3$ to $(9+\sqrt{17})/12$ for the stronger relaxation. The [proof of this limit](proofs/a2_line_moment_paper/complete.tex) is analytic.
 

@@ -1,6 +1,6 @@
 # Pair moments on line graphs
 
-[**Note (PDF)**](line_moments.pdf) · [Source](../proofs/a2_line_moment_paper/line_moments.tex) · [Complete archive](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [中文推导](../proofs/A2_PROOFS_README.md)
+[**Note (PDF)**](line_moments.pdf) · [Source](../proofs/a2_line_moment_paper/line_moments.tex) · [Complete archive](https://github.com/QinXi-ai/correlation-clustering/raw/main/a2_line_moment_paper/a2_proofs.zip) · [中文推导](../proofs/guide/three-papers.zh-CN.md)
 
 Take the edges of $K_m$ as items, with positive pairs for edges that meet. On these instances the same partition optimum $I$ gives three distinct limiting ratios as $m$ tends to infinity.
 
